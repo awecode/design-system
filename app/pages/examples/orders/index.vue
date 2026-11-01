@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import type { ContextMenuItem, DropdownMenuItem, TableColumn, TableRow } from '@nuxt/ui'
 import { refDebounced } from '@vueuse/core'
+import { getLocalTimeZone, today, type CalendarDate } from '@internationalized/date'
 import { orderStatuses, orderStatusMeta, type Order, type OrderStatus } from '~/composables/useExampleOrders'
 
 definePageMeta({ layout: 'dashboard' })
@@ -21,17 +22,48 @@ const statusItems = [
   { label: 'All statuses', value: 'all', icon: 'i-lucide-list-filter' },
   ...orderStatuses.map(s => ({ label: s, value: s, icon: orderStatusMeta[s].icon }))
 ]
-const hasFilters = computed(() => !!debouncedSearch.value || status.value !== 'all')
+
+// Date range filter. An empty range means all dates.
+interface DateRange { start: CalendarDate | undefined, end: CalendarDate | undefined }
+const dateRange = shallowRef<DateRange>({ start: undefined, end: undefined })
+
+const now = today(getLocalTimeZone())
+const datePresets: { label: string, range: () => DateRange }[] = [
+  { label: 'Last 7 days', range: () => ({ start: now.subtract({ days: 6 }), end: now }) },
+  { label: 'Last 30 days', range: () => ({ start: now.subtract({ days: 29 }), end: now }) },
+  { label: 'This month', range: () => ({ start: now.set({ day: 1 }), end: now }) },
+  { label: 'All time', range: () => ({ start: undefined, end: undefined }) }
+]
+
+function isPresetActive(preset: typeof datePresets[number]) {
+  const { start, end } = preset.range()
+  return dateRange.value.start?.toString() === start?.toString() && dateRange.value.end?.toString() === end?.toString()
+}
+
+const dateLabel = computed(() => {
+  const { start, end } = dateRange.value
+  if (!start) return 'All dates'
+  const preset = datePresets.find(isPresetActive)
+  if (preset) return preset.label
+  return end ? `${formatDate(start.toString())} – ${formatDate(end.toString())}` : formatDate(start.toString())
+})
+
+const hasFilters = computed(() => !!debouncedSearch.value || status.value !== 'all' || !!dateRange.value.start)
 
 function clearFilters() {
   search.value = ''
   status.value = 'all'
+  dateRange.value = { start: undefined, end: undefined }
 }
 
 const filtered = computed(() => {
   const q = debouncedSearch.value.trim().toLowerCase()
+  // Order dates and CalendarDate.toString() are both YYYY-MM-DD, so string comparison works.
+  const from = dateRange.value.start?.toString()
+  const to = (dateRange.value.end ?? dateRange.value.start)?.toString()
   return orders.value.filter(o =>
     (status.value === 'all' || o.status === status.value)
+    && (!from || (o.date >= from && o.date <= to!))
     && (!q || [o.id, o.customer, o.email].some(v => v.toLowerCase().includes(q)))
   )
 })
@@ -39,23 +71,24 @@ const filtered = computed(() => {
 // Traditional pagination, per the Pagination guideline for data tables.
 const pageSize = 10
 const page = ref(1)
-watch([debouncedSearch, status], () => (page.value = 1))
+watch([debouncedSearch, status, dateRange], () => (page.value = 1))
 const rows = computed(() => filtered.value.slice((page.value - 1) * pageSize, page.value * pageSize))
 const rangeStart = computed(() => filtered.value.length ? (page.value - 1) * pageSize + 1 : 0)
 const rangeEnd = computed(() => Math.min(page.value * pageSize, filtered.value.length))
 
+// Fixed widths on the narrow columns keep the layout steady while filtering; Customer takes the rest.
 const columns: TableColumn<Order>[] = [
-  { accessorKey: 'id', header: 'Order' },
+  { accessorKey: 'id', header: 'Order', meta: { class: { th: 'w-32' } } },
   { accessorKey: 'customer', header: 'Customer', meta: { class: { td: 'max-w-80' } } },
-  { accessorKey: 'status', header: 'Status' },
-  { accessorKey: 'date', header: 'Date', cell: ({ row }) => formatDate(row.original.date) },
+  { accessorKey: 'status', header: 'Status', meta: { class: { th: 'w-36' } } },
+  { accessorKey: 'date', header: 'Date', cell: ({ row }) => formatDate(row.original.date), meta: { class: { th: 'w-36' } } },
   {
     accessorKey: 'total',
     header: 'Total',
     cell: ({ row }) => formatCurrency(row.original.total),
-    meta: { class: { th: 'text-right', td: 'text-right tabular-nums' } }
+    meta: { class: { th: 'w-32 text-right', td: 'text-right tabular-nums' } }
   },
-  { id: 'actions', meta: { class: { td: 'w-px' } } }
+  { id: 'actions', meta: { class: { th: 'w-16' } } }
 ]
 
 const hovered = ref<Order>()
@@ -147,14 +180,53 @@ defineShortcuts({
               <UKbd value="/" />
             </template>
           </UInput>
-        </template>
-        <template #right>
           <USelect
             v-model="status"
             :items="statusItems"
             :icon="status === 'all' ? 'i-lucide-list-filter' : orderStatusMeta[status].icon"
             aria-label="Filter by status"
             class="w-40"
+          />
+          <UPopover :content="{ align: 'start' }">
+            <UButton
+              :label="dateLabel"
+              icon="i-lucide-calendar"
+              trailing-icon="i-lucide-chevron-down"
+              color="neutral"
+              variant="outline"
+              aria-label="Filter by date"
+            />
+            <template #content>
+              <div class="flex divide-x divide-default">
+                <div class="hidden sm:flex flex-col p-2">
+                  <UButton
+                    v-for="preset in datePresets"
+                    :key="preset.label"
+                    :label="preset.label"
+                    :active="isPresetActive(preset)"
+                    color="neutral"
+                    variant="ghost"
+                    active-variant="soft"
+                    @click="dateRange = preset.range()"
+                  />
+                </div>
+                <UCalendar
+                  v-model="dateRange"
+                  range
+                  :number-of-months="2"
+                  :max-value="now"
+                  :default-placeholder="now.subtract({ months: 1 })"
+                  class="p-2"
+                />
+              </div>
+            </template>
+          </UPopover>
+          <UButton
+            v-if="hasFilters"
+            label="Clear"
+            color="neutral"
+            variant="ghost"
+            @click="clearFilters"
           />
         </template>
       </UDashboardToolbar>
@@ -163,7 +235,7 @@ defineShortcuts({
     <template #body>
       <UContextMenu :items="contextItems">
         <UTable
-          :data="rows"
+          :data="loading ? [] : rows"
           :columns="columns"
           :loading="loading"
           class="shrink-0"
@@ -212,13 +284,24 @@ defineShortcuts({
             </UDropdownMenu>
           </template>
 
+          <!-- Without a loading slot, UTable falls back to the empty state while loading. -->
+          <template #loading>
+            <div class="space-y-3">
+              <USkeleton
+                v-for="i in 6"
+                :key="i"
+                class="h-6 w-full"
+              />
+            </div>
+          </template>
+
           <!-- Empty states: icon, short message, and a clear next step with its shortcut -->
           <template #empty>
             <UEmpty
               v-if="hasFilters"
               icon="i-lucide-search-x"
               title="No orders match your filters"
-              description="Try a different search term or status."
+              description="Try a different search term, status, or date range."
               :actions="[{ label: 'Clear filters', color: 'neutral', variant: 'outline', onClick: clearFilters }]"
             />
             <UEmpty

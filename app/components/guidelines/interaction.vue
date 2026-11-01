@@ -59,7 +59,7 @@ function onCommand(item: { label?: string }) {
             Information Density
           </h4>
           <p class="text-sm text-muted">
-            Keep screens compact by how you lay them out, not by resizing components. Use Nuxt UI's default component sizes, and get density from layout choices: single-line table rows, secondary details in <code class="bg-muted/20 px-1 py-0.5 rounded">text-muted</code> next to the main value instead of on a new line, no cards nested inside cards, and no large heading above app content when the top bar already shows the page title.
+            Keep screens compact by how you lay them out, not by resizing components. Use Nuxt UI's default component sizes (tables use the compact row padding from the shared <code class="bg-muted/20 px-1 py-0.5 rounded">app.config.ts</code>), and get density from layout choices: single-line table rows, secondary details in <code class="bg-muted/20 px-1 py-0.5 rounded">text-muted</code> next to the main value instead of on a new line, no cards nested inside cards, and no large heading above app content when the top bar already shows the page title.
           </p>
         </UCard>
 

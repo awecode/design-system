@@ -46,14 +46,19 @@ const customers = [
 const seedStatuses: OrderStatus[] = ['Paid', 'Pending', 'Shipped', 'Paid', 'Cancelled', 'Shipped']
 const seedMethods: PaymentMethod[] = ['card', 'card', 'bank', 'cash']
 
+const DAY = 24 * 60 * 60 * 1000
+
+// Dates are relative to today so the date range presets always match some orders.
 function createSeed(): Order[] {
+  const now = new Date()
+  const today = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate())
   return Array.from({ length: 24 }, (_, i) => {
     const [customer, email] = customers[i % customers.length]!
     return {
       id: `ORD-${1048 - i}`,
       customer,
       email,
-      date: new Date(Date.UTC(2026, 9, 30 - i * 2)).toISOString().slice(0, 10),
+      date: new Date(today - (i * 2 + 1) * DAY).toISOString().slice(0, 10),
       status: seedStatuses[i % seedStatuses.length]!,
       total: Math.round(((i * 37) % 23 * 41.75 + 18.5) * 100) / 100,
       paymentMethod: seedMethods[i % seedMethods.length]!
