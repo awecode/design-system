@@ -2,7 +2,7 @@
 import type { ContextMenuItem, DropdownMenuItem, TableColumn, TableRow, TabsItem } from '@nuxt/ui'
 import { refDebounced } from '@vueuse/core'
 import { getLocalTimeZone, today, type CalendarDate } from '@internationalized/date'
-import { orderStatuses, orderStatusMeta, paymentStatuses, paymentStatusColors, type Order, type OrderStatus, type PaymentStatus } from '~/composables/useExampleOrders'
+import { orderStatuses, orderStatusMeta, paymentMethods, paymentStatuses, paymentStatusColors, type Order, type OrderStatus, type PaymentStatus } from '~/composables/useExampleOrders'
 
 definePageMeta({ layout: 'dashboard' })
 useSeoMeta({ title: 'Orders example' })
@@ -146,10 +146,22 @@ function deleteOrder(order: Order) {
 // The ⋯ menu and the right-click menu share the same actions, order, and shortcuts.
 function rowActions(order: Order): DropdownMenuItem[][] {
   return [
-    [{ label: 'Edit', icon: 'i-lucide-pencil', kbds: ['E'], to: `/examples/orders/${order.id}` }],
+    [
+      { label: 'Preview', icon: 'i-lucide-eye', onSelect: () => openPreview(order) },
+      { label: 'Edit', icon: 'i-lucide-pencil', kbds: ['E'], to: `/examples/orders/${order.id}` }
+    ],
     [{ label: 'Delete', icon: 'i-lucide-trash-2', color: 'error', kbds: ['meta', 'backspace'], onSelect: () => deleteOrder(order) }]
   ]
 }
+
+// Read-only preview in a slide-over, opened from the row menu.
+const previewOrder = ref<Order>()
+const previewOpen = ref(false)
+function openPreview(order: Order) {
+  previewOrder.value = order
+  previewOpen.value = true
+}
+const previewPaymentMethod = computed(() => paymentMethods.find(m => m.value === previewOrder.value?.paymentMethod)?.label)
 
 const contextItems = ref<ContextMenuItem[][]>([])
 function onContextmenu(_e: Event, row: TableRow<Order>) {
@@ -402,7 +414,7 @@ defineShortcuts({
 
       <div
         v-if="!loading && filtered.length"
-        class="flex flex-wrap items-center justify-between gap-4 pt-4 mt-auto"
+        class="flex flex-wrap items-center justify-between gap-4 mt-auto"
       >
         <p class="text-sm text-muted">
           Showing {{ rangeStart }}–{{ rangeEnd }} of {{ pluralize(filtered.length, 'order', 'orders') }}
@@ -417,6 +429,87 @@ defineShortcuts({
           active-variant="soft"
         />
       </div>
+
+      <USlideover
+        v-model:open="previewOpen"
+        :title="previewOrder?.id"
+        :description="previewOrder ? `Placed on ${formatDate(previewOrder.date)}` : undefined"
+      >
+        <template #body>
+          <dl
+            v-if="previewOrder"
+            class="grid grid-cols-3 gap-x-4 gap-y-4 text-sm"
+          >
+            <dt class="text-muted">
+              Customer
+            </dt>
+            <dd class="col-span-2">
+              <p class="font-medium text-highlighted">
+                {{ previewOrder.customer }}
+              </p>
+              <p class="text-muted break-all">
+                {{ previewOrder.email }}
+              </p>
+            </dd>
+
+            <dt class="text-muted">
+              Status
+            </dt>
+            <dd class="col-span-2">
+              <UBadge
+                :label="previewOrder.status"
+                :icon="orderStatusMeta[previewOrder.status].icon"
+                :color="orderStatusMeta[previewOrder.status].color"
+                variant="outline"
+              />
+            </dd>
+
+            <dt class="text-muted">
+              Payment
+            </dt>
+            <dd class="col-span-2 inline-flex items-center gap-2">
+              <UChip
+                standalone
+                inset
+                :color="paymentStatusColors[previewOrder.paymentStatus]"
+                :ui="previewOrder.paymentStatus === 'Refunded' ? { base: 'bg-(--ui-text-dimmed)' } : undefined"
+              />
+              {{ previewOrder.paymentStatus }} · {{ previewPaymentMethod }}
+            </dd>
+
+            <dt class="text-muted">
+              Total
+            </dt>
+            <dd class="col-span-2 tabular-nums text-highlighted">
+              {{ formatCurrency(previewOrder.total) }}
+            </dd>
+
+            <dt class="text-muted">
+              Notes
+            </dt>
+            <dd class="col-span-2 whitespace-pre-line">
+              {{ previewOrder.notes || 'None' }}
+            </dd>
+          </dl>
+        </template>
+
+        <template #footer>
+          <div class="flex gap-2">
+            <UButton
+              v-if="previewOrder"
+              :to="`/examples/orders/${previewOrder.id}`"
+              icon="i-lucide-pencil"
+              label="Edit order"
+            />
+            <UButton
+              label="Close"
+              color="neutral"
+              variant="ghost"
+              @click="previewOpen = false"
+            />
+          </div>
+        </template>
+      </USlideover>
     </template>
   </UDashboardPanel>
 </template>
