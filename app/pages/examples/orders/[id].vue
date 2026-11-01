@@ -157,7 +157,7 @@ useEventListener('beforeunload', (event: BeforeUnloadEvent) => {
         :schema="schema"
         :state="state"
         :validate-on="['change', 'input']"
-        class="w-full max-w-3xl mx-auto space-y-6"
+        class="w-full max-w-3xl space-y-6"
         @submit="onSubmit"
         @error="addAnother = false"
       >

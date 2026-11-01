@@ -101,6 +101,10 @@ const handleSignUp = () => {
               <strong class="block mb-1">Dashboards</strong>
               Use <code class="bg-muted/20 px-1 py-0.5 rounded">max-w-7xl</code> or full fluid width for dense data tables and metrics.
             </li>
+            <li>
+              <strong class="block mb-1">Forms</strong>
+              Use <code class="bg-muted/20 px-1 py-0.5 rounded">max-w-3xl</code>, aligned to the start of the content area rather than centered, so the form shares its left edge with the list it came from.
+            </li>
           </ul>
         </UCard>
 
