@@ -2,7 +2,7 @@
 import type { DropdownMenuItem, Form, FormSubmitEvent } from '@nuxt/ui'
 import { useEventListener } from '@vueuse/core'
 import { z } from 'zod'
-import { orderStatuses, orderStatusMeta, paymentMethods } from '~/composables/useExampleOrders'
+import { orderStatuses, orderStatusMeta, paymentMethods, paymentStatuses } from '~/composables/useExampleOrders'
 
 definePageMeta({ layout: 'dashboard' })
 
@@ -25,6 +25,7 @@ const schema = z.object({
   customer: z.string().trim().min(1, 'Enter the customer name'),
   email: z.email('Enter a valid email address'),
   status: z.enum(orderStatuses),
+  paymentStatus: z.enum(paymentStatuses),
   total: z.number({ error: 'Enter the order total' }).positive('Total must be more than $0.00'),
   paymentMethod: z.enum(['card', 'bank', 'cash']),
   notes: z.string().max(500, 'Keep notes under 500 characters').optional(),
@@ -37,6 +38,7 @@ function initialState(): Partial<Schema> {
     customer: existing?.customer ?? '',
     email: existing?.email ?? '',
     status: existing?.status ?? 'Pending',
+    paymentStatus: existing?.paymentStatus ?? 'Unpaid',
     total: existing?.total,
     paymentMethod: existing?.paymentMethod ?? 'card',
     notes: existing?.notes ?? '',
@@ -193,9 +195,9 @@ useEventListener('beforeunload', (event: BeforeUnloadEvent) => {
 
         <UPageCard
           title="Order details"
-          description="Amount, payment, and current status."
+          description="Amount, order status, and payment."
         >
-          <div class="grid sm:grid-cols-2 gap-4">
+          <div class="grid sm:grid-cols-3 gap-4">
             <UFormField
               label="Total"
               name="total"
@@ -211,7 +213,7 @@ useEventListener('beforeunload', (event: BeforeUnloadEvent) => {
               />
             </UFormField>
             <UFormField
-              label="Status"
+              label="Order status"
               name="status"
               required
             >
@@ -219,6 +221,17 @@ useEventListener('beforeunload', (event: BeforeUnloadEvent) => {
                 v-model="state.status"
                 :items="statusItems"
                 :icon="state.status ? orderStatusMeta[state.status].icon : undefined"
+                class="w-full"
+              />
+            </UFormField>
+            <UFormField
+              label="Payment status"
+              name="paymentStatus"
+              required
+            >
+              <USelect
+                v-model="state.paymentStatus"
+                :items="[...paymentStatuses]"
                 class="w-full"
               />
             </UFormField>

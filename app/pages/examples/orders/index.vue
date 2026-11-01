@@ -2,7 +2,7 @@
 import type { ContextMenuItem, DropdownMenuItem, TableColumn, TableRow, TabsItem } from '@nuxt/ui'
 import { refDebounced } from '@vueuse/core'
 import { getLocalTimeZone, today, type CalendarDate } from '@internationalized/date'
-import { orderStatuses, orderStatusMeta, type Order, type OrderStatus } from '~/composables/useExampleOrders'
+import { orderStatuses, orderStatusMeta, paymentStatuses, paymentStatusColors, type Order, type OrderStatus, type PaymentStatus } from '~/composables/useExampleOrders'
 
 definePageMeta({ layout: 'dashboard' })
 useSeoMeta({ title: 'Orders example' })
@@ -17,8 +17,8 @@ onMounted(() => setTimeout(() => (loading.value = false), 800))
 // Sub-lists, kept in the URL (?view=) so back/forward and shared links work.
 const views = [
   { value: 'all', label: 'All', statuses: [...orderStatuses], emptyTitle: 'No orders yet', emptyDescription: 'Orders you create will show up here.' },
-  { value: 'todo', label: 'To-do', statuses: ['Pending'], emptyTitle: 'All caught up', emptyDescription: 'Pending orders will show up here.' },
-  { value: 'completed', label: 'Completed', statuses: ['Shipped'], emptyTitle: 'No completed orders yet', emptyDescription: 'Shipped orders will show up here.' }
+  { value: 'todo', label: 'To-do', statuses: ['Pending', 'Processing'], emptyTitle: 'All caught up', emptyDescription: 'Pending and processing orders will show up here.' },
+  { value: 'completed', label: 'Completed', statuses: ['Delivered'], emptyTitle: 'No completed orders yet', emptyDescription: 'Delivered orders will show up here.' }
 ] as const satisfies readonly { value: string, label: string, statuses: readonly OrderStatus[], emptyTitle: string, emptyDescription: string }[]
 type ViewValue = typeof views[number]['value']
 
@@ -44,10 +44,16 @@ const debouncedSearch = refDebounced(search, 300)
 const status = ref<OrderStatus | 'all'>('all')
 const viewStatuses = computed<readonly OrderStatus[]>(() => currentView.value.statuses)
 const statusItems = computed(() => [
-  { label: 'All statuses', value: 'all', icon: 'i-lucide-list-filter' },
+  { label: 'All order statuses', value: 'all', icon: 'i-lucide-list-filter' },
   ...viewStatuses.value.map(s => ({ label: s, value: s, icon: orderStatusMeta[s].icon }))
 ])
 watch(view, () => (status.value = 'all'))
+
+const payment = ref<PaymentStatus | 'all'>('all')
+const paymentItems = [
+  { label: 'All payments', value: 'all' },
+  ...paymentStatuses.map(s => ({ label: s, value: s }))
+]
 
 // Date range filter. An empty range means all dates.
 interface DateRange { start: CalendarDate | undefined, end: CalendarDate | undefined }
@@ -77,11 +83,12 @@ const dateLabel = computed(() => {
   return end ? `${formatDate(start.toString())} – ${formatDate(end.toString())}` : formatDate(start.toString())
 })
 
-const hasFilters = computed(() => !!debouncedSearch.value || status.value !== 'all' || !!dateRange.value.start)
+const hasFilters = computed(() => !!debouncedSearch.value || status.value !== 'all' || payment.value !== 'all' || !!dateRange.value.start)
 
 function clearFilters() {
   search.value = ''
   status.value = 'all'
+  payment.value = 'all'
   dateRange.value = { start: undefined, end: undefined }
 }
 
@@ -93,6 +100,7 @@ const filtered = computed(() => {
   return orders.value.filter(o =>
     viewStatuses.value.includes(o.status)
     && (status.value === 'all' || o.status === status.value)
+    && (payment.value === 'all' || o.paymentStatus === payment.value)
     && (!from || (o.date >= from && o.date <= to!))
     && (!q || [o.id, o.customer, o.email].some(v => v.toLowerCase().includes(q)))
   )
@@ -101,7 +109,7 @@ const filtered = computed(() => {
 // Traditional pagination, per the Pagination guideline for data tables.
 const pageSize = 10
 const page = ref(1)
-watch([view, debouncedSearch, status, dateRange], () => (page.value = 1))
+watch([view, debouncedSearch, status, payment, dateRange], () => (page.value = 1))
 const rows = computed(() => filtered.value.slice((page.value - 1) * pageSize, page.value * pageSize))
 const rangeStart = computed(() => filtered.value.length ? (page.value - 1) * pageSize + 1 : 0)
 const rangeEnd = computed(() => Math.min(page.value * pageSize, filtered.value.length))
@@ -111,6 +119,7 @@ const columns: TableColumn<Order>[] = [
   { accessorKey: 'id', header: 'Order', meta: { class: { th: 'w-32' } } },
   { accessorKey: 'customer', header: 'Customer', meta: { class: { td: 'max-w-80' } } },
   { accessorKey: 'status', header: 'Status', meta: { class: { th: 'w-36' } } },
+  { accessorKey: 'paymentStatus', header: 'Payment', meta: { class: { th: 'w-32' } } },
   { accessorKey: 'date', header: 'Date', cell: ({ row }) => formatDate(row.original.date), meta: { class: { th: 'w-36' } } },
   {
     accessorKey: 'total',
@@ -230,7 +239,14 @@ defineShortcuts({
             v-model="status"
             :items="statusItems"
             :icon="status === 'all' ? 'i-lucide-list-filter' : orderStatusMeta[status].icon"
-            aria-label="Filter by status"
+            aria-label="Filter by order status"
+            class="w-48"
+          />
+          <USelect
+            v-model="payment"
+            :items="paymentItems"
+            icon="i-lucide-credit-card"
+            aria-label="Filter by payment status"
             class="w-40"
           />
           <UPopover :content="{ align: 'start' }">
@@ -316,6 +332,15 @@ defineShortcuts({
             />
           </template>
 
+          <!-- Payment is quieter than order status: no icon, soft variant. -->
+          <template #paymentStatus-cell="{ row }">
+            <UBadge
+              :label="row.original.paymentStatus"
+              :color="paymentStatusColors[row.original.paymentStatus]"
+              variant="soft"
+            />
+          </template>
+
           <template #actions-cell="{ row }">
             <UDropdownMenu
               :items="rowActions(row.original)"
@@ -347,7 +372,7 @@ defineShortcuts({
               v-if="hasFilters"
               icon="i-lucide-search-x"
               title="No orders match your filters"
-              description="Try a different search term, status, or date range."
+              description="Try a different search term or filter."
               :actions="[{ label: 'Clear filters', color: 'neutral', variant: 'outline', onClick: clearFilters }]"
             />
             <UEmpty

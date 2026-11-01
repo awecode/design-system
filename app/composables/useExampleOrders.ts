@@ -3,15 +3,26 @@ import type { BadgeProps } from '@nuxt/ui'
 // Mock data store for the Orders examples. Shared across example pages so
 // creating, editing, and deleting an order is reflected everywhere.
 
-export const orderStatuses = ['Pending', 'Paid', 'Shipped', 'Cancelled'] as const
+// Order status tracks fulfillment; payment status is tracked separately below.
+export const orderStatuses = ['Pending', 'Processing', 'Shipped', 'Delivered', 'Cancelled'] as const
 export type OrderStatus = typeof orderStatuses[number]
 
 // Status badge icon and color (see Status Indicators).
 export const orderStatusMeta: Record<OrderStatus, { icon: string, color: BadgeProps['color'] }> = {
-  Pending: { icon: 'i-lucide-circle-dashed', color: 'warning' },
-  Paid: { icon: 'i-lucide-circle-dot', color: 'success' },
-  Shipped: { icon: 'i-lucide-circle-check', color: 'info' },
+  Pending: { icon: 'i-lucide-circle-dashed', color: 'neutral' },
+  Processing: { icon: 'i-lucide-circle-dot', color: 'warning' },
+  Shipped: { icon: 'i-lucide-circle-arrow-right', color: 'info' },
+  Delivered: { icon: 'i-lucide-circle-check', color: 'success' },
   Cancelled: { icon: 'i-lucide-circle-x', color: 'neutral' }
+}
+
+export const paymentStatuses = ['Unpaid', 'Paid', 'Refunded'] as const
+export type PaymentStatus = typeof paymentStatuses[number]
+
+export const paymentStatusColors: Record<PaymentStatus, BadgeProps['color']> = {
+  Unpaid: 'warning',
+  Paid: 'success',
+  Refunded: 'neutral'
 }
 
 export const paymentMethods = [
@@ -27,6 +38,7 @@ export interface Order {
   email: string
   date: string
   status: OrderStatus
+  paymentStatus: PaymentStatus
   total: number
   paymentMethod: PaymentMethod
   notes?: string
@@ -43,7 +55,14 @@ const customers = [
   ['Noah Wilson', 'noah.wilson.purchasing@northwind-trading-company.example.com']
 ] as const
 
-const seedStatuses: OrderStatus[] = ['Paid', 'Pending', 'Shipped', 'Paid', 'Cancelled', 'Shipped']
+const seedStatuses: OrderStatus[] = ['Delivered', 'Pending', 'Shipped', 'Processing', 'Cancelled', 'Delivered']
+
+// Cash is collected on delivery; cancelled orders paid upfront are refunded.
+function seedPayment(status: OrderStatus, method: PaymentMethod): PaymentStatus {
+  if (status === 'Cancelled') return method === 'cash' ? 'Unpaid' : 'Refunded'
+  if (method === 'cash' && status !== 'Delivered') return 'Unpaid'
+  return 'Paid'
+}
 const seedMethods: PaymentMethod[] = ['card', 'card', 'bank', 'cash']
 
 const DAY = 24 * 60 * 60 * 1000
@@ -54,14 +73,17 @@ function createSeed(): Order[] {
   const today = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate())
   return Array.from({ length: 24 }, (_, i) => {
     const [customer, email] = customers[i % customers.length]!
+    const status = seedStatuses[i % seedStatuses.length]!
+    const paymentMethod = seedMethods[i % seedMethods.length]!
     return {
       id: `ORD-${1048 - i}`,
       customer,
       email,
       date: new Date(today - (i * 2 + 1) * DAY).toISOString().slice(0, 10),
-      status: seedStatuses[i % seedStatuses.length]!,
+      status,
+      paymentStatus: seedPayment(status, paymentMethod),
       total: Math.round(((i * 37) % 23 * 41.75 + 18.5) * 100) / 100,
-      paymentMethod: seedMethods[i % seedMethods.length]!
+      paymentMethod
     }
   })
 }
