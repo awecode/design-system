@@ -8,7 +8,7 @@ const navLinks = [
 </script>
 
 <template>
-  <div>
+  <div class="serif-headings">
     <UHeader>
       <template #left>
         <NuxtLink

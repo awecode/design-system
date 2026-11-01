@@ -61,13 +61,13 @@ const openAsyncModal = () => {
     <div class="grid md:grid-cols-2 gap-6">
       <!-- SWR & Caching -->
       <UCard
-        variant="subtle"
+        variant="outline"
         class="flex flex-col"
       >
         <h4 class="font-bold mb-2 flex items-center gap-2">
           <UIcon
             name="i-lucide-database-zap"
-            class="text-primary size-5"
+            class="text-muted size-5"
           />
           Optimistic Loading & SWR
         </h4>
@@ -78,13 +78,13 @@ const openAsyncModal = () => {
 
       <!-- Skeleton & Initial Load -->
       <UCard
-        variant="subtle"
+        variant="outline"
         class="flex flex-col"
       >
         <h4 class="font-bold mb-2 flex items-center gap-2">
           <UIcon
             name="i-lucide-loader"
-            class="text-primary size-5"
+            class="text-muted size-5"
           />
           Skeletons & Initial Load States
         </h4>
@@ -104,13 +104,13 @@ const openAsyncModal = () => {
 
       <!-- Action Feedback -->
       <UCard
-        variant="subtle"
+        variant="outline"
         class="flex flex-col"
       >
         <h4 class="font-bold mb-2 flex items-center gap-2">
           <UIcon
             name="i-lucide-mouse-pointer-click"
-            class="text-primary size-5"
+            class="text-muted size-5"
           />
           Action Feedback
         </h4>
@@ -135,13 +135,13 @@ const openAsyncModal = () => {
 
       <!-- Asynchronous Modals -->
       <UCard
-        variant="subtle"
+        variant="outline"
         class="flex flex-col"
       >
         <h4 class="font-bold mb-2 flex items-center gap-2">
           <UIcon
             name="i-lucide-app-window"
-            class="text-primary size-5"
+            class="text-muted size-5"
           />
           Asynchronous Modals
         </h4>
@@ -201,13 +201,13 @@ const openAsyncModal = () => {
 
       <!-- Debouncing -->
       <UCard
-        variant="subtle"
+        variant="outline"
         class="col-span-1 md:col-span-2 flex flex-col"
       >
         <h4 class="font-bold mb-2 flex items-center gap-2">
           <UIcon
             name="i-lucide-keyboard"
-            class="text-primary size-5"
+            class="text-muted size-5"
           />
           Search & Input Debouncing
         </h4>

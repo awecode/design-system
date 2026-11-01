@@ -77,11 +77,11 @@ function showToast() {
 
 <template>
   <div class="py-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-16">
-    <div class="text-center">
-      <h1 class="text-4xl font-bold tracking-tight sm:text-5xl mb-4">
+    <div>
+      <h1 class="text-3xl font-bold">
         Kitchen Sink
       </h1>
-      <p class="text-xl text-muted max-w-2xl mx-auto">
+      <p class="mt-2 text-lg text-muted">
         Preview of Nuxt UI components.
       </p>
     </div>
@@ -164,7 +164,7 @@ function showToast() {
         UI Elements
       </h2>
       <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-        <UCard variant="subtle">
+        <UCard variant="outline">
           <template #header>
             Avatars & Chips
           </template>
@@ -201,7 +201,7 @@ function showToast() {
           </div>
         </UCard>
 
-        <UCard variant="subtle">
+        <UCard variant="outline">
           <template #header>
             Separators
           </template>
@@ -221,7 +221,7 @@ function showToast() {
           </div>
         </UCard>
 
-        <UCard variant="subtle">
+        <UCard variant="outline">
           <template #header>
             Progress & Loading
           </template>
@@ -250,7 +250,7 @@ function showToast() {
         Forms & Inputs
       </h2>
       <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-        <UCard variant="subtle">
+        <UCard variant="outline">
           <template #header>
             Control Inputs
           </template>
@@ -281,7 +281,7 @@ function showToast() {
           </div>
         </UCard>
 
-        <UCard variant="subtle">
+        <UCard variant="outline">
           <template #header>
             Text Inputs
           </template>
@@ -314,7 +314,7 @@ function showToast() {
           </div>
         </UCard>
 
-        <UCard variant="subtle">
+        <UCard variant="outline">
           <template #header>
             Rich Controls
           </template>
@@ -348,7 +348,7 @@ function showToast() {
         Navigation
       </h2>
       <div class="grid md:grid-cols-2 gap-8">
-        <UCard variant="subtle">
+        <UCard variant="outline">
           <template #header>
             Tabs & Breadcrumbs
           </template>
@@ -372,7 +372,7 @@ function showToast() {
           </div>
         </UCard>
 
-        <UCard variant="subtle">
+        <UCard variant="outline">
           <template #header>
             Pagination
           </template>
@@ -396,7 +396,7 @@ function showToast() {
         Data Table
       </h2>
       <UCard
-        variant="subtle"
+        variant="outline"
         class="overflow-hidden"
         :ui="{ body: 'p-0' }"
       >
@@ -506,7 +506,7 @@ function showToast() {
         Media & Activity
       </h2>
       <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-        <UCard variant="subtle">
+        <UCard variant="outline">
           <template #header>
             Timeline
           </template>
@@ -515,7 +515,7 @@ function showToast() {
           </div>
         </UCard>
 
-        <UCard variant="subtle">
+        <UCard variant="outline">
           <template #header>
             Calendar
           </template>
@@ -525,7 +525,7 @@ function showToast() {
         </UCard>
 
         <UCard
-          variant="subtle"
+          variant="outline"
         >
           <template #header>
             Carousel

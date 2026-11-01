@@ -39,17 +39,27 @@ const nuxtCss = `@import "tailwindcss";
 :root {
   --ui-radius: 0.2rem;
 
-  --shadow-2xs: 0 1px 3px 0px hsl(0 0% 0% / 0.05);
-  --shadow-xs: 0 1px 3px 0px hsl(0 0% 0% / 0.05);
-  --shadow-sm: 0 1px 3px 0px hsl(0 0% 0% / 0.10), 0 1px 2px -1px hsl(0 0% 0% / 0.10);
-  --shadow: 0 1px 3px 0px hsl(0 0% 0% / 0.10), 0 1px 2px -1px hsl(0 0% 0% / 0.10);
-  --shadow-md: 0 1px 3px 0px hsl(0 0% 0% / 0.10), 0 2px 4px -1px hsl(0 0% 0% / 0.10);
-  --shadow-lg: 0 1px 3px 0px hsl(0 0% 0% / 0.10), 0 4px 6px -1px hsl(0 0% 0% / 0.10);
-  --shadow-xl: 0 1px 3px 0px hsl(0 0% 0% / 0.10), 0 8px 10px -1px hsl(0 0% 0% / 0.10);
-  --shadow-2xl: 0 1px 3px 0px hsl(0 0% 0% / 0.25);
+  /*
+   * Surfaces stay flat: separate regions with borders, not shadows.
+   * xs/sm are barely there. md and up are for layers that float above
+   * the page (menus, popovers, modals, command menu).
+   */
+  --shadow-2xs: 0 1px 1px 0px hsl(0 0% 0% / 0.03);
+  --shadow-xs: 0 1px 2px 0px hsl(0 0% 0% / 0.04);
+  --shadow-sm: 0 1px 2px 0px hsl(0 0% 0% / 0.05);
+  --shadow: 0 1px 2px 0px hsl(0 0% 0% / 0.05);
+  --shadow-md: 0 4px 12px -2px hsl(0 0% 0% / 0.08), 0 2px 4px -2px hsl(0 0% 0% / 0.05);
+  --shadow-lg: 0 8px 24px -4px hsl(0 0% 0% / 0.10), 0 2px 6px -2px hsl(0 0% 0% / 0.05);
+  --shadow-xl: 0 16px 48px -8px hsl(0 0% 0% / 0.16), 0 4px 12px -4px hsl(0 0% 0% / 0.06);
+  --shadow-2xl: 0 24px 64px -12px hsl(0 0% 0% / 0.24);
 }
 
-h1, h2, h3 {
+/*
+ * App interfaces use the sans font for everything, headings included.
+ * Serif headings are reserved for docs and marketing pages: add the
+ * .serif-headings class to their layout wrapper.
+ */
+.serif-headings :is(h1, h2, h3) {
   @apply font-serif;
 }`
 
@@ -100,14 +110,14 @@ const tailwindThemeCss = `@import "tailwindcss";
   --shadow-spread: 0px;
   --shadow-opacity: 0.1;
   --shadow-color: oklch(0 0 0);
-  --shadow-2xs: 0 1px 3px 0px hsl(0 0% 0% / 0.05);
-  --shadow-xs: 0 1px 3px 0px hsl(0 0% 0% / 0.05);
-  --shadow-sm: 0 1px 3px 0px hsl(0 0% 0% / 0.10), 0 1px 2px -1px hsl(0 0% 0% / 0.10);
-  --shadow: 0 1px 3px 0px hsl(0 0% 0% / 0.10), 0 1px 2px -1px hsl(0 0% 0% / 0.10);
-  --shadow-md: 0 1px 3px 0px hsl(0 0% 0% / 0.10), 0 2px 4px -1px hsl(0 0% 0% / 0.10);
-  --shadow-lg: 0 1px 3px 0px hsl(0 0% 0% / 0.10), 0 4px 6px -1px hsl(0 0% 0% / 0.10);
-  --shadow-xl: 0 1px 3px 0px hsl(0 0% 0% / 0.10), 0 8px 10px -1px hsl(0 0% 0% / 0.10);
-  --shadow-2xl: 0 1px 3px 0px hsl(0 0% 0% / 0.25);
+  --shadow-2xs: 0 1px 1px 0px hsl(0 0% 0% / 0.03);
+  --shadow-xs: 0 1px 2px 0px hsl(0 0% 0% / 0.04);
+  --shadow-sm: 0 1px 2px 0px hsl(0 0% 0% / 0.05);
+  --shadow: 0 1px 2px 0px hsl(0 0% 0% / 0.05);
+  --shadow-md: 0 4px 12px -2px hsl(0 0% 0% / 0.08), 0 2px 4px -2px hsl(0 0% 0% / 0.05);
+  --shadow-lg: 0 8px 24px -4px hsl(0 0% 0% / 0.10), 0 2px 6px -2px hsl(0 0% 0% / 0.05);
+  --shadow-xl: 0 16px 48px -8px hsl(0 0% 0% / 0.16), 0 4px 12px -4px hsl(0 0% 0% / 0.06);
+  --shadow-2xl: 0 24px 64px -12px hsl(0 0% 0% / 0.24);
   --tracking-normal: 0em;
   --spacing: 0.25rem;
 }
@@ -155,14 +165,14 @@ const tailwindThemeCss = `@import "tailwindcss";
   --shadow-spread: 0px;
   --shadow-opacity: 0.1;
   --shadow-color: oklch(0 0 0);
-  --shadow-2xs: 0 1px 3px 0px hsl(0 0% 0% / 0.05);
-  --shadow-xs: 0 1px 3px 0px hsl(0 0% 0% / 0.05);
-  --shadow-sm: 0 1px 3px 0px hsl(0 0% 0% / 0.10), 0 1px 2px -1px hsl(0 0% 0% / 0.10);
-  --shadow: 0 1px 3px 0px hsl(0 0% 0% / 0.10), 0 1px 2px -1px hsl(0 0% 0% / 0.10);
-  --shadow-md: 0 1px 3px 0px hsl(0 0% 0% / 0.10), 0 2px 4px -1px hsl(0 0% 0% / 0.10);
-  --shadow-lg: 0 1px 3px 0px hsl(0 0% 0% / 0.10), 0 4px 6px -1px hsl(0 0% 0% / 0.10);
-  --shadow-xl: 0 1px 3px 0px hsl(0 0% 0% / 0.10), 0 8px 10px -1px hsl(0 0% 0% / 0.10);
-  --shadow-2xl: 0 1px 3px 0px hsl(0 0% 0% / 0.25);
+  --shadow-2xs: 0 1px 1px 0px hsl(0 0% 0% / 0.03);
+  --shadow-xs: 0 1px 2px 0px hsl(0 0% 0% / 0.04);
+  --shadow-sm: 0 1px 2px 0px hsl(0 0% 0% / 0.05);
+  --shadow: 0 1px 2px 0px hsl(0 0% 0% / 0.05);
+  --shadow-md: 0 4px 12px -2px hsl(0 0% 0% / 0.08), 0 2px 4px -2px hsl(0 0% 0% / 0.05);
+  --shadow-lg: 0 8px 24px -4px hsl(0 0% 0% / 0.10), 0 2px 6px -2px hsl(0 0% 0% / 0.05);
+  --shadow-xl: 0 16px 48px -8px hsl(0 0% 0% / 0.16), 0 4px 12px -4px hsl(0 0% 0% / 0.06);
+  --shadow-2xl: 0 24px 64px -12px hsl(0 0% 0% / 0.24);
 }
 
 @theme inline {
@@ -227,7 +237,12 @@ const tailwindThemeCss = `@import "tailwindcss";
   }
 }
 
-h1, h2, h3 {
+/*
+ * App interfaces use the sans font for everything, headings included.
+ * Serif headings are reserved for docs and marketing pages: add the
+ * .serif-headings class to their layout wrapper.
+ */
+.serif-headings :is(h1, h2, h3) {
   @apply font-serif;
 }`
 

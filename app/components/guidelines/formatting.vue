@@ -4,18 +4,18 @@
     <h2 class="text-2xl font-bold flex items-center gap-2 mb-6">
       <UIcon
         name="i-lucide-scan-text"
-        class="size-6 text-primary"
+        class="size-6 text-muted"
       />
       Formatting
     </h2>
     <div class="grid md:grid-cols-2 gap-6">
       <UCard
-        variant="subtle"
+        variant="outline"
       >
         <h4 class="font-bold mb-2 flex items-center gap-2">
           <UIcon
             name="i-lucide-calendar-clock"
-            class="text-primary size-5"
+            class="text-muted size-5"
           />
           Date & Time Formats
         </h4>
@@ -25,12 +25,12 @@
       </UCard>
 
       <UCard
-        variant="subtle"
+        variant="outline"
       >
         <h4 class="font-bold mb-2 flex items-center gap-2">
           <UIcon
             name="i-lucide-dollar-sign"
-            class="text-primary size-5"
+            class="text-muted size-5"
           />
           Currency Formatting
         </h4>
@@ -40,12 +40,12 @@
       </UCard>
 
       <UCard
-        variant="subtle"
+        variant="outline"
       >
         <h4 class="font-bold mb-2 flex items-center gap-2">
           <UIcon
             name="i-lucide-case-sensitive"
-            class="text-primary size-5"
+            class="text-muted size-5"
           />
           Capitalization
         </h4>
@@ -54,12 +54,12 @@
         </p>
       </UCard>
       <UCard
-        variant="subtle"
+        variant="outline"
       >
         <h4 class="font-bold mb-2 flex items-center gap-2">
           <UIcon
             name="i-lucide-type"
-            class="text-primary"
+            class="text-muted"
           /> Pluralization
         </h4>
         <p class="text-sm text-muted mb-4">

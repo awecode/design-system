@@ -38,19 +38,19 @@ function copyToClipboard(text: string, id: string) {
     <h2 class="text-2xl font-bold flex items-center gap-2 mb-6 pb-4">
       <UIcon
         name="i-lucide-palette"
-        class="size-6 text-primary"
+        class="size-6 text-muted"
       />
       Core Visual Identity
     </h2>
 
     <div class="grid md:grid-cols-2 gap-6">
       <UCard
-        variant="subtle"
+        variant="outline"
       >
         <h3 class="text-lg font-bold mb-2 flex items-center gap-2">
           <UIcon
             name="i-lucide-swatch-book"
-            class="text-primary size-5"
+            class="text-muted size-5"
           />
           Color Palette
         </h3>
@@ -146,12 +146,12 @@ function copyToClipboard(text: string, id: string) {
       </UCard>
 
       <UCard
-        variant="subtle"
+        variant="outline"
       >
         <h3 class="text-lg font-bold mb-2 flex items-center gap-2">
           <UIcon
             name="i-lucide-type"
-            class="text-primary size-5"
+            class="text-muted size-5"
           />
           Typography
         </h3>
@@ -159,7 +159,7 @@ function copyToClipboard(text: string, id: string) {
           <p>Our typographic scale is designed for readability and clear hierarchy, utilizing three primary font families:</p>
           <ul class="list-disc list-inside space-y-1">
             <li>
-              <strong>UI & Content: </strong>
+              <strong>UI, content & app headings: </strong>
               <a
                 href="https://fonts.google.com/specimen/PT+Sans"
                 target="_blank"
@@ -167,7 +167,7 @@ function copyToClipboard(text: string, id: string) {
               >PT Sans</a> (Sans-serif)
             </li>
             <li class="font-serif">
-              <strong>Headings & Prose: </strong>
+              <strong>Docs & marketing headings: </strong>
               <a
                 href="https://fonts.google.com/specimen/PT+Serif"
                 target="_blank"
@@ -183,7 +183,7 @@ function copyToClipboard(text: string, id: string) {
               >Fira Code</a> (Monospace)
             </li>
           </ul>
-          <p>Base font size is <code class="bg-muted/20 px-1 py-0.5 rounded">16px</code> with a <code class="bg-muted/20 px-1 py-0.5 rounded">1.5</code> line height. Headings should be strictly bold (700 or 800 weight).</p>
+          <p>In app interfaces, body text is <code class="bg-muted/20 px-1 py-0.5 rounded">14px</code> and headings are sans-serif in semibold (600). Docs and marketing pages use a <code class="bg-muted/20 px-1 py-0.5 rounded">16px</code> base with a <code class="bg-muted/20 px-1 py-0.5 rounded">1.5</code> line height and bold serif headings.</p>
         </div>
       </UCard>
     </div>

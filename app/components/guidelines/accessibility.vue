@@ -4,20 +4,20 @@
     <h2 class="text-2xl font-bold flex items-center gap-2 mb-6 pb-4">
       <UIcon
         name="i-lucide-accessibility"
-        class="size-6 text-primary"
+        class="size-6 text-muted"
       />
       Accessibility (a11y)
     </h2>
     <div class="grid md:grid-cols-2 gap-6">
       <!-- Focus States -->
       <UCard
-        variant="subtle"
+        variant="outline"
         class="flex flex-col"
       >
         <h4 class="font-bold mb-2 flex items-center gap-2">
           <UIcon
             name="i-lucide-keyboard"
-            class="text-primary size-5"
+            class="text-muted size-5"
           />
           Keyboard Focus States
         </h4>
@@ -35,13 +35,13 @@
 
       <!-- Alt Text -->
       <UCard
-        variant="subtle"
+        variant="outline"
         class="flex flex-col"
       >
         <h4 class="font-bold mb-2 flex items-center gap-2">
           <UIcon
             name="i-lucide-image"
-            class="text-primary size-5"
+            class="text-muted size-5"
           />
           Image Alt Text
         </h4>
@@ -75,13 +75,13 @@
       </UCard>
 
       <UCard
-        variant="subtle"
+        variant="outline"
         class="flex flex-col"
       >
         <h4 class="font-bold flex items-center gap-2 mb-2">
           <UIcon
             name="i-lucide-contrast"
-            class="text-primary"
+            class="text-muted"
           /> Contrast Ratio
         </h4>
         <p class="text-sm text-muted">
@@ -94,13 +94,13 @@
       </UCard>
 
       <UCard
-        variant="subtle"
+        variant="outline"
         class="bg-elevated/50 flex flex-col"
       >
         <h4 class="font-bold mb-2 flex items-center gap-2">
           <UIcon
             name="i-lucide-message-square"
-            class="text-primary"
+            class="text-muted"
           /> Icons & Tooltips
         </h4>
         <p class="text-sm text-muted mb-3">

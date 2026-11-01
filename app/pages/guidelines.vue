@@ -1,15 +1,11 @@
 <template>
   <div class="py-12 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto space-y-16">
     <!-- Header -->
-    <div class="text-center space-y-4">
-      <UIcon
-        name="i-lucide-book-open"
-        class="size-16 text-primary mx-auto mb-4 drop-shadow-sm"
-      />
-      <h1 class="text-4xl sm:text-5xl font-extrabold tracking-tight">
+    <div>
+      <h1 class="text-3xl font-bold">
         Design Guidelines
       </h1>
-      <p class="text-xl text-muted max-w-2xl mx-auto">
+      <p class="mt-2 text-lg text-muted">
         The official standards for creating consistent interfaces.
       </p>
     </div>
@@ -21,7 +17,7 @@
       <h2 class="text-2xl font-bold flex items-center gap-2 mb-4">
         <UIcon
           name="i-lucide-ruler"
-          class="size-6 text-primary"
+          class="size-6 text-muted"
         />
         Design System & Best Practices
       </h2>
@@ -31,6 +27,7 @@
       </p>
 
       <div class="space-y-12">
+        <GuidelinesInteraction />
         <GuidelinesInterface />
         <GuidelinesData />
       </div>

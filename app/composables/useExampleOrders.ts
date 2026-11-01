@@ -4,6 +4,14 @@
 export const orderStatuses = ['Pending', 'Paid', 'Shipped', 'Cancelled'] as const
 export type OrderStatus = typeof orderStatuses[number]
 
+// Status is shown as icon + label, with color on the icon only (see Status Indicators).
+export const orderStatusMeta: Record<OrderStatus, { icon: string, class: string }> = {
+  Pending: { icon: 'i-lucide-circle-dashed', class: 'text-dimmed' },
+  Paid: { icon: 'i-lucide-circle-dot', class: 'text-warning' },
+  Shipped: { icon: 'i-lucide-circle-check', class: 'text-success' },
+  Cancelled: { icon: 'i-lucide-circle-x', class: 'text-dimmed' }
+}
+
 export const paymentMethods = [
   { value: 'card', label: 'Card' },
   { value: 'bank', label: 'Bank transfer' },
@@ -71,8 +79,14 @@ export function useExampleOrders() {
     return order
   }
 
+  // Returns a function that puts the order back where it was, for Undo.
   function remove(id: string) {
-    orders.value = orders.value.filter(o => o.id !== id)
+    const index = orders.value.findIndex(o => o.id === id)
+    if (index === -1) return () => {}
+    const [removed] = orders.value.splice(index, 1)
+    return () => {
+      if (removed) orders.value.splice(index, 0, removed)
+    }
   }
 
   return { orders, save, remove }

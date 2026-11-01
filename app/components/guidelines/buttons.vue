@@ -19,13 +19,13 @@ const saveOptions = [
     <div class="grid md:grid-cols-2 gap-6">
       <!-- Primary vs Secondary -->
       <UCard
-        variant="subtle"
+        variant="outline"
         class="flex flex-col"
       >
         <h4 class="font-bold mb-2 flex items-center gap-2">
           <UIcon
             name="i-lucide-mouse-pointer-click"
-            class="text-primary size-5"
+            class="text-muted size-5"
           />
           Primary vs. Secondary Actions
         </h4>
@@ -48,13 +48,13 @@ const saveOptions = [
 
       <!-- Ghost Variant -->
       <UCard
-        variant="subtle"
+        variant="outline"
         class="flex flex-col"
       >
         <h4 class="font-bold mb-2 flex items-center gap-2">
           <UIcon
             name="i-lucide-ghost"
-            class="text-primary size-5"
+            class="text-muted size-5"
           />
           The Ghost Variant
         </h4>
@@ -77,13 +77,13 @@ const saveOptions = [
 
       <!-- Dropdown Actions -->
       <UCard
-        variant="subtle"
+        variant="outline"
         class="flex flex-col"
       >
         <h4 class="font-bold mb-2 flex items-center gap-2">
           <UIcon
             name="i-lucide-chevron-down-square"
-            class="text-primary size-5"
+            class="text-muted size-5"
           />
           Split Buttons & Dropdowns
         </h4>
@@ -115,13 +115,13 @@ const saveOptions = [
 
       <!-- Icon Buttons -->
       <UCard
-        variant="subtle"
+        variant="outline"
         class="flex flex-col"
       >
         <h4 class="font-bold mb-2 flex items-center gap-2">
           <UIcon
             name="i-lucide-sparkles"
-            class="text-primary size-5"
+            class="text-muted size-5"
           />
           Icons within Buttons
         </h4>

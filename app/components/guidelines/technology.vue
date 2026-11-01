@@ -4,19 +4,19 @@
     <h2 class="text-2xl font-bold flex items-center gap-2 mb-6 pb-4">
       <UIcon
         name="i-lucide-blocks"
-        class="size-6 text-primary"
+        class="size-6 text-muted"
       />
       Preferred Libraries
     </h2>
     <div class="grid md:grid-cols-3 gap-6">
       <UCard
-        variant="subtle"
+        variant="outline"
         class="relative overflow-hidden group border-transparent hover:border-primary/30 transition-colors"
       >
         <div class="absolute inset-0 bg-primary/5 opacity-0 group-hover:opacity-100 transition-opacity" />
         <UIcon
           name="i-simple-icons-nuxtdotjs"
-          class="size-8 text-primary mb-4"
+          class="size-8 text-muted mb-4"
         />
         <h3 class="text-lg font-bold mb-2">
           Nuxt UI
@@ -27,13 +27,13 @@
       </UCard>
 
       <UCard
-        variant="subtle"
+        variant="outline"
         class="relative overflow-hidden group border-transparent hover:border-primary/30 transition-colors"
       >
         <div class="absolute inset-0 bg-primary/5 opacity-0 group-hover:opacity-100 transition-opacity" />
         <UIcon
           name="i-lucide-sparkles"
-          class="size-8 text-primary mb-4"
+          class="size-8 text-muted mb-4"
         />
         <h3 class="text-lg font-bold mb-2">
           Lucide Icons
@@ -54,13 +54,13 @@
       </UCard>
 
       <UCard
-        variant="subtle"
+        variant="outline"
         class="relative overflow-hidden group border-transparent hover:border-primary/30 transition-colors"
       >
         <div class="absolute inset-0 bg-primary/5 opacity-0 group-hover:opacity-100 transition-opacity" />
         <UIcon
           name="i-lucide-box"
-          class="size-8 text-primary mb-4"
+          class="size-8 text-muted mb-4"
         />
         <h3 class="text-lg font-bold mb-2">
           Quasar Framework

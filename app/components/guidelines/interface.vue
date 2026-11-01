@@ -1,8 +1,18 @@
 <script setup lang="ts">
 const isDeleteModalOpen = ref(false)
+const isArchived = ref(false)
 const isAgreed = ref(false)
 const isSigningUp = ref(false)
 const toast = useToast()
+
+function archiveProject() {
+  isArchived.value = true
+  toast.add({
+    title: 'Project archived',
+    icon: 'i-lucide-archive',
+    actions: [{ label: 'Undo', color: 'neutral', variant: 'outline', onClick: () => { isArchived.value = false } }]
+  })
+}
 
 const handleSignUp = () => {
   if (!isAgreed.value || isSigningUp.value) return
@@ -30,12 +40,12 @@ const handleSignUp = () => {
       <div class="grid md:grid-cols-3 gap-6">
         <!-- Spacing Scale -->
         <UCard
-          variant="subtle"
+          variant="outline"
         >
           <h4 class="font-bold mb-2 flex items-center gap-2">
             <UIcon
               name="i-lucide-ruler"
-              class="text-primary size-5"
+              class="text-muted size-5"
             />
             Spacing Scale
           </h4>
@@ -46,12 +56,12 @@ const handleSignUp = () => {
 
         <!-- Z-Index -->
         <UCard
-          variant="subtle"
+          variant="outline"
         >
           <h4 class="font-bold mb-2 flex items-center gap-2">
             <UIcon
               name="i-lucide-layers"
-              class="text-primary size-5"
+              class="text-muted size-5"
             />
             Z-Index Hierarchy
           </h4>
@@ -76,12 +86,12 @@ const handleSignUp = () => {
 
         <!-- Max Widths -->
         <UCard
-          variant="subtle"
+          variant="outline"
         >
           <h4 class="font-bold mb-2 flex items-center gap-2">
             <UIcon
               name="i-lucide-monitor"
-              class="text-primary size-5"
+              class="text-muted size-5"
             />
             Max Widths
           </h4>
@@ -101,12 +111,12 @@ const handleSignUp = () => {
         </UCard>
 
         <UCard
-          variant="subtle"
+          variant="outline"
         >
           <h3 class="text-lg font-bold mb-2 flex items-center gap-2">
             <UIcon
               name="i-lucide-scaling"
-              class="text-primary size-5"
+              class="text-muted size-5"
             />
             Border Radii
           </h3>
@@ -117,17 +127,17 @@ const handleSignUp = () => {
 
         <!-- Shadows & Elevations -->
         <UCard
-          variant="subtle"
+          variant="outline"
         >
           <h3 class="text-lg font-bold mb-2 flex items-center gap-2">
             <UIcon
               name="i-lucide-layers"
-              class="text-primary size-5"
+              class="text-muted size-5"
             />
-            Shadows & Elevations
+            Surfaces & Elevation
           </h3>
           <p class="text-sm text-muted">
-            Depth is established using custom, softer tweaked shadows (low opacity, diffuse spread) to dictate the z-axis hierarchy. Use <code class="bg-muted/20 px-1 py-0.5 rounded">shadow-sm</code> for standard cards, <code class="bg-muted/20 px-1 py-0.5 rounded">shadow-md</code> for dropdowns and popovers, and <code class="bg-muted/20 px-1 py-0.5 rounded">shadow-xl</code> for blocking overlays like modals.
+            Keep surfaces flat. Separate regions with 1px borders (<code class="bg-muted/20 px-1 py-0.5 rounded">border-default</code>) and small background shifts (<code class="bg-muted/20 px-1 py-0.5 rounded">bg-elevated</code>), not shadows or nested cards. Shadows are only for layers that float above the page: <code class="bg-muted/20 px-1 py-0.5 rounded">shadow-md</code> for menus and popovers, and <code class="bg-muted/20 px-1 py-0.5 rounded">shadow-xl</code> for modals and the command menu.
           </p>
         </UCard>
       </div>
@@ -142,12 +152,12 @@ const handleSignUp = () => {
       </h3>
       <div class="grid md:grid-cols-2 gap-6">
         <UCard
-          variant="subtle"
+          variant="outline"
         >
           <h4 class="font-bold mb-2 flex items-center gap-2">
             <UIcon
               name="i-lucide-panel-right-open"
-              class="text-primary size-5"
+              class="text-muted size-5"
             />
             Modals vs. Slide-overs
           </h4>
@@ -190,12 +200,12 @@ const handleSignUp = () => {
         </UCard>
 
         <UCard
-          variant="subtle"
+          variant="outline"
         >
           <h4 class="font-bold mb-2 flex items-center gap-2">
             <UIcon
               name="i-lucide-list-ordered"
-              class="text-primary size-5"
+              class="text-muted size-5"
             />
             Pagination vs. Infinite Scroll
           </h4>
@@ -205,13 +215,13 @@ const handleSignUp = () => {
         </UCard>
 
         <UCard
-          variant="subtle"
+          variant="outline"
           class="h-full"
         >
           <h4 class="font-bold mb-2 flex items-center gap-2">
             <UIcon
               name="i-lucide-folder-tree"
-              class="text-primary"
+              class="text-muted"
             /> Expand / Collapse Components
           </h4>
           <p class="text-sm text-muted mb-3">
@@ -226,12 +236,12 @@ const handleSignUp = () => {
         </UCard>
 
         <UCard
-          variant="subtle"
+          variant="outline"
         >
           <h4 class="font-bold mb-2 flex items-center gap-2">
             <UIcon
               name="i-lucide-more-horizontal"
-              class="text-primary size-5"
+              class="text-muted size-5"
             />
             Text Truncation
           </h4>
@@ -250,12 +260,12 @@ const handleSignUp = () => {
       <div class="grid md:grid-cols-2 gap-6">
         <div>
           <UCard
-            variant="subtle"
+            variant="outline"
           >
             <h4 class="font-bold mb-2 flex items-center gap-2">
               <UIcon
                 name="i-lucide-zap"
-                class="text-primary"
+                class="text-muted"
               /> Autofocus
             </h4>
             <p class="text-sm text-muted">
@@ -264,56 +274,66 @@ const handleSignUp = () => {
           </UCard>
 
           <UCard
-            variant="subtle"
+            variant="outline"
             class="mt-4"
           >
             <h4 class="font-bold mb-2 flex items-center gap-2">
               <UIcon
                 name="i-lucide-trash-2"
-                class="text-primary size-5"
+                class="text-muted size-5"
               />
               Destructive Actions
             </h4>
             <p class="text-sm text-muted mb-4">
-              Always require explicit confirmation dialogs for deletions or irreversible actions. Destructive buttons must use the <code class="bg-muted/20 px-1 py-0.5 rounded">error</code> color variant to signal danger and must never be the default focused element when a view renders.
+              Do not interrupt people for actions they can take back. When a delete or archive is recoverable, apply it immediately and show a toast with an <strong>Undo</strong> action. Ask for confirmation in a dialog only when the action is permanent or affects many items at once. Destructive buttons use the <code class="bg-muted/20 px-1 py-0.5 rounded">error</code> color and must never be the default focused element.
             </p>
-            <UModal
-              v-model:open="isDeleteModalOpen"
-              title="Delete Account"
-              description="Are you absolutely sure? This action cannot be undone and will permanently delete your account data."
-            >
+            <div class="flex flex-wrap gap-2">
               <UButton
-                label="Delete Account"
-                color="error"
+                :label="isArchived ? 'Archived' : 'Archive project'"
+                icon="i-lucide-archive"
+                color="neutral"
                 variant="outline"
-                icon="i-lucide-trash-2"
+                :disabled="isArchived"
+                @click="archiveProject"
               />
-              <template #footer>
-                <div class="flex justify-end gap-2 w-full">
-                  <UButton
-                    label="Cancel"
-                    color="neutral"
-                    variant="ghost"
-                    @click="isDeleteModalOpen = false"
-                  />
-                  <UButton
-                    label="Confirm Deletion"
-                    color="error"
-                    @click="isDeleteModalOpen = false"
-                  />
-                </div>
-              </template>
-            </UModal>
+              <UModal
+                v-model:open="isDeleteModalOpen"
+                title="Delete account permanently?"
+                description="Your account and all its data will be deleted. This cannot be undone."
+              >
+                <UButton
+                  label="Delete account"
+                  color="error"
+                  variant="outline"
+                  icon="i-lucide-trash-2"
+                />
+                <template #footer>
+                  <div class="flex justify-end gap-2 w-full">
+                    <UButton
+                      label="Cancel"
+                      color="neutral"
+                      variant="ghost"
+                      @click="isDeleteModalOpen = false"
+                    />
+                    <UButton
+                      label="Delete account"
+                      color="error"
+                      @click="isDeleteModalOpen = false"
+                    />
+                  </div>
+                </template>
+              </UModal>
+            </div>
           </UCard>
         </div>
 
         <UCard
-          variant="subtle"
+          variant="outline"
         >
           <h4 class="font-bold mb-2 flex items-center gap-2">
             <UIcon
               name="i-lucide-check-square"
-              class="text-primary"
+              class="text-muted"
             /> Form Submissions
           </h4>
           <ul class="text-sm text-muted space-y-2 list-disc list-inside mb-4">
@@ -364,17 +384,17 @@ const handleSignUp = () => {
       </h3>
       <div class="grid md:grid-cols-2 gap-6">
         <UCard
-          variant="subtle"
+          variant="outline"
           class="h-full"
         >
           <h4 class="font-bold mb-2 flex items-center gap-2">
             <UIcon
               name="i-lucide-bell-ring"
-              class="text-primary"
+              class="text-muted"
             /> Alerts & Notifications
           </h4>
           <p class="text-sm text-muted mb-4">
-            Use top-right <strong>Toast Notifications</strong> exclusively for temporary success states or transient feedback. Use inline <strong>Alerts</strong> (using the <code>outline</code> variant) for persistent, page-level issues or warnings that require user resolution.
+            Use top-right <strong>Toast Notifications</strong> exclusively for temporary success states or transient feedback. Keep them to a short title, and when the action can be reversed, include an <strong>Undo</strong> action in the toast. Use inline <strong>Alerts</strong> (using the <code>outline</code> variant) for persistent, page-level issues or warnings that require user resolution.
           </p>
           <UAlert
             title="Some information"
@@ -386,17 +406,17 @@ const handleSignUp = () => {
         </UCard>
 
         <UCard
-          variant="subtle"
+          variant="outline"
         >
           <h4 class="font-bold mb-2 flex items-center gap-2">
             <UIcon
               name="i-lucide-layout-list"
-              class="text-primary size-5"
+              class="text-muted size-5"
             />
             Empty States
           </h4>
           <p class="text-sm text-muted mb-4">
-            When a table or list has no data, never leave it completely blank. Always include a relevant icon or illustration, a concise helpful message explaining the empty state, and a clear call-to-action (CTA) to help the user create their first item.
+            When a table or list has no data, never leave it completely blank. Always include a relevant icon or illustration, a concise helpful message explaining the empty state, and a clear call-to-action (CTA) to help the user create their first item. Show the CTA's keyboard shortcut next to it.
           </p>
           <div class="text-center py-6 px-4 border border-dashed border-default rounded-lg bg-background/50">
             <UIcon
@@ -409,23 +429,29 @@ const handleSignUp = () => {
             <p class="text-xs text-muted mb-4">
               Create your first document to get started.
             </p>
-            <UButton
-              icon="i-lucide-plus"
-              label="New Document"
-              size="xs"
-              color="neutral"
-              variant="outline"
-            />
+            <div class="flex items-center justify-center gap-2">
+              <UButton
+                icon="i-lucide-plus"
+                label="New document"
+                size="xs"
+                color="neutral"
+                variant="outline"
+              />
+              <span class="text-xs text-dimmed">or press <UKbd
+                value="C"
+                size="sm"
+              /></span>
+            </div>
           </div>
         </UCard>
 
         <UCard
-          variant="subtle"
+          variant="outline"
         >
           <h4 class="font-bold mb-2 flex items-center gap-2">
             <UIcon
               name="i-lucide-server-crash"
-              class="text-primary size-5"
+              class="text-muted size-5"
             />
             404 & 500 Pages
           </h4>

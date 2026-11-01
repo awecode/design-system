@@ -4,7 +4,7 @@
     <h2 class="text-2xl font-bold flex items-center gap-2 mb-6 pb-4">
       <UIcon
         name="i-lucide-type"
-        class="size-6 text-primary"
+        class="size-6 text-muted"
       />
       Brand Naming & Terminology
     </h2>
@@ -50,7 +50,7 @@
           <h3 class="text-sm font-bold flex items-center gap-2">
             <UIcon
               name="i-lucide-info"
-              class="size-5 text-primary"
+              class="size-5 text-muted"
             />
             Casing Exceptions
           </h3>
@@ -85,7 +85,7 @@
             <div class="flex items-center gap-2">
               <UIcon
                 name="i-lucide-scale"
-                class="size-5 text-primary"
+                class="size-5 text-muted"
               />
               <h3 class="font-bold">
                 Legal Entities
@@ -99,14 +99,14 @@
             <li class="flex items-center gap-3 text-sm font-bold bg-background/50 p-2 rounded border border-default">
               <UIcon
                 name="i-lucide-building-2"
-                class="text-primary size-5"
+                class="text-muted size-5"
               />
               Awecode Solutions Pvt Ltd
             </li>
             <li class="flex items-center gap-3 text-sm font-bold bg-background/50 p-2 rounded border border-default">
               <UIcon
                 name="i-lucide-building"
-                class="text-primary size-5"
+                class="text-muted size-5"
               />
               Awecode LLC
             </li>

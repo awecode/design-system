@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import type { BadgeProps, DropdownMenuItem, TableColumn } from '@nuxt/ui'
+import type { ContextMenuItem, DropdownMenuItem, TableColumn, TableRow } from '@nuxt/ui'
 import { refDebounced } from '@vueuse/core'
-import { orderStatuses, type Order, type OrderStatus } from '~/composables/useExampleOrders'
+import { orderStatuses, orderStatusMeta, type Order, type OrderStatus } from '~/composables/useExampleOrders'
 
 definePageMeta({ layout: 'dashboard' })
 useSeoMeta({ title: 'Orders example' })
@@ -17,7 +17,10 @@ onMounted(() => setTimeout(() => (loading.value = false), 800))
 const search = ref('')
 const debouncedSearch = refDebounced(search, 300)
 const status = ref<OrderStatus | 'all'>('all')
-const statusItems = [{ label: 'All statuses', value: 'all' }, ...orderStatuses.map(s => ({ label: s, value: s }))]
+const statusItems = [
+  { label: 'All statuses', value: 'all', icon: 'i-lucide-list-filter' },
+  ...orderStatuses.map(s => ({ label: s, value: s, icon: orderStatusMeta[s].icon }))
+]
 const hasFilters = computed(() => !!debouncedSearch.value || status.value !== 'all')
 
 function clearFilters() {
@@ -41,54 +44,59 @@ const rows = computed(() => filtered.value.slice((page.value - 1) * pageSize, pa
 const rangeStart = computed(() => filtered.value.length ? (page.value - 1) * pageSize + 1 : 0)
 const rangeEnd = computed(() => Math.min(page.value * pageSize, filtered.value.length))
 
-const statusColors: Record<OrderStatus, BadgeProps['color']> = {
-  Pending: 'warning',
-  Paid: 'success',
-  Shipped: 'info',
-  Cancelled: 'neutral'
-}
-
 const columns: TableColumn<Order>[] = [
-  { accessorKey: 'id', header: 'Order' },
-  { accessorKey: 'customer', header: 'Customer', meta: { class: { td: 'max-w-64' } } },
-  { accessorKey: 'date', header: 'Date', cell: ({ row }) => formatDate(row.original.date) },
+  { accessorKey: 'id', header: 'Order', meta: { class: { td: 'w-28' } } },
+  { accessorKey: 'customer', header: 'Customer', meta: { class: { td: 'max-w-80' } } },
   { accessorKey: 'status', header: 'Status' },
+  { accessorKey: 'date', header: 'Date', cell: ({ row }) => formatDate(row.original.date) },
   {
     accessorKey: 'total',
     header: 'Total',
     cell: ({ row }) => formatCurrency(row.original.total),
-    meta: { class: { th: 'text-right', td: 'text-right tabular-nums' } }
+    meta: { class: { th: 'text-right', td: 'text-right tabular-nums text-highlighted' } }
   },
   { id: 'actions', meta: { class: { td: 'w-px' } } }
 ]
 
+const hovered = ref<Order>()
+
+// Delete applies immediately and offers Undo, per the Destructive Actions guideline.
+function deleteOrder(order: Order) {
+  if (hovered.value?.id === order.id) hovered.value = undefined
+  const undo = remove(order.id)
+  toast.add({
+    title: `${order.id} deleted`,
+    icon: 'i-lucide-trash-2',
+    actions: [{ label: 'Undo', color: 'neutral', variant: 'outline', onClick: undo }]
+  })
+}
+
+// The ⋯ menu and the right-click menu share the same actions, order, and shortcuts.
 function rowActions(order: Order): DropdownMenuItem[][] {
   return [
-    [{ label: 'Edit', icon: 'i-lucide-pencil', to: `/examples/orders/${order.id}` }],
-    [{ label: 'Delete', icon: 'i-lucide-trash-2', color: 'error', onSelect: () => openDelete(order) }]
+    [{ label: 'Edit', icon: 'i-lucide-pencil', kbds: ['E'], to: `/examples/orders/${order.id}` }],
+    [{ label: 'Delete', icon: 'i-lucide-trash-2', color: 'error', kbds: ['meta', 'backspace'], onSelect: () => deleteOrder(order) }]
   ]
 }
 
-// Delete confirmation, per the Destructive Actions guideline.
-const deleteTarget = ref<Order>()
-const deleteOpen = ref(false)
-const deleting = ref(false)
-
-function openDelete(order: Order) {
-  deleteTarget.value = order
-  deleteOpen.value = true
+const contextItems = ref<ContextMenuItem[][]>([])
+function onContextmenu(_e: Event, row: TableRow<Order>) {
+  contextItems.value = rowActions(row.original) as ContextMenuItem[][]
 }
 
-async function confirmDelete() {
-  if (!deleteTarget.value) return
-  deleting.value = true
-  await new Promise(resolve => setTimeout(resolve, 800))
-  const { id } = deleteTarget.value
-  remove(id)
-  deleting.value = false
-  deleteOpen.value = false
-  toast.add({ title: 'Order deleted', description: `${id} has been deleted.`, color: 'success', icon: 'i-lucide-check-circle' })
+// Keyboard: shortcuts act on the row under the pointer.
+function onHover(_e: Event, row: TableRow<Order> | null) {
+  hovered.value = row?.original
 }
+
+const searchInput = useTemplateRef('searchInput')
+
+defineShortcuts({
+  'c': () => navigateTo('/examples/orders/new'),
+  '/': () => searchInput.value?.inputRef?.focus(),
+  'e': () => hovered.value && navigateTo(`/examples/orders/${hovered.value.id}`),
+  'meta_backspace': () => hovered.value && deleteOrder(hovered.value)
+})
 </script>
 
 <template>
@@ -99,37 +107,50 @@ async function confirmDelete() {
           <UDashboardSidebarCollapse />
         </template>
         <template #trailing>
-          <UBadge
+          <span
             v-if="!loading"
-            :label="orders.length"
-            variant="subtle"
-            color="neutral"
-          />
+            class="text-sm text-muted tabular-nums"
+          >{{ orders.length }}</span>
         </template>
         <template #right>
-          <UButton
-            to="/examples/orders/new"
-            icon="i-lucide-plus"
-            label="Create order"
-          />
+          <UTooltip
+            text="Create order"
+            :kbds="['C']"
+          >
+            <UButton
+              to="/examples/orders/new"
+              icon="i-lucide-plus"
+              label="Create order"
+            />
+          </UTooltip>
         </template>
       </UDashboardNavbar>
 
       <UDashboardToolbar>
         <template #left>
           <UInput
+            ref="searchInput"
             v-model="search"
             icon="i-lucide-search"
             placeholder="Search by order, customer, or email"
             aria-label="Search orders"
             :loading="search !== debouncedSearch"
             class="w-full sm:w-80"
-          />
+            @keydown.esc="($event.target as HTMLInputElement).blur()"
+          >
+            <template
+              v-if="!search"
+              #trailing
+            >
+              <UKbd value="/" />
+            </template>
+          </UInput>
         </template>
         <template #right>
           <USelect
             v-model="status"
             :items="statusItems"
+            :icon="status === 'all' ? 'i-lucide-list-filter' : orderStatusMeta[status].icon"
             aria-label="Filter by status"
             class="w-40"
           />
@@ -138,123 +159,136 @@ async function confirmDelete() {
     </template>
 
     <template #body>
-      <UTable
-        :data="rows"
-        :columns="columns"
-        :loading="loading"
-        class="shrink-0"
-      >
-        <template #id-cell="{ row }">
-          <ULink
-            :to="`/examples/orders/${row.original.id}`"
-            class="font-medium text-highlighted"
-          >
-            {{ row.original.id }}
-          </ULink>
-        </template>
+      <UContextMenu :items="contextItems">
+        <UTable
+          :data="rows"
+          :columns="columns"
+          :loading="loading"
+          :ui="{ th: 'py-2 text-xs font-medium text-muted', td: 'py-2 text-muted' }"
+          class="shrink-0"
+          @hover="onHover"
+          @contextmenu="onContextmenu"
+        >
+          <template #id-cell="{ row }">
+            <ULink
+              :to="`/examples/orders/${row.original.id}`"
+              class="text-muted hover:text-highlighted tabular-nums"
+            >
+              {{ row.original.id }}
+            </ULink>
+          </template>
 
-        <template #customer-cell="{ row }">
-          <p class="font-medium text-highlighted truncate">
-            {{ row.original.customer }}
-          </p>
-          <!-- Long values: single-line ellipsis with a tooltip for the full text -->
-          <UTooltip
-            :text="row.original.email"
-            :content="{ side: 'bottom', align: 'start' }"
-          >
-            <p class="text-muted truncate">
-              {{ row.original.email }}
-            </p>
-          </UTooltip>
-        </template>
+          <template #customer-cell="{ row }">
+            <div class="flex items-baseline gap-2 min-w-0">
+              <span class="font-medium text-highlighted shrink-0">{{ row.original.customer }}</span>
+              <!-- Long values: single-line ellipsis with a tooltip for the full text -->
+              <UTooltip
+                :text="row.original.email"
+                :content="{ side: 'bottom', align: 'start' }"
+              >
+                <span class="text-xs text-muted truncate">{{ row.original.email }}</span>
+              </UTooltip>
+            </div>
+          </template>
 
-        <template #status-cell="{ row }">
-          <UBadge
-            :label="row.original.status"
-            :color="statusColors[row.original.status]"
-            variant="subtle"
-          />
-        </template>
+          <template #status-cell="{ row }">
+            <span class="inline-flex items-center gap-1.5 text-default">
+              <UIcon
+                :name="orderStatusMeta[row.original.status].icon"
+                class="size-4 shrink-0"
+                :class="orderStatusMeta[row.original.status].class"
+              />
+              {{ row.original.status }}
+            </span>
+          </template>
 
-        <template #actions-cell="{ row }">
-          <UDropdownMenu
-            :items="rowActions(row.original)"
-            :content="{ align: 'end' }"
-          >
-            <UButton
-              icon="i-lucide-ellipsis-vertical"
-              color="neutral"
-              variant="ghost"
-              :aria-label="`Actions for ${row.original.id}`"
-            />
-          </UDropdownMenu>
-        </template>
+          <template #actions-cell="{ row }">
+            <UDropdownMenu
+              :items="rowActions(row.original)"
+              :content="{ align: 'end' }"
+            >
+              <UButton
+                icon="i-lucide-ellipsis"
+                color="neutral"
+                variant="ghost"
+                size="sm"
+                :aria-label="`Actions for ${row.original.id}`"
+              />
+            </UDropdownMenu>
+          </template>
 
-        <template #loading>
-          <div class="space-y-3 py-2">
-            <USkeleton
-              v-for="i in 5"
-              :key="i"
-              class="h-8 w-full"
-            />
-          </div>
-        </template>
+          <template #loading>
+            <div class="space-y-2 py-2">
+              <USkeleton
+                v-for="i in 6"
+                :key="i"
+                class="h-7 w-full"
+              />
+            </div>
+          </template>
 
-        <!-- Empty states: icon, short message, and a clear next step -->
-        <template #empty>
-          <div
-            v-if="hasFilters"
-            class="py-12 text-center"
-          >
-            <UIcon
-              name="i-lucide-search-x"
-              class="size-8 mx-auto text-muted mb-2"
-            />
-            <p class="text-sm font-semibold text-highlighted">
-              No orders match your filters
-            </p>
-            <p class="text-sm text-muted mb-4">
-              Try a different search term or status.
-            </p>
-            <UButton
-              label="Clear filters"
-              color="neutral"
-              variant="outline"
-              size="sm"
-              @click="clearFilters"
-            />
-          </div>
-          <div
-            v-else
-            class="py-12 text-center"
-          >
-            <UIcon
-              name="i-lucide-shopping-cart"
-              class="size-8 mx-auto text-muted mb-2"
-            />
-            <p class="text-sm font-semibold text-highlighted">
-              No orders yet
-            </p>
-            <p class="text-sm text-muted mb-4">
-              Orders you create will show up here.
-            </p>
-            <UButton
-              to="/examples/orders/new"
-              icon="i-lucide-plus"
-              label="Create order"
-              color="neutral"
-              variant="outline"
-              size="sm"
-            />
-          </div>
-        </template>
-      </UTable>
+          <!-- Empty states: icon, short message, and a clear next step with its shortcut -->
+          <template #empty>
+            <div
+              v-if="hasFilters"
+              class="py-12 text-center"
+            >
+              <UIcon
+                name="i-lucide-search-x"
+                class="size-8 mx-auto text-dimmed mb-2"
+              />
+              <p class="text-sm font-medium text-highlighted">
+                No orders match your filters
+              </p>
+              <p class="text-sm text-muted mb-4">
+                Try a different search term or status.
+              </p>
+              <UButton
+                label="Clear filters"
+                color="neutral"
+                variant="outline"
+                size="sm"
+                @click="clearFilters"
+              />
+            </div>
+            <div
+              v-else
+              class="py-12 text-center"
+            >
+              <UIcon
+                name="i-lucide-shopping-cart"
+                class="size-8 mx-auto text-dimmed mb-2"
+              />
+              <p class="text-sm font-medium text-highlighted">
+                No orders yet
+              </p>
+              <p class="text-sm text-muted mb-4">
+                Orders you create will show up here.
+              </p>
+              <div class="flex items-center justify-center gap-2">
+                <UButton
+                  to="/examples/orders/new"
+                  icon="i-lucide-plus"
+                  label="Create order"
+                  color="neutral"
+                  variant="outline"
+                  size="sm"
+                />
+                <span class="text-xs text-dimmed">or press <UKbd
+                  value="C"
+                  size="sm"
+                /></span>
+              </div>
+            </div>
+          </template>
+        </UTable>
+      </UContextMenu>
 
       <div
         v-if="!loading && filtered.length"
-        class="flex flex-wrap items-center justify-between gap-4 border-t border-default pt-4 mt-auto"
+        class="flex flex-wrap items-center justify-between gap-4 border-t border-default pt-3 mt-auto"
       >
-        <p class="text-sm text-muted">
+        <p class="text-xs text-muted">
           Showing {{ rangeStart }}–{{ rangeEnd }} of {{ pluralize(filtered.length, 'order', 'orders') }}
         </p>
         <UPagination
@@ -262,34 +296,9 @@ async function confirmDelete() {
           v-model:page="page"
           :total="filtered.length"
           :items-per-page="pageSize"
+          size="sm"
         />
       </div>
-
-      <UModal
-        v-model:open="deleteOpen"
-        :title="`Delete ${deleteTarget?.id}?`"
-        description="This order will be permanently deleted. This cannot be undone."
-        :dismissible="!deleting"
-        :close="!deleting"
-      >
-        <template #footer>
-          <div class="flex justify-end gap-2 w-full">
-            <UButton
-              label="Cancel"
-              color="neutral"
-              variant="ghost"
-              :disabled="deleting"
-              @click="deleteOpen = false"
-            />
-            <UButton
-              :label="deleting ? 'Deleting...' : 'Delete order'"
-              color="error"
-              :loading="deleting"
-              @click="confirmDelete"
-            />
-          </div>
-        </template>
-      </UModal>
     </template>
   </UDashboardPanel>
 </template>

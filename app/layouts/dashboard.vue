@@ -1,15 +1,44 @@
 <script setup lang="ts">
-import type { NavigationMenuItem } from '@nuxt/ui'
+import type { CommandPaletteGroup, CommandPaletteItem, NavigationMenuItem } from '@nuxt/ui'
+import { orderStatusMeta } from '~/composables/useExampleOrders'
 
 // Only Orders is built. The rest show what a full app sidebar looks like.
 const items: NavigationMenuItem[][] = [[
   { label: 'Home', icon: 'i-lucide-house', disabled: true },
-  { label: 'Orders', icon: 'i-lucide-shopping-cart', to: '/examples/orders' },
+  { label: 'Orders', icon: 'i-lucide-shopping-cart', to: '/examples/orders', tooltip: { text: 'Orders', kbds: ['G', 'O'] } },
   { label: 'Customers', icon: 'i-lucide-users', disabled: true },
   { label: 'Products', icon: 'i-lucide-package', disabled: true }
 ], [
   { label: 'Settings', icon: 'i-lucide-settings', disabled: true }
 ]]
+
+// Command menu (⌘K): actions first, then navigation, then records.
+const { orders } = useExampleOrders()
+const searchGroups = computed<CommandPaletteGroup<CommandPaletteItem>[]>(() => [{
+  id: 'actions',
+  label: 'Actions',
+  items: [{ label: 'Create order', icon: 'i-lucide-plus', kbds: ['C'], to: '/examples/orders/new' }]
+}, {
+  id: 'navigation',
+  label: 'Go to',
+  items: [
+    { label: 'Orders', icon: 'i-lucide-shopping-cart', kbds: ['G', 'O'], to: '/examples/orders' },
+    { label: 'Back to examples', icon: 'i-lucide-arrow-left', to: '/examples' }
+  ]
+}, {
+  id: 'orders',
+  label: 'Orders',
+  items: orders.value.map(o => ({
+    label: `${o.id} ${o.customer}`,
+    suffix: formatCurrency(o.total),
+    icon: orderStatusMeta[o.status].icon,
+    to: `/examples/orders/${o.id}`
+  }))
+}])
+
+defineShortcuts({
+  'g-o': () => navigateTo('/examples/orders')
+})
 </script>
 
 <template>
@@ -32,6 +61,10 @@ const items: NavigationMenuItem[][] = [[
       </template>
 
       <template #default="{ collapsed }">
+        <UDashboardSearchButton
+          :collapsed="collapsed"
+          class="bg-transparent ring-default"
+        />
         <UNavigationMenu
           :collapsed="collapsed"
           :items="items[0]"
@@ -65,5 +98,10 @@ const items: NavigationMenuItem[][] = [[
     </UDashboardSidebar>
 
     <slot />
+
+    <UDashboardSearch
+      :groups="searchGroups"
+      placeholder="Type a command or search..."
+    />
   </UDashboardGroup>
 </template>

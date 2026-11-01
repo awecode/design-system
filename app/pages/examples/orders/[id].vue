@@ -2,7 +2,7 @@
 import type { DropdownMenuItem, Form, FormSubmitEvent } from '@nuxt/ui'
 import { useEventListener } from '@vueuse/core'
 import { z } from 'zod'
-import { orderStatuses, paymentMethods } from '~/composables/useExampleOrders'
+import { orderStatuses, orderStatusMeta, paymentMethods } from '~/composables/useExampleOrders'
 
 definePageMeta({ layout: 'dashboard' })
 
@@ -113,6 +113,18 @@ function discardChanges() {
   if (pendingRoute) router.push(pendingRoute)
 }
 
+// ⌘↵ submits from any field, per the Keyboard First guideline.
+defineShortcuts({
+  meta_enter: {
+    usingInput: true,
+    handler: () => {
+      if (!saving.value && !hasErrors.value) form.value?.submit()
+    }
+  }
+})
+
+const statusItems = orderStatuses.map(s => ({ label: s, value: s, icon: orderStatusMeta[s].icon }))
+
 useEventListener('beforeunload', (event: BeforeUnloadEvent) => {
   if (isDirty.value) event.preventDefault()
 })
@@ -128,6 +140,12 @@ useEventListener('beforeunload', (event: BeforeUnloadEvent) => {
         <template #title>
           <UBreadcrumb :items="[{ label: 'Orders', to: '/examples/orders' }, { label: title }]" />
         </template>
+        <template
+          v-if="existing"
+          #right
+        >
+          <span class="text-xs text-muted">Placed on {{ formatDate(existing.date) }}</span>
+        </template>
       </UDashboardNavbar>
     </template>
 
@@ -141,19 +159,10 @@ useEventListener('beforeunload', (event: BeforeUnloadEvent) => {
         @submit="onSubmit"
         @error="addAnother = false"
       >
-        <div>
-          <h1 class="text-2xl font-bold text-highlighted">
-            {{ title }}
-          </h1>
-          <p class="text-muted mt-1">
-            {{ isNew ? 'Add an order on behalf of a customer.' : `Placed on ${formatDate(existing!.date)}.` }}
-          </p>
-        </div>
-
         <UPageCard
           title="Customer"
           description="Who the order is for."
-          variant="subtle"
+          variant="outline"
         >
           <div class="grid sm:grid-cols-2 gap-4">
             <UFormField
@@ -186,7 +195,7 @@ useEventListener('beforeunload', (event: BeforeUnloadEvent) => {
         <UPageCard
           title="Order details"
           description="Amount, payment, and current status."
-          variant="subtle"
+          variant="outline"
         >
           <div class="grid sm:grid-cols-2 gap-4">
             <UFormField
@@ -210,7 +219,8 @@ useEventListener('beforeunload', (event: BeforeUnloadEvent) => {
             >
               <USelect
                 v-model="state.status"
-                :items="[...orderStatuses]"
+                :items="statusItems"
+                :icon="state.status ? orderStatusMeta[state.status].icon : undefined"
                 class="w-full"
               />
             </UFormField>
@@ -255,13 +265,18 @@ useEventListener('beforeunload', (event: BeforeUnloadEvent) => {
             v-if="isNew"
             class="inline-flex"
           >
-            <UButton
-              type="submit"
-              :label="saving ? 'Creating...' : 'Create order'"
-              :loading="saving"
-              :disabled="hasErrors"
-              class="rounded-r-none"
-            />
+            <UTooltip
+              text="Create order"
+              :kbds="['meta', 'enter']"
+            >
+              <UButton
+                type="submit"
+                :label="saving ? 'Creating...' : 'Create order'"
+                :loading="saving"
+                :disabled="hasErrors"
+                class="rounded-r-none"
+              />
+            </UTooltip>
             <UDropdownMenu
               :items="saveMenu"
               :disabled="saving || hasErrors"
@@ -274,13 +289,18 @@ useEventListener('beforeunload', (event: BeforeUnloadEvent) => {
               />
             </UDropdownMenu>
           </div>
-          <UButton
+          <UTooltip
             v-else
-            type="submit"
-            :label="saving ? 'Saving...' : 'Save changes'"
-            :loading="saving"
-            :disabled="hasErrors"
-          />
+            text="Save changes"
+            :kbds="['meta', 'enter']"
+          >
+            <UButton
+              type="submit"
+              :label="saving ? 'Saving...' : 'Save changes'"
+              :loading="saving"
+              :disabled="hasErrors"
+            />
+          </UTooltip>
           <UButton
             to="/examples/orders"
             label="Cancel"
