@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { ContextMenuItem, DropdownMenuItem, TableColumn, TableRow } from '@nuxt/ui'
+import type { ContextMenuItem, DropdownMenuItem, TableColumn, TableRow, TabsItem } from '@nuxt/ui'
 import { refDebounced } from '@vueuse/core'
 import { getLocalTimeZone, today, type CalendarDate } from '@internationalized/date'
 import { orderStatuses, orderStatusMeta, type Order, type OrderStatus } from '~/composables/useExampleOrders'
@@ -14,14 +14,40 @@ const toast = useToast()
 const loading = ref(true)
 onMounted(() => setTimeout(() => (loading.value = false), 800))
 
+// Sub-lists, kept in the URL (?view=) so back/forward and shared links work.
+const views = [
+  { value: 'all', label: 'All', statuses: [...orderStatuses], emptyTitle: 'No orders yet', emptyDescription: 'Orders you create will show up here.' },
+  { value: 'todo', label: 'To-do', statuses: ['Pending'], emptyTitle: 'All caught up', emptyDescription: 'Pending orders will show up here.' },
+  { value: 'completed', label: 'Completed', statuses: ['Shipped'], emptyTitle: 'No completed orders yet', emptyDescription: 'Shipped orders will show up here.' }
+] as const satisfies readonly { value: string, label: string, statuses: readonly OrderStatus[], emptyTitle: string, emptyDescription: string }[]
+type ViewValue = typeof views[number]['value']
+
+const route = useRoute()
+const router = useRouter()
+const view = computed<ViewValue>({
+  get: () => views.find(v => v.value === route.query.view)?.value ?? 'all',
+  set: value => router.push({ query: { ...route.query, view: value === 'all' ? undefined : value } })
+})
+const currentView = computed(() => views.find(v => v.value === view.value)!)
+
+const viewTabs = computed<TabsItem[]>(() => views.map(v => ({
+  label: v.label,
+  value: v.value,
+  badge: loading.value ? undefined : { label: orders.value.filter(o => (v.statuses as readonly OrderStatus[]).includes(o.status)).length, color: 'neutral', variant: 'subtle' }
+})))
+
 // Filters. Search is debounced by 300ms as if each change queried the server.
 const search = ref('')
 const debouncedSearch = refDebounced(search, 300)
+
+// The status filter only offers statuses in the current sub-list, and hides when there is just one.
 const status = ref<OrderStatus | 'all'>('all')
-const statusItems = [
+const viewStatuses = computed<readonly OrderStatus[]>(() => currentView.value.statuses)
+const statusItems = computed(() => [
   { label: 'All statuses', value: 'all', icon: 'i-lucide-list-filter' },
-  ...orderStatuses.map(s => ({ label: s, value: s, icon: orderStatusMeta[s].icon }))
-]
+  ...viewStatuses.value.map(s => ({ label: s, value: s, icon: orderStatusMeta[s].icon }))
+])
+watch(view, () => (status.value = 'all'))
 
 // Date range filter. An empty range means all dates.
 interface DateRange { start: CalendarDate | undefined, end: CalendarDate | undefined }
@@ -65,7 +91,8 @@ const filtered = computed(() => {
   const from = dateRange.value.start?.toString()
   const to = (dateRange.value.end ?? dateRange.value.start)?.toString()
   return orders.value.filter(o =>
-    (status.value === 'all' || o.status === status.value)
+    viewStatuses.value.includes(o.status)
+    && (status.value === 'all' || o.status === status.value)
     && (!from || (o.date >= from && o.date <= to!))
     && (!q || [o.id, o.customer, o.email].some(v => v.toLowerCase().includes(q)))
   )
@@ -74,7 +101,7 @@ const filtered = computed(() => {
 // Traditional pagination, per the Pagination guideline for data tables.
 const pageSize = 10
 const page = ref(1)
-watch([debouncedSearch, status, dateRange], () => (page.value = 1))
+watch([view, debouncedSearch, status, dateRange], () => (page.value = 1))
 const rows = computed(() => filtered.value.slice((page.value - 1) * pageSize, page.value * pageSize))
 const rangeStart = computed(() => filtered.value.length ? (page.value - 1) * pageSize + 1 : 0)
 const rangeEnd = computed(() => Math.min(page.value * pageSize, filtered.value.length))
@@ -149,11 +176,11 @@ defineShortcuts({
           <UDashboardSidebarCollapse />
         </template>
         <template #trailing>
-          <UBadge
-            v-if="!loading"
-            :label="orders.length"
-            variant="subtle"
-            color="neutral"
+          <UTabs
+            v-model="view"
+            :items="viewTabs"
+            :content="false"
+            class="ms-2"
           />
         </template>
         <template #right>
@@ -190,6 +217,7 @@ defineShortcuts({
             </template>
           </UInput>
           <USelect
+            v-if="viewStatuses.length > 1"
             v-model="status"
             :items="statusItems"
             :icon="status === 'all' ? 'i-lucide-list-filter' : orderStatusMeta[status].icon"
@@ -316,8 +344,8 @@ defineShortcuts({
             <UEmpty
               v-else
               icon="i-lucide-shopping-cart"
-              title="No orders yet"
-              description="Orders you create will show up here."
+              :title="currentView.emptyTitle"
+              :description="currentView.emptyDescription"
             >
               <template #actions>
                 <UButton
