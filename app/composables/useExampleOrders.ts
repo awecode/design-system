@@ -1,0 +1,79 @@
+// Mock data store for the Orders examples. Shared across example pages so
+// creating, editing, and deleting an order is reflected everywhere.
+
+export const orderStatuses = ['Pending', 'Paid', 'Shipped', 'Cancelled'] as const
+export type OrderStatus = typeof orderStatuses[number]
+
+export const paymentMethods = [
+  { value: 'card', label: 'Card' },
+  { value: 'bank', label: 'Bank transfer' },
+  { value: 'cash', label: 'Cash on delivery' }
+] as const
+export type PaymentMethod = typeof paymentMethods[number]['value']
+
+export interface Order {
+  id: string
+  customer: string
+  email: string
+  date: string
+  status: OrderStatus
+  total: number
+  paymentMethod: PaymentMethod
+  notes?: string
+}
+
+const customers = [
+  ['Olivia Martin', 'olivia.martin@example.com'],
+  ['Jackson Lee', 'jackson.lee@example.com'],
+  ['Isabella Nguyen', 'isabella.nguyen@example.com'],
+  ['William Kim', 'will.kim@example.com'],
+  ['Sofia Davis', 'sofia.davis@example.com'],
+  ['Liam Johnson', 'liam.johnson@example.com'],
+  ['Emma Brown', 'emma.brown@example.com'],
+  ['Noah Wilson', 'noah.wilson.purchasing@northwind-trading-company.example.com']
+] as const
+
+const seedStatuses: OrderStatus[] = ['Paid', 'Pending', 'Shipped', 'Paid', 'Cancelled', 'Shipped']
+const seedMethods: PaymentMethod[] = ['card', 'card', 'bank', 'cash']
+
+function createSeed(): Order[] {
+  return Array.from({ length: 24 }, (_, i) => {
+    const [customer, email] = customers[i % customers.length]!
+    return {
+      id: `ORD-${1048 - i}`,
+      customer,
+      email,
+      date: new Date(Date.UTC(2026, 9, 30 - i * 2)).toISOString().slice(0, 10),
+      status: seedStatuses[i % seedStatuses.length]!,
+      total: Math.round(((i * 37) % 23 * 41.75 + 18.5) * 100) / 100,
+      paymentMethod: seedMethods[i % seedMethods.length]!
+    }
+  })
+}
+
+export function useExampleOrders() {
+  const orders = useState<Order[]>('example-orders', createSeed)
+
+  function nextId() {
+    const max = Math.max(1000, ...orders.value.map(o => Number(o.id.slice(4))))
+    return `ORD-${max + 1}`
+  }
+
+  // Creates the order when it has no id, otherwise updates it. Returns the saved order.
+  function save(input: Omit<Order, 'id' | 'date'> & { id?: string }) {
+    const existing = input.id ? orders.value.find(o => o.id === input.id) : undefined
+    if (existing) {
+      Object.assign(existing, input)
+      return existing
+    }
+    const order: Order = { ...input, id: nextId(), date: new Date().toISOString().slice(0, 10) }
+    orders.value.unshift(order)
+    return order
+  }
+
+  function remove(id: string) {
+    orders.value = orders.value.filter(o => o.id !== id)
+  }
+
+  return { orders, save, remove }
+}

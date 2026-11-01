@@ -1,0 +1,58 @@
+<script setup lang="ts">
+// Add an entry here for every new example page.
+const examples = [
+  {
+    to: '/examples/orders',
+    label: 'Data table',
+    description: 'Orders list with search, status filter, pagination, row actions, loading and empty states.',
+    icon: 'i-lucide-table'
+  },
+  {
+    to: '/examples/orders/new',
+    label: 'Create / edit form',
+    description: 'Order form with validation, split save button, saving state, and an unsaved-changes warning.',
+    icon: 'i-lucide-square-pen'
+  },
+  {
+    to: '/examples/payment',
+    label: 'Payment',
+    description: 'Payment form with card details, validation, and billing address.',
+    icon: 'i-lucide-credit-card'
+  }
+]
+</script>
+
+<template>
+  <div>
+    <div class="pt-12 pb-6 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+      <h1 class="text-3xl font-bold">
+        Examples
+      </h1>
+      <p class="mt-2 text-lg text-muted">
+        Full pages built with the design system guidelines. Open one to see the patterns working together.
+      </p>
+    </div>
+
+    <div class="px-4 sm:px-6 lg:px-8 pb-16 max-w-7xl mx-auto">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <NuxtLink
+          v-for="example in examples"
+          :key="example.to"
+          :to="example.to"
+          class="group rounded-lg border border-default bg-elevated p-4 transition-all duration-200 hover:border-primary hover:bg-muted hover:shadow-md"
+        >
+          <UIcon
+            :name="example.icon"
+            class="size-5 mb-2 text-muted group-hover:text-primary transition-colors"
+          />
+          <p class="text-sm font-semibold">
+            {{ example.label }}
+          </p>
+          <p class="text-xs text-muted mt-1">
+            {{ example.description }}
+          </p>
+        </NuxtLink>
+      </div>
+    </div>
+  </div>
+</template>
