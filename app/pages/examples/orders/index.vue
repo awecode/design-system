@@ -332,13 +332,17 @@ defineShortcuts({
             />
           </template>
 
-          <!-- Payment is quieter than order status: no icon, soft variant. -->
+          <!-- Payment is quieter than order status: a colored dot and plain text, no badge. The neutral chip is near-black, so Refunded gets a gray dot. -->
           <template #paymentStatus-cell="{ row }">
-            <UBadge
-              :label="row.original.paymentStatus"
-              :color="paymentStatusColors[row.original.paymentStatus]"
-              variant="soft"
-            />
+            <span class="inline-flex items-center gap-2">
+              <UChip
+                standalone
+                inset
+                :color="paymentStatusColors[row.original.paymentStatus]"
+                :ui="row.original.paymentStatus === 'Refunded' ? { base: 'bg-(--ui-text-dimmed)' } : undefined"
+              />
+              {{ row.original.paymentStatus }}
+            </span>
           </template>
 
           <template #actions-cell="{ row }">
