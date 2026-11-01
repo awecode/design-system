@@ -34,6 +34,7 @@ const datePresets: { label: string, range: () => DateRange }[] = [
   { label: 'Last 7 days', range: () => ({ start: now.subtract({ days: 6 }), end: now }) },
   { label: 'Last 30 days', range: () => ({ start: now.subtract({ days: 29 }), end: now }) },
   { label: 'This month', range: () => ({ start: now.set({ day: 1 }), end: now }) },
+  { label: 'This year', range: () => ({ start: now.set({ month: 1, day: 1 }), end: now }) },
   { label: 'All time', range: () => ({ start: undefined, end: undefined }) }
 ]
 
@@ -135,9 +136,15 @@ defineShortcuts({
 </script>
 
 <template>
-  <UDashboardPanel id="orders">
+  <UDashboardPanel
+    id="orders"
+    :ui="{ body: 'pt-0 sm:pt-0' }"
+  >
     <template #header>
-      <UDashboardNavbar title="Orders">
+      <UDashboardNavbar
+        title="Orders"
+        :ui="{ root: 'border-b-0' }"
+      >
         <template #leading>
           <UDashboardSidebarCollapse />
         </template>
@@ -329,7 +336,7 @@ defineShortcuts({
 
       <div
         v-if="!loading && filtered.length"
-        class="flex flex-wrap items-center justify-between gap-4 border-t border-default pt-4 mt-auto"
+        class="flex flex-wrap items-center justify-between gap-4 pt-4 mt-auto"
       >
         <p class="text-sm text-muted">
           Showing {{ rangeStart }}–{{ rangeEnd }} of {{ pluralize(filtered.length, 'order', 'orders') }}
