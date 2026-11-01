@@ -33,7 +33,7 @@ const currentView = computed(() => views.find(v => v.value === view.value)!)
 const viewTabs = computed<TabsItem[]>(() => views.map(v => ({
   label: v.label,
   value: v.value,
-  badge: loading.value ? undefined : { label: orders.value.filter(o => (v.statuses as readonly OrderStatus[]).includes(o.status)).length, color: 'neutral', variant: 'subtle' }
+  count: loading.value ? undefined : orders.value.filter(o => (v.statuses as readonly OrderStatus[]).includes(o.status)).length
 })))
 
 // Filters. Search is debounced by 300ms as if each change queried the server.
@@ -180,8 +180,17 @@ defineShortcuts({
             v-model="view"
             :items="viewTabs"
             :content="false"
+            variant="link"
+            color="neutral"
             class="ms-2"
-          />
+          >
+            <template #trailing="{ item }">
+              <span
+                v-if="item.count !== undefined"
+                class="text-dimmed tabular-nums"
+              >{{ item.count }}</span>
+            </template>
+          </UTabs>
         </template>
         <template #right>
           <UTooltip
