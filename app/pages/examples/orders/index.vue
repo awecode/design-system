@@ -29,6 +29,8 @@ const dateRange = shallowRef<DateRange>({ start: undefined, end: undefined })
 
 const now = today(getLocalTimeZone())
 const datePresets: { label: string, range: () => DateRange }[] = [
+  { label: 'Today', range: () => ({ start: now, end: now }) },
+  { label: 'Yesterday', range: () => ({ start: now.subtract({ days: 1 }), end: now.subtract({ days: 1 }) }) },
   { label: 'Last 7 days', range: () => ({ start: now.subtract({ days: 6 }), end: now }) },
   { label: 'Last 30 days', range: () => ({ start: now.subtract({ days: 29 }), end: now }) },
   { label: 'This month', range: () => ({ start: now.set({ day: 1 }), end: now }) },
