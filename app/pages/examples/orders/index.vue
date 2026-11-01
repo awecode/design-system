@@ -383,6 +383,9 @@ defineShortcuts({
           v-model:page="page"
           :total="filtered.length"
           :items-per-page="pageSize"
+          variant="ghost"
+          active-color="neutral"
+          active-variant="soft"
         />
       </div>
     </template>
