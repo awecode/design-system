@@ -9,9 +9,7 @@
       Formatting
     </h2>
     <div class="grid md:grid-cols-2 gap-6">
-      <UCard
-        variant="outline"
-      >
+      <UCard>
         <h4 class="font-bold mb-2 flex items-center gap-2">
           <UIcon
             name="i-lucide-calendar-clock"
@@ -24,9 +22,7 @@
         </p>
       </UCard>
 
-      <UCard
-        variant="outline"
-      >
+      <UCard>
         <h4 class="font-bold mb-2 flex items-center gap-2">
           <UIcon
             name="i-lucide-dollar-sign"
@@ -39,9 +35,7 @@
         </p>
       </UCard>
 
-      <UCard
-        variant="outline"
-      >
+      <UCard>
         <h4 class="font-bold mb-2 flex items-center gap-2">
           <UIcon
             name="i-lucide-case-sensitive"
@@ -53,9 +47,7 @@
           Strictly utilize <strong>Sentence case</strong> for modern, conversational interfaces. Apply this to all buttons, menus, and form labels (e.g., "Create new project"). Reserve Title Case exclusively for proper nouns, brand entities, and primary page headings.
         </p>
       </UCard>
-      <UCard
-        variant="outline"
-      >
+      <UCard>
         <h4 class="font-bold mb-2 flex items-center gap-2">
           <UIcon
             name="i-lucide-type"

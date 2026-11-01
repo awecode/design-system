@@ -162,7 +162,6 @@ useEventListener('beforeunload', (event: BeforeUnloadEvent) => {
         <UPageCard
           title="Customer"
           description="Who the order is for."
-          variant="outline"
         >
           <div class="grid sm:grid-cols-2 gap-4">
             <UFormField
@@ -195,7 +194,6 @@ useEventListener('beforeunload', (event: BeforeUnloadEvent) => {
         <UPageCard
           title="Order details"
           description="Amount, payment, and current status."
-          variant="outline"
         >
           <div class="grid sm:grid-cols-2 gap-4">
             <UFormField

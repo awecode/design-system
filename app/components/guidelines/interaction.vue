@@ -1,14 +1,14 @@
 <script setup lang="ts">
-import type { ContextMenuItem, DropdownMenuItem } from '@nuxt/ui'
+import type { BadgeProps, ContextMenuItem, DropdownMenuItem } from '@nuxt/ui'
 
 const toast = useToast()
 
-const statuses = [
-  { label: 'Not started', icon: 'i-lucide-circle-dashed', class: 'text-dimmed' },
-  { label: 'To do', icon: 'i-lucide-circle', class: 'text-muted' },
-  { label: 'In progress', icon: 'i-lucide-circle-dot', class: 'text-warning' },
-  { label: 'Done', icon: 'i-lucide-circle-check', class: 'text-success' },
-  { label: 'Cancelled', icon: 'i-lucide-circle-x', class: 'text-dimmed' }
+const statuses: { label: string, icon: string, color: BadgeProps['color'] }[] = [
+  { label: 'Not started', icon: 'i-lucide-circle-dashed', color: 'neutral' },
+  { label: 'To do', icon: 'i-lucide-circle', color: 'neutral' },
+  { label: 'In progress', icon: 'i-lucide-circle-dot', color: 'warning' },
+  { label: 'Done', icon: 'i-lucide-circle-check', color: 'success' },
+  { label: 'Cancelled', icon: 'i-lucide-circle-x', color: 'neutral' }
 ]
 
 const rowActions: DropdownMenuItem[][] = [
@@ -50,7 +50,7 @@ function onCommand(item: { label?: string }) {
         Density & Restraint
       </h3>
       <div class="grid md:grid-cols-2 gap-6">
-        <UCard variant="outline">
+        <UCard>
           <h4 class="font-bold mb-2 flex items-center gap-2">
             <UIcon
               name="i-lucide-rows-3"
@@ -58,23 +58,12 @@ function onCommand(item: { label?: string }) {
             />
             Information Density
           </h4>
-          <p class="text-sm text-muted mb-4">
-            Default to compact. Body text is 14px (<code class="bg-muted/20 px-1 py-0.5 rounded">text-sm</code>) and metadata is 12px (<code class="bg-muted/20 px-1 py-0.5 rounded">text-xs</code>) in <code class="bg-muted/20 px-1 py-0.5 rounded">text-muted</code>. Controls use the default <code class="bg-muted/20 px-1 py-0.5 rounded">md</code> size (32px) and list rows stay between 36px and 44px. Build hierarchy with weight and color rather than size: inside an app, the page title lives in the top bar at body size, not as a large heading above the content.
+          <p class="text-sm text-muted">
+            Keep screens compact by how you lay them out, not by resizing components. Use Nuxt UI's default component sizes, and get density from layout choices: single-line table rows, secondary details in <code class="bg-muted/20 px-1 py-0.5 rounded">text-muted</code> next to the main value instead of on a new line, no cards nested inside cards, and no large heading above app content when the top bar already shows the page title.
           </p>
-          <div class="border-t border-default pt-4 divide-y divide-default text-sm">
-            <div
-              v-for="n in 3"
-              :key="n"
-              class="flex items-center gap-3 h-9 px-2 hover:bg-elevated rounded-md"
-            >
-              <span class="text-xs text-muted w-16 tabular-nums">ORD-104{{ n }}</span>
-              <span class="flex-1 truncate text-highlighted">Order for customer {{ n }}</span>
-              <span class="text-xs text-muted">Oct {{ 10 + n }}</span>
-            </div>
-          </div>
         </UCard>
 
-        <UCard variant="outline">
+        <UCard>
           <h4 class="font-bold mb-2 flex items-center gap-2">
             <UIcon
               name="i-lucide-palette"
@@ -101,7 +90,7 @@ function onCommand(item: { label?: string }) {
           </div>
         </UCard>
 
-        <UCard variant="outline">
+        <UCard>
           <h4 class="font-bold mb-2 flex items-center gap-2">
             <UIcon
               name="i-lucide-circle-dot"
@@ -110,25 +99,21 @@ function onCommand(item: { label?: string }) {
             Status Indicators
           </h4>
           <p class="text-sm text-muted mb-4">
-            Show a status as an icon followed by its label, with color on the icon only. Use the same icon shape for the same stage across every workflow: dashed circle for not started, empty circle for to do, dotted circle for in progress, check for done, and cross for cancelled. Keep pill badges for counts and short tags.
+            Show a status with a <code class="bg-muted/20 px-1 py-0.5 rounded">subtle</code> <code class="bg-muted/20 px-1 py-0.5 rounded">UBadge</code> that has a leading icon, so it reads without relying on color. Use the same icon for the same stage across every workflow: dashed circle for not started, empty circle for to do, dotted circle for in progress, check for done, and cross for cancelled.
           </p>
-          <div class="border-t border-default pt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm">
-            <span
+          <div class="border-t border-default pt-4 flex flex-wrap gap-2">
+            <UBadge
               v-for="status in statuses"
               :key="status.label"
-              class="inline-flex items-center gap-1.5"
-            >
-              <UIcon
-                :name="status.icon"
-                class="size-4"
-                :class="status.class"
-              />
-              {{ status.label }}
-            </span>
+              :label="status.label"
+              :icon="status.icon"
+              :color="status.color"
+              variant="subtle"
+            />
           </div>
         </UCard>
 
-        <UCard variant="outline">
+        <UCard>
           <h4 class="font-bold mb-2 flex items-center gap-2">
             <UIcon
               name="i-lucide-zap"
@@ -137,7 +122,7 @@ function onCommand(item: { label?: string }) {
             Motion
           </h4>
           <p class="text-sm text-muted">
-            Interactions should feel instant. Keep transitions between 100ms and 150ms with an ease-out curve, animate only opacity and transform, and never hold back a response to finish an animation. Hover feedback is a subtle background tint (<code class="bg-muted/20 px-1 py-0.5 rounded">hover:bg-elevated</code>), never a change in size or position.
+            Interactions should feel instant. Rely on the transitions built into Nuxt UI components and do not add custom animations on top of them. Never hold back a response, navigation, or toast to let an animation finish.
           </p>
         </UCard>
       </div>
@@ -149,7 +134,7 @@ function onCommand(item: { label?: string }) {
         Keyboard First
       </h3>
       <div class="grid md:grid-cols-2 gap-6">
-        <UCard variant="outline">
+        <UCard>
           <h4 class="font-bold mb-2 flex items-center gap-2">
             <UIcon
               name="i-lucide-keyboard"
@@ -182,7 +167,7 @@ function onCommand(item: { label?: string }) {
           </ul>
         </UCard>
 
-        <UCard variant="outline">
+        <UCard>
           <h4 class="font-bold mb-2 flex items-center gap-2">
             <UIcon
               name="i-lucide-eye"
@@ -214,7 +199,7 @@ function onCommand(item: { label?: string }) {
           </div>
         </UCard>
 
-        <UCard variant="outline">
+        <UCard>
           <h4 class="font-bold mb-2 flex items-center gap-2">
             <UIcon
               name="i-lucide-command"
@@ -235,7 +220,7 @@ function onCommand(item: { label?: string }) {
           </div>
         </UCard>
 
-        <UCard variant="outline">
+        <UCard>
           <h4 class="font-bold mb-2 flex items-center gap-2">
             <UIcon
               name="i-lucide-mouse-pointer-2"

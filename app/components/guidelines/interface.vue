@@ -39,9 +39,7 @@ const handleSignUp = () => {
       </h3>
       <div class="grid md:grid-cols-3 gap-6">
         <!-- Spacing Scale -->
-        <UCard
-          variant="outline"
-        >
+        <UCard>
           <h4 class="font-bold mb-2 flex items-center gap-2">
             <UIcon
               name="i-lucide-ruler"
@@ -55,9 +53,7 @@ const handleSignUp = () => {
         </UCard>
 
         <!-- Z-Index -->
-        <UCard
-          variant="outline"
-        >
+        <UCard>
           <h4 class="font-bold mb-2 flex items-center gap-2">
             <UIcon
               name="i-lucide-layers"
@@ -85,9 +81,7 @@ const handleSignUp = () => {
         </UCard>
 
         <!-- Max Widths -->
-        <UCard
-          variant="outline"
-        >
+        <UCard>
           <h4 class="font-bold mb-2 flex items-center gap-2">
             <UIcon
               name="i-lucide-monitor"
@@ -110,9 +104,7 @@ const handleSignUp = () => {
           </ul>
         </UCard>
 
-        <UCard
-          variant="outline"
-        >
+        <UCard>
           <h3 class="text-lg font-bold mb-2 flex items-center gap-2">
             <UIcon
               name="i-lucide-scaling"
@@ -126,9 +118,7 @@ const handleSignUp = () => {
         </UCard>
 
         <!-- Shadows & Elevations -->
-        <UCard
-          variant="outline"
-        >
+        <UCard>
           <h3 class="text-lg font-bold mb-2 flex items-center gap-2">
             <UIcon
               name="i-lucide-layers"
@@ -137,7 +127,7 @@ const handleSignUp = () => {
             Surfaces & Elevation
           </h3>
           <p class="text-sm text-muted">
-            Keep surfaces flat. Separate regions with 1px borders (<code class="bg-muted/20 px-1 py-0.5 rounded">border-default</code>) and small background shifts (<code class="bg-muted/20 px-1 py-0.5 rounded">bg-elevated</code>), not shadows or nested cards. Shadows are only for layers that float above the page: <code class="bg-muted/20 px-1 py-0.5 rounded">shadow-md</code> for menus and popovers, and <code class="bg-muted/20 px-1 py-0.5 rounded">shadow-xl</code> for modals and the command menu.
+            Keep page surfaces flat. Separate regions with borders (<code class="bg-muted/20 px-1 py-0.5 rounded">border-default</code>) and background shifts (<code class="bg-muted/20 px-1 py-0.5 rounded">bg-elevated</code>) rather than adding shadows or nesting cards. Menus, popovers, modals, and toasts already carry their own elevation in Nuxt UI, so leave those as they are.
           </p>
         </UCard>
       </div>
@@ -151,9 +141,7 @@ const handleSignUp = () => {
         Display & Navigation Patterns
       </h3>
       <div class="grid md:grid-cols-2 gap-6">
-        <UCard
-          variant="outline"
-        >
+        <UCard>
           <h4 class="font-bold mb-2 flex items-center gap-2">
             <UIcon
               name="i-lucide-panel-right-open"
@@ -199,9 +187,7 @@ const handleSignUp = () => {
           </div>
         </UCard>
 
-        <UCard
-          variant="outline"
-        >
+        <UCard>
           <h4 class="font-bold mb-2 flex items-center gap-2">
             <UIcon
               name="i-lucide-list-ordered"
@@ -215,7 +201,6 @@ const handleSignUp = () => {
         </UCard>
 
         <UCard
-          variant="outline"
           class="h-full"
         >
           <h4 class="font-bold mb-2 flex items-center gap-2">
@@ -235,9 +220,7 @@ const handleSignUp = () => {
           />
         </UCard>
 
-        <UCard
-          variant="outline"
-        >
+        <UCard>
           <h4 class="font-bold mb-2 flex items-center gap-2">
             <UIcon
               name="i-lucide-more-horizontal"
@@ -259,9 +242,7 @@ const handleSignUp = () => {
       </h3>
       <div class="grid md:grid-cols-2 gap-6">
         <div>
-          <UCard
-            variant="outline"
-          >
+          <UCard>
             <h4 class="font-bold mb-2 flex items-center gap-2">
               <UIcon
                 name="i-lucide-zap"
@@ -274,7 +255,6 @@ const handleSignUp = () => {
           </UCard>
 
           <UCard
-            variant="outline"
             class="mt-4"
           >
             <h4 class="font-bold mb-2 flex items-center gap-2">
@@ -327,9 +307,7 @@ const handleSignUp = () => {
           </UCard>
         </div>
 
-        <UCard
-          variant="outline"
-        >
+        <UCard>
           <h4 class="font-bold mb-2 flex items-center gap-2">
             <UIcon
               name="i-lucide-check-square"
@@ -384,7 +362,6 @@ const handleSignUp = () => {
       </h3>
       <div class="grid md:grid-cols-2 gap-6">
         <UCard
-          variant="outline"
           class="h-full"
         >
           <h4 class="font-bold mb-2 flex items-center gap-2">
@@ -405,9 +382,7 @@ const handleSignUp = () => {
           />
         </UCard>
 
-        <UCard
-          variant="outline"
-        >
+        <UCard>
           <h4 class="font-bold mb-2 flex items-center gap-2">
             <UIcon
               name="i-lucide-layout-list"
@@ -416,38 +391,26 @@ const handleSignUp = () => {
             Empty States
           </h4>
           <p class="text-sm text-muted mb-4">
-            When a table or list has no data, never leave it completely blank. Always include a relevant icon or illustration, a concise helpful message explaining the empty state, and a clear call-to-action (CTA) to help the user create their first item. Show the CTA's keyboard shortcut next to it.
+            When a table or list has no data, never leave it completely blank. Always include a relevant icon or illustration, a concise helpful message explaining the empty state, and a clear call-to-action (CTA) to help the user create their first item. Use <code class="bg-muted/20 px-1 py-0.5 rounded">UEmpty</code>, and show the CTA's keyboard shortcut next to it.
           </p>
-          <div class="text-center py-6 px-4 border border-dashed border-default rounded-lg bg-background/50">
-            <UIcon
-              name="i-lucide-folder-open"
-              class="size-8 mx-auto text-muted/50 mb-2"
-            />
-            <h5 class="text-sm font-bold mb-1">
-              No documents
-            </h5>
-            <p class="text-xs text-muted mb-4">
-              Create your first document to get started.
-            </p>
-            <div class="flex items-center justify-center gap-2">
+          <UEmpty
+            icon="i-lucide-folder-open"
+            title="No documents"
+            description="Create your first document to get started."
+          >
+            <template #actions>
               <UButton
                 icon="i-lucide-plus"
                 label="New document"
-                size="xs"
                 color="neutral"
                 variant="outline"
               />
-              <span class="text-xs text-dimmed">or press <UKbd
-                value="C"
-                size="sm"
-              /></span>
-            </div>
-          </div>
+              <span class="text-xs text-dimmed">or press <UKbd value="C" /></span>
+            </template>
+          </UEmpty>
         </UCard>
 
-        <UCard
-          variant="outline"
-        >
+        <UCard>
           <h4 class="font-bold mb-2 flex items-center gap-2">
             <UIcon
               name="i-lucide-server-crash"

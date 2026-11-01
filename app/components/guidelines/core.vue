@@ -44,9 +44,7 @@ function copyToClipboard(text: string, id: string) {
     </h2>
 
     <div class="grid md:grid-cols-2 gap-6">
-      <UCard
-        variant="outline"
-      >
+      <UCard>
         <h3 class="text-lg font-bold mb-2 flex items-center gap-2">
           <UIcon
             name="i-lucide-swatch-book"
@@ -145,9 +143,7 @@ function copyToClipboard(text: string, id: string) {
         </div>
       </UCard>
 
-      <UCard
-        variant="outline"
-      >
+      <UCard>
         <h3 class="text-lg font-bold mb-2 flex items-center gap-2">
           <UIcon
             name="i-lucide-type"

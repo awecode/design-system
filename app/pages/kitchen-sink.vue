@@ -164,7 +164,7 @@ function showToast() {
         UI Elements
       </h2>
       <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-        <UCard variant="outline">
+        <UCard>
           <template #header>
             Avatars & Chips
           </template>
@@ -201,7 +201,7 @@ function showToast() {
           </div>
         </UCard>
 
-        <UCard variant="outline">
+        <UCard>
           <template #header>
             Separators
           </template>
@@ -221,7 +221,7 @@ function showToast() {
           </div>
         </UCard>
 
-        <UCard variant="outline">
+        <UCard>
           <template #header>
             Progress & Loading
           </template>
@@ -250,7 +250,7 @@ function showToast() {
         Forms & Inputs
       </h2>
       <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-        <UCard variant="outline">
+        <UCard>
           <template #header>
             Control Inputs
           </template>
@@ -281,7 +281,7 @@ function showToast() {
           </div>
         </UCard>
 
-        <UCard variant="outline">
+        <UCard>
           <template #header>
             Text Inputs
           </template>
@@ -314,7 +314,7 @@ function showToast() {
           </div>
         </UCard>
 
-        <UCard variant="outline">
+        <UCard>
           <template #header>
             Rich Controls
           </template>
@@ -348,7 +348,7 @@ function showToast() {
         Navigation
       </h2>
       <div class="grid md:grid-cols-2 gap-8">
-        <UCard variant="outline">
+        <UCard>
           <template #header>
             Tabs & Breadcrumbs
           </template>
@@ -372,7 +372,7 @@ function showToast() {
           </div>
         </UCard>
 
-        <UCard variant="outline">
+        <UCard>
           <template #header>
             Pagination
           </template>
@@ -396,7 +396,6 @@ function showToast() {
         Data Table
       </h2>
       <UCard
-        variant="outline"
         class="overflow-hidden"
         :ui="{ body: 'p-0' }"
       >
@@ -506,7 +505,7 @@ function showToast() {
         Media & Activity
       </h2>
       <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-        <UCard variant="outline">
+        <UCard>
           <template #header>
             Timeline
           </template>
@@ -515,7 +514,7 @@ function showToast() {
           </div>
         </UCard>
 
-        <UCard variant="outline">
+        <UCard>
           <template #header>
             Calendar
           </template>
@@ -524,9 +523,7 @@ function showToast() {
           </div>
         </UCard>
 
-        <UCard
-          variant="outline"
-        >
+        <UCard>
           <template #header>
             Carousel
           </template>

@@ -10,7 +10,6 @@
     </h2>
     <div class="grid md:grid-cols-3 gap-6">
       <UCard
-        variant="outline"
         class="relative overflow-hidden group border-transparent hover:border-primary/30 transition-colors"
       >
         <div class="absolute inset-0 bg-primary/5 opacity-0 group-hover:opacity-100 transition-opacity" />
@@ -22,12 +21,11 @@
           Nuxt UI
         </h3>
         <p class="text-muted text-sm relative z-10">
-          Our primary component library. Design system is heavily based on this. Used for almost all our web applications and digital interfaces to ensure consistency and speed.
+          Our primary component library. Design system is heavily based on this. Used for almost all our web applications and digital interfaces to ensure consistency and speed. Use components with their default sizes, variants, and styles, and customize one only when the default genuinely falls short.
         </p>
       </UCard>
 
       <UCard
-        variant="outline"
         class="relative overflow-hidden group border-transparent hover:border-primary/30 transition-colors"
       >
         <div class="absolute inset-0 bg-primary/5 opacity-0 group-hover:opacity-100 transition-opacity" />
@@ -54,7 +52,6 @@
       </UCard>
 
       <UCard
-        variant="outline"
         class="relative overflow-hidden group border-transparent hover:border-primary/30 transition-colors"
       >
         <div class="absolute inset-0 bg-primary/5 opacity-0 group-hover:opacity-100 transition-opacity" />

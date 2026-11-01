@@ -11,7 +11,6 @@
     <div class="grid md:grid-cols-2 gap-6">
       <!-- Focus States -->
       <UCard
-        variant="outline"
         class="flex flex-col"
       >
         <h4 class="font-bold mb-2 flex items-center gap-2">
@@ -35,7 +34,6 @@
 
       <!-- Alt Text -->
       <UCard
-        variant="outline"
         class="flex flex-col"
       >
         <h4 class="font-bold mb-2 flex items-center gap-2">
@@ -75,7 +73,6 @@
       </UCard>
 
       <UCard
-        variant="outline"
         class="flex flex-col"
       >
         <h4 class="font-bold flex items-center gap-2 mb-2">
@@ -94,7 +91,6 @@
       </UCard>
 
       <UCard
-        variant="outline"
         class="bg-elevated/50 flex flex-col"
       >
         <h4 class="font-bold mb-2 flex items-center gap-2">

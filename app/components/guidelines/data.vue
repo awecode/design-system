@@ -61,7 +61,6 @@ const openAsyncModal = () => {
     <div class="grid md:grid-cols-2 gap-6">
       <!-- SWR & Caching -->
       <UCard
-        variant="outline"
         class="flex flex-col"
       >
         <h4 class="font-bold mb-2 flex items-center gap-2">
@@ -78,7 +77,6 @@ const openAsyncModal = () => {
 
       <!-- Skeleton & Initial Load -->
       <UCard
-        variant="outline"
         class="flex flex-col"
       >
         <h4 class="font-bold mb-2 flex items-center gap-2">
@@ -104,7 +102,6 @@ const openAsyncModal = () => {
 
       <!-- Action Feedback -->
       <UCard
-        variant="outline"
         class="flex flex-col"
       >
         <h4 class="font-bold mb-2 flex items-center gap-2">
@@ -135,7 +132,6 @@ const openAsyncModal = () => {
 
       <!-- Asynchronous Modals -->
       <UCard
-        variant="outline"
         class="flex flex-col"
       >
         <h4 class="font-bold mb-2 flex items-center gap-2">
@@ -201,7 +197,6 @@ const openAsyncModal = () => {
 
       <!-- Debouncing -->
       <UCard
-        variant="outline"
         class="col-span-1 md:col-span-2 flex flex-col"
       >
         <h4 class="font-bold mb-2 flex items-center gap-2">

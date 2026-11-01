@@ -45,7 +45,7 @@ const rangeStart = computed(() => filtered.value.length ? (page.value - 1) * pag
 const rangeEnd = computed(() => Math.min(page.value * pageSize, filtered.value.length))
 
 const columns: TableColumn<Order>[] = [
-  { accessorKey: 'id', header: 'Order', meta: { class: { td: 'w-28' } } },
+  { accessorKey: 'id', header: 'Order' },
   { accessorKey: 'customer', header: 'Customer', meta: { class: { td: 'max-w-80' } } },
   { accessorKey: 'status', header: 'Status' },
   { accessorKey: 'date', header: 'Date', cell: ({ row }) => formatDate(row.original.date) },
@@ -53,7 +53,7 @@ const columns: TableColumn<Order>[] = [
     accessorKey: 'total',
     header: 'Total',
     cell: ({ row }) => formatCurrency(row.original.total),
-    meta: { class: { th: 'text-right', td: 'text-right tabular-nums text-highlighted' } }
+    meta: { class: { th: 'text-right', td: 'text-right tabular-nums' } }
   },
   { id: 'actions', meta: { class: { td: 'w-px' } } }
 ]
@@ -67,7 +67,7 @@ function deleteOrder(order: Order) {
   toast.add({
     title: `${order.id} deleted`,
     icon: 'i-lucide-trash-2',
-    actions: [{ label: 'Undo', color: 'neutral', variant: 'outline', onClick: undo }]
+    actions: [{ label: 'Undo', onClick: undo }]
   })
 }
 
@@ -107,10 +107,12 @@ defineShortcuts({
           <UDashboardSidebarCollapse />
         </template>
         <template #trailing>
-          <span
+          <UBadge
             v-if="!loading"
-            class="text-sm text-muted tabular-nums"
-          >{{ orders.length }}</span>
+            :label="orders.length"
+            variant="subtle"
+            color="neutral"
+          />
         </template>
         <template #right>
           <UTooltip
@@ -164,16 +166,12 @@ defineShortcuts({
           :data="rows"
           :columns="columns"
           :loading="loading"
-          :ui="{ th: 'py-2 text-xs font-medium text-muted', td: 'py-2 text-muted' }"
           class="shrink-0"
           @hover="onHover"
           @contextmenu="onContextmenu"
         >
           <template #id-cell="{ row }">
-            <ULink
-              :to="`/examples/orders/${row.original.id}`"
-              class="text-muted hover:text-highlighted tabular-nums"
-            >
+            <ULink :to="`/examples/orders/${row.original.id}`">
               {{ row.original.id }}
             </ULink>
           </template>
@@ -192,14 +190,12 @@ defineShortcuts({
           </template>
 
           <template #status-cell="{ row }">
-            <span class="inline-flex items-center gap-1.5 text-default">
-              <UIcon
-                :name="orderStatusMeta[row.original.status].icon"
-                class="size-4 shrink-0"
-                :class="orderStatusMeta[row.original.status].class"
-              />
-              {{ row.original.status }}
-            </span>
+            <UBadge
+              :label="row.original.status"
+              :icon="orderStatusMeta[row.original.status].icon"
+              :color="orderStatusMeta[row.original.status].color"
+              variant="subtle"
+            />
           </template>
 
           <template #actions-cell="{ row }">
@@ -211,84 +207,46 @@ defineShortcuts({
                 icon="i-lucide-ellipsis"
                 color="neutral"
                 variant="ghost"
-                size="sm"
                 :aria-label="`Actions for ${row.original.id}`"
               />
             </UDropdownMenu>
           </template>
 
-          <template #loading>
-            <div class="space-y-2 py-2">
-              <USkeleton
-                v-for="i in 6"
-                :key="i"
-                class="h-7 w-full"
-              />
-            </div>
-          </template>
-
           <!-- Empty states: icon, short message, and a clear next step with its shortcut -->
           <template #empty>
-            <div
+            <UEmpty
               v-if="hasFilters"
-              class="py-12 text-center"
-            >
-              <UIcon
-                name="i-lucide-search-x"
-                class="size-8 mx-auto text-dimmed mb-2"
-              />
-              <p class="text-sm font-medium text-highlighted">
-                No orders match your filters
-              </p>
-              <p class="text-sm text-muted mb-4">
-                Try a different search term or status.
-              </p>
-              <UButton
-                label="Clear filters"
-                color="neutral"
-                variant="outline"
-                size="sm"
-                @click="clearFilters"
-              />
-            </div>
-            <div
+              icon="i-lucide-search-x"
+              title="No orders match your filters"
+              description="Try a different search term or status."
+              :actions="[{ label: 'Clear filters', color: 'neutral', variant: 'outline', onClick: clearFilters }]"
+            />
+            <UEmpty
               v-else
-              class="py-12 text-center"
+              icon="i-lucide-shopping-cart"
+              title="No orders yet"
+              description="Orders you create will show up here."
             >
-              <UIcon
-                name="i-lucide-shopping-cart"
-                class="size-8 mx-auto text-dimmed mb-2"
-              />
-              <p class="text-sm font-medium text-highlighted">
-                No orders yet
-              </p>
-              <p class="text-sm text-muted mb-4">
-                Orders you create will show up here.
-              </p>
-              <div class="flex items-center justify-center gap-2">
+              <template #actions>
                 <UButton
                   to="/examples/orders/new"
                   icon="i-lucide-plus"
                   label="Create order"
                   color="neutral"
                   variant="outline"
-                  size="sm"
                 />
-                <span class="text-xs text-dimmed">or press <UKbd
-                  value="C"
-                  size="sm"
-                /></span>
-              </div>
-            </div>
+                <span class="text-xs text-dimmed">or press <UKbd value="C" /></span>
+              </template>
+            </UEmpty>
           </template>
         </UTable>
       </UContextMenu>
 
       <div
         v-if="!loading && filtered.length"
-        class="flex flex-wrap items-center justify-between gap-4 border-t border-default pt-3 mt-auto"
+        class="flex flex-wrap items-center justify-between gap-4 border-t border-default pt-4 mt-auto"
       >
-        <p class="text-xs text-muted">
+        <p class="text-sm text-muted">
           Showing {{ rangeStart }}–{{ rangeEnd }} of {{ pluralize(filtered.length, 'order', 'orders') }}
         </p>
         <UPagination
@@ -296,7 +254,6 @@ defineShortcuts({
           v-model:page="page"
           :total="filtered.length"
           :items-per-page="pageSize"
-          size="sm"
         />
       </div>
     </template>

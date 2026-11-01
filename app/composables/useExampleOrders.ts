@@ -1,15 +1,17 @@
+import type { BadgeProps } from '@nuxt/ui'
+
 // Mock data store for the Orders examples. Shared across example pages so
 // creating, editing, and deleting an order is reflected everywhere.
 
 export const orderStatuses = ['Pending', 'Paid', 'Shipped', 'Cancelled'] as const
 export type OrderStatus = typeof orderStatuses[number]
 
-// Status is shown as icon + label, with color on the icon only (see Status Indicators).
-export const orderStatusMeta: Record<OrderStatus, { icon: string, class: string }> = {
-  Pending: { icon: 'i-lucide-circle-dashed', class: 'text-dimmed' },
-  Paid: { icon: 'i-lucide-circle-dot', class: 'text-warning' },
-  Shipped: { icon: 'i-lucide-circle-check', class: 'text-success' },
-  Cancelled: { icon: 'i-lucide-circle-x', class: 'text-dimmed' }
+// Status badge icon and color (see Status Indicators).
+export const orderStatusMeta: Record<OrderStatus, { icon: string, color: BadgeProps['color'] }> = {
+  Pending: { icon: 'i-lucide-circle-dashed', color: 'warning' },
+  Paid: { icon: 'i-lucide-circle-dot', color: 'success' },
+  Shipped: { icon: 'i-lucide-circle-check', color: 'info' },
+  Cancelled: { icon: 'i-lucide-circle-x', color: 'neutral' }
 }
 
 export const paymentMethods = [
