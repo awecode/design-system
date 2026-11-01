@@ -99,7 +99,7 @@ function onCommand(item: { label?: string }) {
             Status Indicators
           </h4>
           <p class="text-sm text-muted mb-4">
-            Show a status with a <code class="bg-muted/20 px-1 py-0.5 rounded">subtle</code> <code class="bg-muted/20 px-1 py-0.5 rounded">UBadge</code> that has a leading icon, so it reads without relying on color. Use the same icon for the same stage across every workflow: dashed circle for not started, empty circle for to do, dotted circle for in progress, check for done, and cross for cancelled.
+            Show a status with an <code class="bg-muted/20 px-1 py-0.5 rounded">outline</code> <code class="bg-muted/20 px-1 py-0.5 rounded">UBadge</code> that has a leading icon, so it reads without relying on color. Use the same icon for the same stage across every workflow: dashed circle for not started, empty circle for to do, dotted circle for in progress, check for done, and cross for cancelled.
           </p>
           <div class="border-t border-default pt-4 flex flex-wrap gap-2">
             <UBadge
@@ -108,7 +108,7 @@ function onCommand(item: { label?: string }) {
               :label="status.label"
               :icon="status.icon"
               :color="status.color"
-              variant="subtle"
+              variant="outline"
             />
           </div>
         </UCard>

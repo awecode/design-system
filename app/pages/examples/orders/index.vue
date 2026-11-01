@@ -328,7 +328,7 @@ defineShortcuts({
               :label="row.original.status"
               :icon="orderStatusMeta[row.original.status].icon"
               :color="orderStatusMeta[row.original.status].color"
-              variant="subtle"
+              variant="outline"
             />
           </template>
 
