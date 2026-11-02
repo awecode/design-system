@@ -15,7 +15,7 @@ export type TaxType = typeof taxTypes[number]
 export type DiscountType = typeof discountTypes[number]
 export type RowTax = typeof rowTaxes[number]['value']
 
-export const invoiceCustomers = [
+export const invoiceParties = [
   { value: 'himalayan-traders', label: 'Himalayan Traders Pvt. Ltd.', address: 'New Road, Kathmandu' },
   { value: 'everest-supplies', label: 'Everest Supplies', address: 'Lakeside, Pokhara' },
   { value: 'annapurna-mart', label: 'Annapurna Mart', address: 'Bhairahawa, Rupandehi' },

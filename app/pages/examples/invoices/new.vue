@@ -5,7 +5,7 @@ import { z } from 'zod'
 import {
   calculateInvoice,
   discountTypes,
-  invoiceCustomers,
+  invoiceParties,
   invoiceProducts,
   lineAmount,
   paymentModes,
@@ -39,7 +39,7 @@ const rowSchema = z.object({
 })
 
 const schema = z.object({
-  customer: z.string({ error: 'Select a customer' }).min(1, 'Select a customer'),
+  party: z.string({ error: 'Select a party' }).min(1, 'Select a party'),
   address: z.string().optional(),
   date: z.custom<CalendarDate>(value => !!value, 'Pick the invoice date'),
   dueDate: z.custom<CalendarDate>().optional(),
@@ -65,7 +65,7 @@ function emptyRow(): InvoiceRow {
 // their private fields); the rows array is reactive so line edits update totals.
 function initialState() {
   return {
-    customer: undefined as string | undefined,
+    party: undefined as string | undefined,
     address: '',
     date: today(getLocalTimeZone()) as CalendarDate | undefined,
     dueDate: undefined as CalendarDate | undefined,
@@ -82,9 +82,12 @@ function initialState() {
 const form = useTemplateRef<Form<typeof schema>>('form')
 const state = shallowReactive(initialState())
 
-// Picking a customer fills in their address; it stays editable.
-watch(() => state.customer, (value) => {
-  state.address = invoiceCustomers.find(c => c.value === value)?.address ?? ''
+// Parties live in page state so new ones created from the popup can be picked.
+const parties = ref([...invoiceParties])
+
+// Picking a party fills in their address; it stays editable.
+watch(() => state.party, (value) => {
+  state.address = parties.value.find(p => p.value === value)?.address ?? ''
 })
 
 // Picking an item fills in its unit, default rate, and VAT treatment.
@@ -95,6 +98,35 @@ function onItemChange(row: InvoiceRow, value: string) {
   row.rate = product.rate
   row.tax = product.tax
   row.quantity ??= 1
+}
+
+// New party popup. Fields follow Awecount's party form.
+const partySchema = z.object({
+  name: z.string().trim().min(1, 'Enter the party name'),
+  address: z.string().optional(),
+  contact: z.string().optional(),
+  email: z.union([z.email('Enter a valid email address'), z.literal('')]).optional(),
+  taxId: z.string().regex(/^\d{9}$/, 'PAN is 9 digits').or(z.literal('')).optional()
+})
+type PartySchema = z.output<typeof partySchema>
+
+const partyOpen = ref(false)
+const partyMenuOpen = ref(false)
+const partyState = reactive<PartySchema>({ name: '', address: '', contact: '', email: '', taxId: '' })
+
+// Opened from the + button or from "Create …" in the party search, which prefills the name.
+function openNewParty(name = '') {
+  Object.assign(partyState, { name, address: '', contact: '', email: '', taxId: '' })
+  partyMenuOpen.value = false
+  partyOpen.value = true
+}
+
+function createParty(event: FormSubmitEvent<PartySchema>) {
+  const value = `${event.data.name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}-${Date.now()}`
+  parties.value.push({ value, label: event.data.name, address: event.data.address ?? '' })
+  state.party = value
+  partyOpen.value = false
+  toast.add({ title: 'Party created', description: event.data.name, color: 'success', icon: 'i-lucide-check-circle' })
 }
 
 function addRow() {
@@ -123,7 +155,7 @@ async function onSubmit(_event: FormSubmitEvent<Schema>) {
   const total = formatCurrency(totals.value.total, 'NPR')
   toast.add({
     title: saveMode === 'issue' ? 'Invoice issued' : 'Draft saved',
-    description: `${invoiceCustomers.find(c => c.value === state.customer)?.label} · ${total}`,
+    description: `${parties.value.find(p => p.value === state.party)?.label} · ${total}`,
     color: 'success',
     icon: 'i-lucide-check-circle'
   })
@@ -167,36 +199,48 @@ defineShortcuts({
       >
         <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
           <UFormField
-            label="Customer"
-            name="customer"
+            label="Party"
+            name="party"
             required
             class="sm:col-span-2"
           >
-            <USelectMenu
-              v-model="state.customer"
-              :items="invoiceCustomers"
-              value-key="value"
-              placeholder="Select a customer"
-              class="w-full"
-            />
+            <div class="flex gap-2">
+              <USelectMenu
+                v-model="state.party"
+                v-model:open="partyMenuOpen"
+                :items="parties"
+                value-key="value"
+                placeholder="Select a party"
+                create-item
+                class="flex-1"
+                @create="openNewParty"
+              />
+              <UTooltip text="New party">
+                <UButton
+                  icon="i-lucide-plus"
+                  color="neutral"
+                  variant="outline"
+                  aria-label="New party"
+                  @click="openNewParty()"
+                />
+              </UTooltip>
+            </div>
           </UFormField>
           <UFormField
             label="Invoice date"
             name="date"
             required
           >
-            <UInputDate
-              v-model="state.date"
-              class="w-full"
-            />
+            <DatePicker v-model="state.date" />
           </UFormField>
           <UFormField
             label="Due date"
             name="dueDate"
           >
-            <UInputDate
+            <DatePicker
               v-model="state.dueDate"
-              class="w-full"
+              :min-value="state.date"
+              clearable
             />
           </UFormField>
 
@@ -520,6 +564,90 @@ defineShortcuts({
           />
         </div>
       </UForm>
+
+      <UModal
+        v-model:open="partyOpen"
+        title="New party"
+      >
+        <template #body>
+          <UForm
+            id="new-party-form"
+            :schema="partySchema"
+            :state="partyState"
+            class="space-y-4"
+            @submit="createParty"
+          >
+            <UFormField
+              label="Name"
+              name="name"
+              required
+            >
+              <UInput
+                v-model="partyState.name"
+                autofocus
+                class="w-full"
+              />
+            </UFormField>
+            <UFormField
+              label="Address"
+              name="address"
+            >
+              <UInput
+                v-model="partyState.address"
+                class="w-full"
+              />
+            </UFormField>
+            <div class="grid sm:grid-cols-2 gap-4">
+              <UFormField
+                label="Contact number"
+                name="contact"
+              >
+                <UInput
+                  v-model="partyState.contact"
+                  type="tel"
+                  class="w-full"
+                />
+              </UFormField>
+              <UFormField
+                label="Email"
+                name="email"
+              >
+                <UInput
+                  v-model="partyState.email"
+                  type="email"
+                  class="w-full"
+                />
+              </UFormField>
+            </div>
+            <UFormField
+              label="Tax identification number"
+              name="taxId"
+              help="PAN or VAT number"
+            >
+              <UInput
+                v-model="partyState.taxId"
+                inputmode="numeric"
+                class="w-full"
+              />
+            </UFormField>
+          </UForm>
+        </template>
+        <template #footer>
+          <div class="flex justify-end gap-2 w-full">
+            <UButton
+              label="Cancel"
+              color="neutral"
+              variant="ghost"
+              @click="partyOpen = false"
+            />
+            <UButton
+              type="submit"
+              form="new-party-form"
+              label="Create party"
+            />
+          </div>
+        </template>
+      </UModal>
     </template>
   </UDashboardPanel>
 </template>
