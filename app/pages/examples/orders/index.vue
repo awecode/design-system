@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { ContextMenuItem, DropdownMenuItem, TableColumn, TableRow, TabsItem } from '@nuxt/ui'
-import { refDebounced } from '@vueuse/core'
+import { refDebounced, useMagicKeys } from '@vueuse/core'
 import { getLocalTimeZone, today, type CalendarDate } from '@internationalized/date'
 import { orderStatuses, orderStatusMeta, paymentMethods, paymentStatuses, paymentStatusColors, type Order, type OrderStatus, type PaymentStatus } from '~/composables/useExampleOrders'
 
@@ -125,6 +125,7 @@ const rangeEnd = computed(() => Math.min(page.value * pageSize, filtered.value.l
 
 // Fixed widths on the narrow columns keep the layout steady while filtering; Customer takes the rest.
 const columns: TableColumn<Order>[] = [
+  { id: 'select', meta: { class: { th: 'w-10' } } },
   { accessorKey: 'id', header: 'Order', meta: { class: { th: 'w-32' } } },
   { accessorKey: 'customer', header: 'Customer', meta: { class: { td: 'max-w-80' } } },
   { accessorKey: 'status', header: 'Status', meta: { class: { th: 'w-36' } } },
@@ -140,6 +141,93 @@ const columns: TableColumn<Order>[] = [
 ]
 
 const hovered = ref<Order>()
+
+// Bulk selection, keyed by order id so it survives page changes. Rows that leave
+// the results (filtered out, moved to another sub-list, or deleted) are deselected.
+const rowSelection = ref<Record<string, boolean>>({})
+const selectedIds = computed(() => Object.keys(rowSelection.value).filter(id => rowSelection.value[id]))
+const selectedOrders = computed(() => orders.value.filter(o => rowSelection.value[o.id]))
+
+watch(filtered, (list) => {
+  const visible = new Set(list.map(o => o.id))
+  if (selectedIds.value.some(id => !visible.has(id))) {
+    rowSelection.value = Object.fromEntries(selectedIds.value.filter(id => visible.has(id)).map(id => [id, true]))
+  }
+})
+
+function clearSelection() {
+  rowSelection.value = {}
+}
+
+function selectAllMatching() {
+  rowSelection.value = Object.fromEntries(filtered.value.map(o => [o.id, true]))
+}
+
+// Shift-click selects every row between the last clicked checkbox and this one.
+const { shift } = useMagicKeys()
+let lastToggledIndex: number | undefined
+function toggleRow(row: TableRow<Order>, value: boolean) {
+  if (shift?.value && lastToggledIndex !== undefined) {
+    const from = Math.min(lastToggledIndex, row.index)
+    const to = Math.max(lastToggledIndex, row.index)
+    const ids = rows.value.slice(from, to + 1).map(o => o.id)
+    rowSelection.value = { ...rowSelection.value, ...Object.fromEntries(ids.map(id => [id, value])) }
+  } else {
+    row.toggleSelected(value)
+  }
+  lastToggledIndex = row.index
+}
+
+const pluralOrders = (count: number) => pluralize(count, 'order', 'orders')
+
+// Bulk changes apply immediately and offer Undo, like single-row delete.
+function bulkUpdate<K extends 'status' | 'paymentStatus'>(key: K, value: Order[K]) {
+  const changed = selectedOrders.value.filter(o => o[key] !== value)
+  if (!changed.length) return
+  const previous = changed.map(o => [o, o[key]] as const)
+  changed.forEach(o => (o[key] = value))
+  toast.add({
+    title: `${pluralOrders(changed.length)} marked ${value}`,
+    icon: key === 'status' ? orderStatusMeta[value as OrderStatus].icon : 'i-lucide-credit-card',
+    actions: [{ label: 'Undo', onClick: () => previous.forEach(([o, v]) => (o[key] = v)) }]
+  })
+}
+
+const bulkStatusItems = computed<DropdownMenuItem[]>(() => orderStatuses.map(s => ({
+  label: s,
+  icon: orderStatusMeta[s].icon,
+  onSelect: () => bulkUpdate('status', s)
+})))
+
+const bulkPaymentItems = computed<DropdownMenuItem[]>(() => paymentStatuses.map(s => ({
+  label: s,
+  onSelect: () => bulkUpdate('paymentStatus', s)
+})))
+
+function deleteSelected() {
+  const list = selectedOrders.value
+  // Undo in reverse so each order goes back to its original position.
+  const undos = list.map(o => remove(o.id)).reverse()
+  if (hovered.value && rowSelection.value[hovered.value.id]) hovered.value = undefined
+  toast.add({
+    title: `${pluralOrders(list.length)} deleted`,
+    icon: 'i-lucide-trash-2',
+    actions: [{ label: 'Undo', onClick: () => undos.forEach(undo => undo()) }]
+  })
+}
+
+function exportSelected() {
+  const list = selectedOrders.value
+  const header = ['Order', 'Customer', 'Email', 'Date', 'Status', 'Payment', 'Total']
+  const lines = list.map(o => [o.id, o.customer, o.email, o.date, o.status, o.paymentStatus, o.total.toFixed(2)])
+  const csv = [header, ...lines].map(cells => cells.map(c => `"${String(c).replaceAll('"', '""')}"`).join(',')).join('\n')
+  const link = document.createElement('a')
+  link.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }))
+  link.download = 'orders.csv'
+  link.click()
+  URL.revokeObjectURL(link.href)
+  toast.add({ title: `Exported ${pluralOrders(list.length)}`, icon: 'i-lucide-download' })
+}
 
 // Delete applies immediately and offers Undo, per the Destructive Actions guideline.
 function deleteOrder(order: Order) {
@@ -188,14 +276,19 @@ defineShortcuts({
   'c': () => navigateTo('/examples/orders/new'),
   '/': () => searchInput.value?.inputRef?.focus(),
   'e': () => hovered.value && navigateTo(`/examples/orders/${hovered.value.id}`),
-  'meta_backspace': () => hovered.value && deleteOrder(hovered.value)
+  'x': () => hovered.value && (rowSelection.value = { ...rowSelection.value, [hovered.value.id]: !rowSelection.value[hovered.value.id] }),
+  'escape': () => selectedIds.value.length && !previewOpen.value && clearSelection(),
+  'meta_backspace': () => {
+    if (selectedIds.value.length) deleteSelected()
+    else if (hovered.value) deleteOrder(hovered.value)
+  }
 })
 </script>
 
 <template>
   <UDashboardPanel
     id="orders"
-    :ui="{ body: 'pt-0 sm:pt-0' }"
+    :ui="{ body: selectedIds.length ? 'pt-0 sm:pt-0 pb-20 sm:pb-20' : 'pt-0 sm:pt-0' }"
   >
     <template #header>
       <UDashboardNavbar
@@ -426,13 +519,31 @@ defineShortcuts({
     <template #body>
       <UContextMenu :items="contextItems">
         <UTable
+          v-model:row-selection="rowSelection"
           :data="loading ? [] : rows"
           :columns="columns"
+          :get-row-id="(order: Order) => order.id"
           :loading="loading"
           class="shrink-0"
           @hover="onHover"
           @contextmenu="onContextmenu"
         >
+          <template #select-header="{ table }">
+            <UCheckbox
+              :model-value="table.getIsSomePageRowsSelected() ? 'indeterminate' : table.getIsAllPageRowsSelected()"
+              aria-label="Select all orders on this page"
+              @update:model-value="value => table.toggleAllPageRowsSelected(!!value)"
+            />
+          </template>
+
+          <template #select-cell="{ row }">
+            <UCheckbox
+              :model-value="row.getIsSelected()"
+              :aria-label="`Select ${row.original.id}`"
+              @update:model-value="value => toggleRow(row, !!value)"
+            />
+          </template>
+
           <template #id-cell="{ row }">
             <ULink :to="`/examples/orders/${row.original.id}`">
               {{ row.original.id }}
@@ -546,6 +657,95 @@ defineShortcuts({
           active-variant="soft"
           :ui="{ first: 'disabled:text-dimmed', prev: 'disabled:text-dimmed', next: 'disabled:text-dimmed', last: 'disabled:text-dimmed' }"
         />
+      </div>
+
+      <!-- Bulk actions: floats over the bottom of the panel so the table never moves when it appears -->
+      <div
+        v-if="selectedIds.length"
+        class="absolute inset-x-0 bottom-4 z-10 flex justify-center px-4 pointer-events-none"
+      >
+        <div
+          role="toolbar"
+          aria-label="Bulk actions"
+          class="pointer-events-auto flex items-center gap-1 rounded-md border border-default bg-default p-1 shadow-lg"
+        >
+          <span class="ps-2 text-sm text-highlighted tabular-nums whitespace-nowrap">{{ selectedIds.length }} selected</span>
+          <UButton
+            v-if="selectedIds.length < filtered.length"
+            :label="`Select all ${filtered.length}`"
+            color="neutral"
+            variant="link"
+            class="hidden sm:inline-flex"
+            @click="selectAllMatching"
+          />
+          <UTooltip
+            text="Clear selection"
+            :kbds="['escape']"
+          >
+            <UButton
+              icon="i-lucide-x"
+              color="neutral"
+              variant="ghost"
+              aria-label="Clear selection"
+              @click="clearSelection"
+            />
+          </UTooltip>
+
+          <USeparator
+            orientation="vertical"
+            class="h-5 mx-1"
+          />
+
+          <UDropdownMenu
+            :items="bulkStatusItems"
+            :content="{ side: 'top' }"
+          >
+            <UButton
+              icon="i-lucide-circle-dot"
+              color="neutral"
+              variant="ghost"
+              aria-label="Change status"
+            >
+              <span class="hidden sm:inline">Status</span>
+            </UButton>
+          </UDropdownMenu>
+          <UDropdownMenu
+            :items="bulkPaymentItems"
+            :content="{ side: 'top' }"
+          >
+            <UButton
+              icon="i-lucide-credit-card"
+              color="neutral"
+              variant="ghost"
+              aria-label="Change payment status"
+            >
+              <span class="hidden sm:inline">Payment</span>
+            </UButton>
+          </UDropdownMenu>
+          <UButton
+            icon="i-lucide-download"
+            color="neutral"
+            variant="ghost"
+            aria-label="Export CSV"
+            @click="exportSelected"
+          >
+            <span class="hidden sm:inline">Export</span>
+          </UButton>
+          <UTooltip
+            text="Delete"
+            :kbds="['meta', 'backspace']"
+          >
+            <UButton
+              icon="i-lucide-trash-2"
+              color="error"
+              variant="ghost"
+              aria-label="Delete selected orders"
+              @click="deleteSelected"
+            >
+              <span class="hidden sm:inline">Delete</span>
+            </UButton>
+          </UTooltip>
+        </div>
       </div>
 
       <USlideover
