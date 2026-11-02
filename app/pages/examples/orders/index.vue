@@ -85,6 +85,10 @@ const dateLabel = computed(() => {
 
 const hasFilters = computed(() => !!debouncedSearch.value || status.value !== 'all' || payment.value !== 'all' || !!dateRange.value.start)
 
+// Small screens: filters move into a drawer behind a "Filters" button showing the active count.
+const filtersOpen = ref(false)
+const activeFilterCount = computed(() => [status.value !== 'all', payment.value !== 'all', !!dateRange.value.start].filter(Boolean).length)
+
 function clearFilters() {
   search.value = ''
   status.value = 'all'
@@ -246,62 +250,151 @@ defineShortcuts({
               <UKbd value="/" />
             </template>
           </UInput>
-          <USelect
-            v-if="viewStatuses.length > 1"
-            v-model="status"
-            :items="statusItems"
-            :icon="status === 'all' ? 'i-lucide-list-filter' : orderStatusMeta[status].icon"
-            aria-label="Filter by order status"
-            class="w-48"
-          />
-          <USelect
-            v-model="payment"
-            :items="paymentItems"
-            icon="i-lucide-credit-card"
-            aria-label="Filter by payment status"
-            class="w-40"
-          />
-          <UPopover :content="{ align: 'start' }">
+
+          <UDrawer
+            v-model:open="filtersOpen"
+            title="Filters"
+          >
             <UButton
-              :label="dateLabel"
-              icon="i-lucide-calendar"
-              trailing-icon="i-lucide-chevron-down"
+              icon="i-lucide-sliders-horizontal"
+              label="Filters"
               color="neutral"
               variant="outline"
-              aria-label="Filter by date"
-            />
-            <template #content>
-              <div class="flex divide-x divide-default">
-                <div class="hidden sm:flex flex-col p-2">
-                  <UButton
-                    v-for="preset in datePresets"
-                    :key="preset.label"
-                    :label="preset.label"
-                    :active="isPresetActive(preset)"
-                    color="neutral"
-                    variant="ghost"
-                    active-variant="soft"
-                    @click="dateRange = preset.range()"
+              class="md:hidden shrink-0"
+            >
+              <template
+                v-if="activeFilterCount"
+                #trailing
+              >
+                <UBadge
+                  :label="activeFilterCount"
+                  color="neutral"
+                  variant="subtle"
+                  size="sm"
+                />
+              </template>
+            </UButton>
+
+            <template #body>
+              <div class="space-y-4">
+                <UFormField
+                  v-if="viewStatuses.length > 1"
+                  label="Order status"
+                >
+                  <USelect
+                    v-model="status"
+                    :items="statusItems"
+                    class="w-full"
                   />
-                </div>
-                <UCalendar
-                  v-model="dateRange"
-                  range
-                  :number-of-months="2"
-                  :max-value="now"
-                  :default-placeholder="now.subtract({ months: 1 })"
-                  class="p-2"
+                </UFormField>
+                <UFormField label="Payment">
+                  <USelect
+                    v-model="payment"
+                    :items="paymentItems"
+                    class="w-full"
+                  />
+                </UFormField>
+                <UFormField label="Date">
+                  <div class="flex flex-wrap gap-1 mb-2">
+                    <UButton
+                      v-for="preset in datePresets"
+                      :key="preset.label"
+                      :label="preset.label"
+                      :active="isPresetActive(preset)"
+                      color="neutral"
+                      variant="ghost"
+                      active-variant="soft"
+                      size="sm"
+                      @click="dateRange = preset.range()"
+                    />
+                  </div>
+                  <UCalendar
+                    v-model="dateRange"
+                    range
+                    :max-value="now"
+                  />
+                </UFormField>
+              </div>
+            </template>
+
+            <template #footer>
+              <div class="grid grid-cols-2 gap-2">
+                <UButton
+                  label="Clear filters"
+                  color="neutral"
+                  variant="outline"
+                  block
+                  :disabled="!hasFilters"
+                  @click="clearFilters"
+                />
+                <UButton
+                  label="Done"
+                  block
+                  @click="filtersOpen = false"
                 />
               </div>
             </template>
-          </UPopover>
-          <UButton
-            v-if="hasFilters"
-            label="Clear"
-            color="neutral"
-            variant="ghost"
-            @click="clearFilters"
-          />
+          </UDrawer>
+
+          <!-- md and up: filters inline in the toolbar -->
+          <div class="hidden md:contents">
+            <USelect
+              v-if="viewStatuses.length > 1"
+              v-model="status"
+              :items="statusItems"
+              :icon="status === 'all' ? 'i-lucide-list-filter' : orderStatusMeta[status].icon"
+              aria-label="Filter by order status"
+              class="w-48"
+            />
+            <USelect
+              v-model="payment"
+              :items="paymentItems"
+              icon="i-lucide-credit-card"
+              aria-label="Filter by payment status"
+              class="w-40"
+            />
+            <UPopover :content="{ align: 'start' }">
+              <UButton
+                :label="dateLabel"
+                icon="i-lucide-calendar"
+                trailing-icon="i-lucide-chevron-down"
+                color="neutral"
+                variant="outline"
+                aria-label="Filter by date"
+              />
+              <template #content>
+                <div class="flex divide-x divide-default">
+                  <div class="hidden sm:flex flex-col p-2">
+                    <UButton
+                      v-for="preset in datePresets"
+                      :key="preset.label"
+                      :label="preset.label"
+                      :active="isPresetActive(preset)"
+                      color="neutral"
+                      variant="ghost"
+                      active-variant="soft"
+                      @click="dateRange = preset.range()"
+                    />
+                  </div>
+                  <UCalendar
+                    v-model="dateRange"
+                    range
+                    :number-of-months="2"
+                    :max-value="now"
+                    :default-placeholder="now.subtract({ months: 1 })"
+                    class="p-2"
+                  />
+                </div>
+              </template>
+            </UPopover>
+            <UButton
+              v-if="hasFilters"
+              label="Clear"
+              color="neutral"
+              variant="ghost"
+              @click="clearFilters"
+            />
+          </div>
         </template>
       </UDashboardToolbar>
     </template>
