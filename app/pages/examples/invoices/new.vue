@@ -10,7 +10,6 @@ import {
   lineAmount,
   paymentModes,
   rowTaxes,
-  taxTypes,
   type InvoiceRow
 } from '~/composables/useExampleInvoices'
 
@@ -42,17 +41,11 @@ const schema = z.object({
   party: z.string({ error: 'Select a party' }).min(1, 'Select a party'),
   address: z.string().optional(),
   date: z.custom<CalendarDate>(value => !!value, 'Pick the invoice date'),
-  dueDate: z.custom<CalendarDate>().optional(),
   paymentMode: z.enum(paymentModes),
-  taxType: z.enum(taxTypes),
-  reference: z.string().optional(),
   discountType: z.enum(discountTypes),
   discountValue: z.number().min(0, 'Cannot be negative').optional(),
   rows: z.array(rowSchema).min(1, 'Add at least one item'),
   remarks: z.string().max(500, 'Keep remarks under 500 characters').optional()
-}).refine(data => !data.dueDate || !data.date || data.dueDate.compare(data.date) >= 0, {
-  path: ['dueDate'],
-  message: 'Due date cannot be before the invoice date'
 })
 type Schema = z.output<typeof schema>
 
@@ -68,10 +61,7 @@ function initialState() {
     party: undefined as string | undefined,
     address: '',
     date: today(getLocalTimeZone()) as CalendarDate | undefined,
-    dueDate: undefined as CalendarDate | undefined,
     paymentMode: 'Credit' as typeof paymentModes[number],
-    taxType: 'Tax exclusive' as typeof taxTypes[number],
-    reference: '',
     discountType: 'Percent' as typeof discountTypes[number],
     discountValue: undefined as number | undefined,
     rows: reactive([emptyRow()]) as InvoiceRow[],
@@ -137,8 +127,7 @@ function removeRow(index: number) {
   state.rows.splice(index, 1)
 }
 
-const totals = computed(() => calculateInvoice(state.rows, state.taxType, state.discountType, state.discountValue))
-const showTax = computed(() => state.taxType !== 'No tax')
+const totals = computed(() => calculateInvoice(state.rows, state.discountType, state.discountValue))
 
 // Two ways to save: issue (primary) or keep as a draft.
 const saving = ref<'issue' | 'draft'>()
@@ -234,27 +223,6 @@ defineShortcuts({
             <DatePicker v-model="state.date" />
           </UFormField>
           <UFormField
-            label="Due date"
-            name="dueDate"
-          >
-            <DatePicker
-              v-model="state.dueDate"
-              :min-value="state.date"
-              clearable
-            />
-          </UFormField>
-
-          <UFormField
-            label="Address"
-            name="address"
-            class="sm:col-span-2"
-          >
-            <UInput
-              v-model="state.address"
-              class="w-full"
-            />
-          </UFormField>
-          <UFormField
             label="Payment mode"
             name="paymentMode"
             required
@@ -266,25 +234,12 @@ defineShortcuts({
             />
           </UFormField>
           <UFormField
-            label="Tax type"
-            name="taxType"
-            required
-          >
-            <USelect
-              v-model="state.taxType"
-              :items="[...taxTypes]"
-              class="w-full"
-            />
-          </UFormField>
-
-          <UFormField
-            label="Reference"
-            name="reference"
-            help="Purchase order or quotation number"
+            label="Address"
+            name="address"
             class="sm:col-span-2"
           >
             <UInput
-              v-model="state.reference"
+              v-model="state.address"
               class="w-full"
             />
           </UFormField>
@@ -316,7 +271,6 @@ defineShortcuts({
                     Disc. %
                   </th>
                   <th
-                    v-if="showTax"
                     class="font-medium pb-2 pe-2 w-32"
                   >
                     Tax
@@ -397,7 +351,6 @@ defineShortcuts({
                     </UFormField>
                   </td>
                   <td
-                    v-if="showTax"
                     class="pb-3 pe-2"
                   >
                     <USelect
@@ -497,35 +450,33 @@ defineShortcuts({
                 −{{ formatCurrency(totals.discount, 'NPR') }}
               </dd>
             </div>
-            <template v-if="showTax">
-              <div class="flex justify-between">
-                <dt class="text-muted">
-                  Taxable amount
-                </dt>
-                <dd class="tabular-nums">
-                  {{ formatCurrency(totals.taxable, 'NPR') }}
-                </dd>
-              </div>
-              <div
-                v-if="totals.nonTaxable > 0"
-                class="flex justify-between"
-              >
-                <dt class="text-muted">
-                  Non-taxable amount
-                </dt>
-                <dd class="tabular-nums">
-                  {{ formatCurrency(totals.nonTaxable, 'NPR') }}
-                </dd>
-              </div>
-              <div class="flex justify-between">
-                <dt class="text-muted">
-                  VAT (13%)
-                </dt>
-                <dd class="tabular-nums">
-                  {{ formatCurrency(totals.vat, 'NPR') }}
-                </dd>
-              </div>
-            </template>
+            <div class="flex justify-between">
+              <dt class="text-muted">
+                Taxable amount
+              </dt>
+              <dd class="tabular-nums">
+                {{ formatCurrency(totals.taxable, 'NPR') }}
+              </dd>
+            </div>
+            <div
+              v-if="totals.nonTaxable > 0"
+              class="flex justify-between"
+            >
+              <dt class="text-muted">
+                Non-taxable amount
+              </dt>
+              <dd class="tabular-nums">
+                {{ formatCurrency(totals.nonTaxable, 'NPR') }}
+              </dd>
+            </div>
+            <div class="flex justify-between">
+              <dt class="text-muted">
+                VAT (13%)
+              </dt>
+              <dd class="tabular-nums">
+                {{ formatCurrency(totals.vat, 'NPR') }}
+              </dd>
+            </div>
             <div class="flex justify-between border-t border-default pt-2 font-semibold text-highlighted">
               <dt>Total</dt>
               <dd class="tabular-nums">

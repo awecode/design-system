@@ -5,9 +5,6 @@ import type { CalendarDate } from '@internationalized/date'
 
 const props = defineProps<{
   placeholder?: string
-  clearable?: boolean
-  minValue?: CalendarDate
-  maxValue?: CalendarDate
 }>()
 
 const model = defineModel<CalendarDate | undefined>()
@@ -34,24 +31,9 @@ function select(value: unknown) {
     <template #content>
       <UCalendar
         :model-value="model"
-        :min-value="minValue"
-        :max-value="maxValue"
         class="p-2"
         @update:model-value="select"
       />
-      <div
-        v-if="clearable && model"
-        class="px-2 pb-2"
-      >
-        <UButton
-          label="Clear date"
-          color="neutral"
-          variant="ghost"
-          size="sm"
-          block
-          @click="select(undefined)"
-        />
-      </div>
     </template>
   </UPopover>
 </template>

@@ -4,14 +4,12 @@
 export const VAT_RATE = 0.13
 
 export const paymentModes = ['Credit', 'Cash', 'Bank deposit'] as const
-export const taxTypes = ['Tax exclusive', 'Tax inclusive', 'No tax'] as const
 export const discountTypes = ['Percent', 'Amount'] as const
 export const rowTaxes = [
   { value: 'VAT', label: 'VAT 13%' },
   { value: 'None', label: 'No VAT' }
 ] as const
 
-export type TaxType = typeof taxTypes[number]
 export type DiscountType = typeof discountTypes[number]
 export type RowTax = typeof rowTaxes[number]['value']
 
@@ -50,8 +48,8 @@ export function lineAmount(row: InvoiceRow) {
 }
 
 // The invoice discount is spread across lines in proportion to their amount,
-// then VAT is added (tax exclusive) or extracted from the price (tax inclusive).
-export function calculateInvoice(rows: InvoiceRow[], taxType: TaxType, discountType: DiscountType, discountValue = 0) {
+// then VAT is added on top for lines that carry it.
+export function calculateInvoice(rows: InvoiceRow[], discountType: DiscountType, discountValue = 0) {
   const subtotal = rows.reduce((sum, r) => sum + (r.quantity ?? 0) * (r.rate ?? 0), 0)
   const net = rows.reduce((sum, r) => sum + lineAmount(r), 0)
   const invoiceDiscount = discountType === 'Percent'
@@ -64,12 +62,8 @@ export function calculateInvoice(rows: InvoiceRow[], taxType: TaxType, discountT
   let vat = 0
   for (const row of rows) {
     const amount = lineAmount(row) * (1 - ratio)
-    if (taxType === 'No tax' || row.tax === 'None') {
+    if (row.tax === 'None') {
       nonTaxable += amount
-    } else if (taxType === 'Tax inclusive') {
-      const base = amount / (1 + VAT_RATE)
-      taxable += base
-      vat += amount - base
     } else {
       taxable += amount
       vat += amount * VAT_RATE
