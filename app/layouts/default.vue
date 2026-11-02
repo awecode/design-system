@@ -3,7 +3,7 @@ const navLinks = [
   { label: 'Guidelines', to: '/guidelines' },
   { label: 'Examples', to: '/examples' },
   { label: 'Configuration', to: '/config' },
-  { label: 'Components', to: 'https://ui.nuxt.com/docs/components', target: '_blank', trailingIcon: 'i-lucide-external-link' }
+  { label: 'Components', to: 'https://ui.nuxt.com/docs/components', target: '_blank' }
 ]
 </script>
 
@@ -27,9 +27,7 @@ const navLinks = [
         </NuxtLink>
       </template>
 
-      <template #center>
-        <UNavigationMenu :items="navLinks" />
-      </template>
+      <UNavigationMenu :items="navLinks" />
 
       <template #right>
         <UColorModeButton />
@@ -52,6 +50,14 @@ const navLinks = [
           trailing-icon="i-lucide-external-link"
           size="sm"
           class="hidden sm:inline-flex"
+        />
+      </template>
+
+      <template #body>
+        <UNavigationMenu
+          :items="navLinks"
+          orientation="vertical"
+          class="-mx-2.5"
         />
       </template>
     </UHeader>

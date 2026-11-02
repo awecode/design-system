@@ -89,11 +89,16 @@ const hasFilters = computed(() => !!debouncedSearch.value || status.value !== 'a
 const filtersOpen = ref(false)
 const activeFilterCount = computed(() => [status.value !== 'all', payment.value !== 'all', !!dateRange.value.start].filter(Boolean).length)
 
-function clearFilters() {
-  search.value = ''
+// The drawer only holds the filters, so its Clear leaves the search text alone.
+function clearDrawerFilters() {
   status.value = 'all'
   payment.value = 'all'
   dateRange.value = { start: undefined, end: undefined }
+}
+
+function clearFilters() {
+  search.value = ''
+  clearDrawerFilters()
 }
 
 const filtered = computed(() => {
@@ -208,6 +213,7 @@ defineShortcuts({
             variant="link"
             color="neutral"
             class="ms-2 hidden md:flex"
+            :ui="{ list: 'border-b-0' }"
           >
             <template #trailing="{ item }">
               <span
@@ -342,8 +348,8 @@ defineShortcuts({
                   color="neutral"
                   variant="outline"
                   block
-                  :disabled="!hasFilters"
-                  @click="clearFilters"
+                  :disabled="!activeFilterCount"
+                  @click="clearDrawerFilters"
                 />
                 <UButton
                   label="Done"
@@ -525,7 +531,7 @@ defineShortcuts({
 
       <div
         v-if="!loading && filtered.length"
-        class="flex flex-wrap items-center justify-between gap-4 mt-auto"
+        class="flex flex-wrap items-center justify-between gap-4"
       >
         <p class="text-sm text-muted">
           Showing {{ rangeStart }}–{{ rangeEnd }} of {{ pluralize(filtered.length, 'order', 'orders') }}
@@ -538,6 +544,7 @@ defineShortcuts({
           variant="ghost"
           active-color="neutral"
           active-variant="soft"
+          :ui="{ first: 'disabled:text-dimmed', prev: 'disabled:text-dimmed', next: 'disabled:text-dimmed', last: 'disabled:text-dimmed' }"
         />
       </div>
 

@@ -181,7 +181,7 @@ function showToast() {
                 variant="subtle"
               />
               <UAvatar
-                icon="i-lucide-robot"
+                icon="i-lucide-bot"
                 color="info"
                 variant="outline"
               />
