@@ -4,8 +4,6 @@ import { useClipboard } from '@vueuse/core'
 const nuxtCss = `@import "tailwindcss";
 @import "@nuxt/ui";
 
-@custom-variant dark (&:is(.dark *));
-
 /*
  * Awecode Design System Theme
  * Primary: Warm terracotta/copper (hue ~39)
@@ -24,10 +22,6 @@ const nuxtCss = `@import "tailwindcss";
   --color-primary-800: oklch(0.323 0.046 36.17);
   --color-primary-900: oklch(0.237 0.033 38.28);
   --color-primary-950: oklch(0.178 0.025 32.76);
-
-  /*
-  --color-primary: var(--color-primary-500);
-  */
 
   /* Fonts */
   --font-sans: 'PT Sans', ui-sans-serif, sans-serif, system-ui;
@@ -305,7 +299,7 @@ function copyToClipboard(text: string) {
 function copyForAgent(content: string, instructions: string) {
   const text = `${content}\n\n---\nINSTRUCTIONS FOR AGENT:\n${instructions}`
   copy(text)
-  toast.add({ title: 'Copied for Agent!', description: 'Included code and instructions.', color: 'primary' })
+  toast.add({ title: 'Copied for Agent!', description: 'Included code and instructions.' })
 }
 </script>
 
@@ -342,7 +336,6 @@ function copyForAgent(content: string, instructions: string) {
                 <UButton
                   icon="i-lucide-bot"
                   size="sm"
-                  color="primary"
                   variant="subtle"
                   label="Copy for Agent"
                   @click="copyForAgent(config.content, config.instructions)"

@@ -166,7 +166,6 @@ const state = reactive<Partial<Schema>>({
           label="Submit"
         />
         <UButton
-          type="button"
           label="Cancel"
           color="neutral"
           variant="outline"

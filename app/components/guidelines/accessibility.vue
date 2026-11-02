@@ -26,7 +26,6 @@
         <div class="border-t border-default pt-4 flex gap-4 items-center">
           <UButton
             label="Focusable Action"
-            color="primary"
             class="outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-primary dark:focus-visible:ring-offset-gray-900"
           />
         </div>

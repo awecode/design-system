@@ -94,7 +94,6 @@ function showToast() {
       <div class="flex flex-wrap gap-4 items-center">
         <UButton
           label="Primary"
-          color="primary"
         />
         <UButton
           label="Secondary"
@@ -103,7 +102,6 @@ function showToast() {
         />
         <UButton
           label="Subtle"
-          color="primary"
           variant="subtle"
         />
         <UButton
@@ -172,18 +170,12 @@ function showToast() {
             <div class="flex flex-wrap items-center gap-4">
               <UAvatar
                 icon="i-lucide-user"
-                color="primary"
-                variant="subtle"
               />
               <UAvatar
                 text="DW"
-                color="neutral"
-                variant="subtle"
               />
               <UAvatar
                 icon="i-lucide-bot"
-                color="info"
-                variant="outline"
               />
               <UChip
                 color="success"
@@ -228,9 +220,7 @@ function showToast() {
           <div class="space-y-6">
             <UProgress
               :value="65"
-              label="Uploading..."
               size="sm"
-              color="primary"
             />
             <div class="flex items-center gap-4">
               <USkeleton class="h-12 w-12 rounded-full" />
@@ -258,13 +248,11 @@ function showToast() {
             <UFormField label="Checkboxes">
               <UCheckboxGroup
                 :items="['Option A', 'Option B', 'Option C']"
-                color="primary"
               />
             </UFormField>
             <UFormField label="Radio Buttons">
               <URadioGroup
                 :items="['Morning', 'Afternoon', 'Evening']"
-                color="primary"
               />
             </UFormField>
             <div class="flex items-center gap-6">
@@ -468,7 +456,6 @@ function showToast() {
               />
               <UButton
                 label="Confirm"
-                color="primary"
                 @click="modal = false"
               />
             </div>
@@ -532,7 +519,6 @@ function showToast() {
             :items="carouselItems"
             :ui="{ item: 'basis-full' }"
             arrows
-            indicators
             class="rounded-lg overflow-hidden"
           >
             <img
@@ -560,7 +546,6 @@ function showToast() {
             icon="i-lucide-info"
             title="System Message"
             description="All components are using the Awecode brand colors."
-            color="primary"
             variant="subtle"
           />
         </div>

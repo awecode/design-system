@@ -200,7 +200,6 @@ function copyToClipboard(text: string, id: string) {
         label="View Configuration"
         icon="i-lucide-settings"
         size="lg"
-        color="primary"
         variant="subtle"
         class="shrink-0"
       />

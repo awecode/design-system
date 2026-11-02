@@ -340,7 +340,6 @@ const handleSignUp = () => {
                   <UButton
                     type="submit"
                     disabled
-                    color="primary"
                     :label="isSigningUp ? 'Signing Up...' : 'Sign Up'"
                     class="pointer-events-none"
                   />
@@ -350,7 +349,6 @@ const handleSignUp = () => {
                 v-else
                 type="submit"
                 :loading="isSigningUp"
-                color="primary"
                 :label="isSigningUp ? 'Signing Up...' : 'Sign Up'"
               />
             </div>

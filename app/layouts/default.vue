@@ -82,8 +82,6 @@ const navLinks = [
             to="https://ui.nuxt.com"
             target="_blank"
             variant="link"
-            :padded="false"
-            color="primary"
           >
             Nuxt UI
           </UButton>

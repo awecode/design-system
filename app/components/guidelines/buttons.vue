@@ -34,8 +34,6 @@ const saveOptions = [
         <div class="border-t border-default pt-4 flex gap-3">
           <UButton
             label="Save Changes"
-            color="primary"
-            variant="solid"
           />
           <UButton
             label="Export Data"
@@ -62,8 +60,6 @@ const saveOptions = [
         <div class="border-t border-default pt-4 flex items-center gap-3">
           <UButton
             label="Submit Form"
-            color="primary"
-            variant="solid"
           />
           <UButton
             label="Cancel"
@@ -91,8 +87,6 @@ const saveOptions = [
           <div class="inline-flex">
             <UButton
               label="Save Changes"
-              color="primary"
-              variant="solid"
               class="rounded-r-none"
             />
 
@@ -100,8 +94,6 @@ const saveOptions = [
               :items="saveOptions"
             >
               <UButton
-                color="primary"
-                variant="solid"
                 icon="i-lucide-chevron-down"
                 class="rounded-l-none border-l border-white/20"
               />
@@ -128,7 +120,6 @@ const saveOptions = [
           <UButton
             label="Download"
             icon="i-lucide-download"
-            color="primary"
           />
           <UButton
             label="Next Step"

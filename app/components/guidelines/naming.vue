@@ -78,7 +78,6 @@
       <!-- Exceptional rules & Legal Entities -->
       <div class="space-y-6">
         <UCard
-          variant="outline"
           class="bg-primary/5 border-primary/20"
         >
           <template #header>

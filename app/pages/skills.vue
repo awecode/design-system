@@ -7,8 +7,6 @@
       Awecode's Design System as Skills for Coding Agents and IDEs.
     </p>
 
-    <div class="prose prose-stone dark:prose-invert">
-      <p>This section is under construction.</p>
-    </div>
+    <p>This section is under construction.</p>
   </div>
 </template>

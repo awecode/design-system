@@ -117,7 +117,6 @@ const openAsyncModal = () => {
         <div class="border-t border-default pt-4 flex gap-3">
           <UButton
             label="Save Changes"
-            color="primary"
             :loading="isActionLoading"
             @click="simulateAction"
           />
