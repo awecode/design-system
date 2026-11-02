@@ -243,7 +243,6 @@ useEventListener('beforeunload', (event: BeforeUnloadEvent) => {
         <UFormField
           label="Notes"
           name="notes"
-          hint="Optional"
           :help="`${state.notes?.length ?? 0}/500 characters`"
         >
           <UTextarea
