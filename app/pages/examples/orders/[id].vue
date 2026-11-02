@@ -161,115 +161,105 @@ useEventListener('beforeunload', (event: BeforeUnloadEvent) => {
         @submit="onSubmit"
         @error="addAnother = false"
       >
-        <UPageCard
-          title="Customer"
-          description="Who the order is for."
-        >
-          <div class="grid sm:grid-cols-2 gap-4">
-            <UFormField
-              label="Full name"
-              name="customer"
-              required
-            >
-              <UInput
-                v-model="state.customer"
-                autofocus
-                autocomplete="off"
-                class="w-full"
-              />
-            </UFormField>
-            <UFormField
-              label="Email"
-              name="email"
-              required
-            >
-              <UInput
-                v-model="state.email"
-                type="email"
-                autocomplete="off"
-                class="w-full"
-              />
-            </UFormField>
-          </div>
-        </UPageCard>
-
-        <UPageCard
-          title="Order details"
-          description="Amount, order status, and payment."
-        >
-          <div class="grid sm:grid-cols-3 gap-4">
-            <UFormField
-              label="Total"
-              name="total"
-              required
-            >
-              <UInputNumber
-                v-model="state.total"
-                :min="0"
-                :step="0.01"
-                :format-options="{ style: 'currency', currency: 'USD' }"
-                placeholder="$0.00"
-                class="w-full"
-              />
-            </UFormField>
-            <UFormField
-              label="Order status"
-              name="status"
-              required
-            >
-              <USelect
-                v-model="state.status"
-                :items="statusItems"
-                :icon="state.status ? orderStatusMeta[state.status].icon : undefined"
-                class="w-full"
-              />
-            </UFormField>
-            <UFormField
-              label="Payment status"
-              name="paymentStatus"
-              required
-            >
-              <USelect
-                v-model="state.paymentStatus"
-                :items="[...paymentStatuses]"
-                class="w-full"
-              />
-            </UFormField>
-          </div>
-
+        <div class="grid sm:grid-cols-2 gap-4">
           <UFormField
-            label="Payment method"
-            name="paymentMethod"
+            label="Full name"
+            name="customer"
             required
           >
-            <URadioGroup
-              v-model="state.paymentMethod"
-              :items="[...paymentMethods]"
-              orientation="horizontal"
-            />
-          </UFormField>
-
-          <UFormField
-            label="Notes"
-            name="notes"
-            hint="Optional"
-            :help="`${state.notes?.length ?? 0}/500 characters`"
-          >
-            <UTextarea
-              v-model="state.notes"
-              :rows="3"
-              autoresize
-              placeholder="Delivery instructions, gift message, and so on"
+            <UInput
+              v-model="state.customer"
+              autofocus
+              autocomplete="off"
               class="w-full"
             />
           </UFormField>
+          <UFormField
+            label="Email"
+            name="email"
+            required
+          >
+            <UInput
+              v-model="state.email"
+              type="email"
+              autocomplete="off"
+              class="w-full"
+            />
+          </UFormField>
+        </div>
 
-          <USwitch
-            v-model="state.sendConfirmation"
-            label="Send confirmation email"
-            description="The customer gets an email with the order summary."
+        <div class="grid sm:grid-cols-3 gap-4">
+          <UFormField
+            label="Total"
+            name="total"
+            required
+          >
+            <UInputNumber
+              v-model="state.total"
+              :min="0"
+              :step="0.01"
+              :format-options="{ style: 'currency', currency: 'USD' }"
+              placeholder="$0.00"
+              class="w-full"
+            />
+          </UFormField>
+          <UFormField
+            label="Order status"
+            name="status"
+            required
+          >
+            <USelect
+              v-model="state.status"
+              :items="statusItems"
+              :icon="state.status ? orderStatusMeta[state.status].icon : undefined"
+              class="w-full"
+            />
+          </UFormField>
+          <UFormField
+            label="Payment status"
+            name="paymentStatus"
+            required
+          >
+            <USelect
+              v-model="state.paymentStatus"
+              :items="[...paymentStatuses]"
+              class="w-full"
+            />
+          </UFormField>
+        </div>
+
+        <UFormField
+          label="Payment method"
+          name="paymentMethod"
+          required
+        >
+          <URadioGroup
+            v-model="state.paymentMethod"
+            :items="[...paymentMethods]"
+            orientation="horizontal"
           />
-        </UPageCard>
+        </UFormField>
+
+        <UFormField
+          label="Notes"
+          name="notes"
+          hint="Optional"
+          :help="`${state.notes?.length ?? 0}/500 characters`"
+        >
+          <UTextarea
+            v-model="state.notes"
+            :rows="3"
+            autoresize
+            placeholder="Delivery instructions, gift message, and so on"
+            class="w-full"
+          />
+        </UFormField>
+
+        <USwitch
+          v-model="state.sendConfirmation"
+          label="Send confirmation email"
+          description="The customer gets an email with the order summary."
+        />
 
         <div class="flex items-center gap-2">
           <div
