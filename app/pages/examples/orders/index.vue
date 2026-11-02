@@ -207,7 +207,7 @@ defineShortcuts({
             :content="false"
             variant="link"
             color="neutral"
-            class="ms-2"
+            class="ms-2 hidden md:flex"
           >
             <template #trailing="{ item }">
               <span
@@ -216,17 +216,35 @@ defineShortcuts({
               >{{ item.count }}</span>
             </template>
           </UTabs>
+          <!-- Small screens: the sub-lists collapse into a dropdown -->
+          <USelect
+            v-model="view"
+            :items="viewTabs"
+            variant="ghost"
+            aria-label="Sub-list"
+            class="md:hidden"
+          >
+            <template #item-trailing="{ item }">
+              <span
+                v-if="item.count !== undefined"
+                class="text-dimmed tabular-nums"
+              >{{ item.count }}</span>
+            </template>
+          </USelect>
         </template>
         <template #right>
           <UTooltip
             text="Create order"
             :kbds="['C']"
           >
+            <!-- Small screens: icon only -->
             <UButton
               to="/examples/orders/new"
               icon="i-lucide-plus"
-              label="Create order"
-            />
+              aria-label="Create order"
+            >
+              <span class="hidden md:inline">Create order</span>
+            </UButton>
           </UTooltip>
         </template>
       </UDashboardNavbar>
