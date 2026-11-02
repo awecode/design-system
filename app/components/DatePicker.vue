@@ -10,23 +10,37 @@ const props = defineProps<{
 const model = defineModel<CalendarDate | undefined>()
 const open = ref(false)
 
+// Connect to the surrounding UFormField like a stock input: its label points at
+// the button, and error and help text are announced with it.
+const { id, color, ariaAttrs, emitFormChange, emitFormBlur } = useFormField()
+const valueId = useId()
+
 function select(value: unknown) {
   model.value = value as CalendarDate | undefined
   open.value = false
+  emitFormChange()
 }
 </script>
 
 <template>
-  <UPopover v-model:open="open">
+  <UPopover
+    v-model:open="open"
+    @update:open="value => !value && emitFormBlur()"
+  >
     <UButton
+      :id="id"
       color="neutral"
       variant="outline"
       icon="i-lucide-calendar"
-      :label="model ? model.toString() : (props.placeholder ?? 'Select a date')"
-      :class="[!model && 'text-dimmed']"
       block
+      :class="[!model && 'text-dimmed', color === 'error' && 'ring-error']"
       :ui="{ base: 'justify-start tabular-nums' }"
-    />
+      v-bind="ariaAttrs"
+      :aria-describedby="[valueId, ariaAttrs?.['aria-describedby']].filter(Boolean).join(' ')"
+    >
+      <!-- The label names the button; the value is read as its description. -->
+      <span :id="valueId">{{ model ? model.toString() : (props.placeholder ?? 'Select a date') }}</span>
+    </UButton>
 
     <template #content>
       <UCalendar
