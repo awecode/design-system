@@ -5,9 +5,11 @@ export function formatDate(value: string) {
   return new Intl.DateTimeFormat('en-US', { month: 'short', day: '2-digit', year: 'numeric', timeZone: 'UTC' }).format(new Date(value))
 }
 
-// Exact financial values with two decimals, e.g. "$1,000.00".
-export function formatCurrency(value: number) {
-  return new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(value)
+// Exact financial values with two decimals, e.g. "$1,000.00" or "Rs 1,23,456.00".
+// NPR and INR use Indian digit grouping (lakh, crore).
+export function formatCurrency(value: number, currency = 'USD') {
+  const locale = currency === 'NPR' || currency === 'INR' ? 'en-IN' : 'en-US'
+  return new Intl.NumberFormat(locale, { style: 'currency', currency, currencyDisplay: 'narrowSymbol' }).format(value)
 }
 
 // Singular only for exactly 1, plural for everything else (including 0).

@@ -2,10 +2,11 @@
 import type { CommandPaletteGroup, CommandPaletteItem, NavigationMenuItem } from '@nuxt/ui'
 import { orderStatusMeta } from '~/composables/useExampleOrders'
 
-// Only Orders is built. The rest show what a full app sidebar looks like.
+// Only Orders and the invoice form are built. The rest show what a full app sidebar looks like.
 const items: NavigationMenuItem[][] = [[
   { label: 'Home', icon: 'i-lucide-house', disabled: true },
   { label: 'Orders', icon: 'i-lucide-shopping-cart', to: '/examples/orders', tooltip: { text: 'Orders', kbds: ['G', 'O'] } },
+  { label: 'Invoices', icon: 'i-lucide-file-text', to: '/examples/invoices/new' },
   { label: 'Customers', icon: 'i-lucide-users', disabled: true },
   { label: 'Products', icon: 'i-lucide-package', disabled: true }
 ], [

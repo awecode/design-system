@@ -14,6 +14,12 @@ const examples = [
     icon: 'i-lucide-square-pen'
   },
   {
+    to: '/examples/invoices/new',
+    label: 'Invoice form',
+    description: 'Invoice with editable line items, VAT, invoice discount, live totals, and draft or issue actions.',
+    icon: 'i-lucide-file-text'
+  },
+  {
     to: '/examples/payment',
     label: 'Payment',
     description: 'Payment form with card details, validation, and billing address.',
