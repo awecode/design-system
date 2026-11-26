@@ -103,7 +103,7 @@ const handleSignUp = () => {
             </li>
             <li>
               <strong class="block mb-1">Forms</strong>
-              Use <code class="bg-muted/20 px-1 py-0.5 rounded">max-w-3xl</code>, aligned to the start of the content area rather than centered, so the form shares its left edge with the list it came from.
+              Use <code class="bg-muted/20 px-1 py-0.5 rounded">max-w-3xl</code>, aligned to the start of the content area rather than centered, so the form shares its left edge with the list it came from. Use <code class="bg-muted/20 px-1 py-0.5 rounded">max-w-5xl</code> only when the form contains a line-items table, which needs the extra room for its columns.
             </li>
           </ul>
         </UCard>

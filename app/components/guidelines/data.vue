@@ -219,6 +219,38 @@ const openAsyncModal = () => {
           />
         </div>
       </UCard>
+
+      <!-- Bulk Actions -->
+      <UCard
+        class="col-span-1 md:col-span-2 flex flex-col"
+      >
+        <h4 class="font-bold mb-2 flex items-center gap-2">
+          <UIcon
+            name="i-lucide-list-checks"
+            class="text-muted size-5"
+          />
+          Bulk Actions
+        </h4>
+        <p class="text-sm text-muted mb-4">
+          Lists that support actions on many records show a checkbox on every row, using the table's built-in row selection. When anything is selected, a floating bar appears at the bottom of the list with the count and the available actions.
+        </p>
+        <ul class="text-sm text-muted space-y-2 list-disc pl-5 mb-4">
+          <li>The header checkbox selects the current page only. The bar then offers <strong>Select all N</strong> to extend the selection to every record matching the current filters.</li>
+          <li>Shift-click selects a range. <kbd class="font-mono text-xs">X</kbd> toggles the hovered row and <kbd class="font-mono text-xs">Esc</kbd> clears the selection.</li>
+          <li>Keep the selection across pages, but drop records that leave the results (filtered out or deleted).</li>
+          <li>Apply actions immediately and offer <strong>Undo</strong> in the toast instead of a confirmation dialog. Skip records that already have the chosen value so the toast count is accurate.</li>
+          <li>Reserve space below the list while the bar is visible so it never covers the pagination. On small screens, show actions as icons with accessible labels.</li>
+        </ul>
+        <div class="border-t border-default pt-4">
+          <UButton
+            to="/examples/orders"
+            label="See it in the orders list"
+            color="neutral"
+            variant="outline"
+            trailing-icon="i-lucide-arrow-right"
+          />
+        </div>
+      </UCard>
     </div>
   </section>
 </template>
