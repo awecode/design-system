@@ -350,8 +350,13 @@ function copyForAgent(content: string, instructions: string) {
                 />
               </div>
             </div>
-            <div class="p-4 overflow-auto max-h-[600px] bg-zinc-950 dark:bg-zinc-950/50">
-              <pre class="text-sm font-mono text-gray-300 whitespace-pre overflow-x-auto"><code>{{ config.content }}</code></pre>
+            <div
+              class="p-4 overflow-auto max-h-[600px] bg-zinc-950 dark:bg-zinc-950/50"
+              tabindex="0"
+              :aria-label="`${config.file} source`"
+              role="region"
+            >
+              <pre class="text-sm font-mono text-gray-300 whitespace-pre"><code>{{ config.content }}</code></pre>
             </div>
           </div>
         </div>

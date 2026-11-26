@@ -95,6 +95,7 @@ const saveOptions = [
             >
               <UButton
                 icon="i-lucide-chevron-down"
+                aria-label="More save options"
                 class="rounded-l-none border-l border-white/20"
               />
             </UDropdownMenu>

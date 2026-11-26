@@ -515,7 +515,7 @@ function showToast() {
             Carousel
           </template>
           <UCarousel
-            v-slot="{ item }"
+            v-slot="{ item, index }"
             :items="carouselItems"
             :ui="{ item: 'basis-4/5' }"
             align="start"
@@ -525,6 +525,7 @@ function showToast() {
           >
             <img
               :src="item"
+              :alt="`Sample photo ${index + 1}`"
               class="w-full h-48 object-cover rounded-lg"
               draggable="false"
             >

@@ -13,13 +13,13 @@
       <UCard
         class="flex flex-col"
       >
-        <h4 class="font-bold mb-2 flex items-center gap-2">
+        <h3 class="font-bold mb-2 flex items-center gap-2">
           <UIcon
             name="i-lucide-keyboard"
             class="text-muted size-5"
           />
           Keyboard Focus States
-        </h4>
+        </h3>
         <p class="text-sm text-muted mb-4 flex-grow">
           Keyboard focus rings must never be disabled via CSS without providing a custom visual fallback. When stripping default browser outlines using <code class="bg-muted/20 px-1 py-0.5 rounded font-mono text-xs">outline-none</code>, it must always be paired with <code class="bg-muted/20 px-1 py-0.5 rounded font-mono text-xs">focus-visible:ring</code> to guarantee clear, accessible navigation for keyboard users.
         </p>
@@ -35,13 +35,13 @@
       <UCard
         class="flex flex-col"
       >
-        <h4 class="font-bold mb-2 flex items-center gap-2">
+        <h3 class="font-bold mb-2 flex items-center gap-2">
           <UIcon
             name="i-lucide-image"
             class="text-muted size-5"
           />
           Image Alt Text
-        </h4>
+        </h3>
         <p class="text-sm text-muted mb-4 flex-grow">
           Provide descriptive <code class="bg-muted/20 px-1 py-0.5 rounded font-mono text-xs">alt</code> text for all meaningful images to support screen readers. For purely decorative images that do not convey essential information, strictly use an empty <code class="bg-muted/20 px-1 py-0.5 rounded font-mono text-xs">alt=""</code> attribute so assistive technologies can safely skip them.
         </p>
@@ -74,17 +74,17 @@
       <UCard
         class="flex flex-col"
       >
-        <h4 class="font-bold flex items-center gap-2 mb-2">
+        <h3 class="font-bold flex items-center gap-2 mb-2">
           <UIcon
             name="i-lucide-contrast"
             class="text-muted"
           /> Contrast Ratio
-        </h4>
+        </h3>
         <p class="text-sm text-muted">
           Ensure all UI elements meet <NuxtLink
             to="https://www.w3.org/TR/WCAG21/#contrast-minimum"
             target="_blank"
-            class="text-primary hover:underline"
+            class="text-primary underline"
           >WCAG 2.1 AA</NuxtLink> contrast requirements, maintaining a minimum contrast ratio of 4.5:1 for normal text and 3:1 for large text and UI components in both light and dark modes.
         </p>
       </UCard>
@@ -92,12 +92,12 @@
       <UCard
         class="bg-elevated/50 flex flex-col"
       >
-        <h4 class="font-bold mb-2 flex items-center gap-2">
+        <h3 class="font-bold mb-2 flex items-center gap-2">
           <UIcon
             name="i-lucide-message-square"
             class="text-muted"
           /> Icons & Tooltips
-        </h4>
+        </h3>
         <p class="text-sm text-muted mb-3">
           Use a tooltip for icons without text. Include an `aria-label` to suggest screen readers what the icon does.
         </p>

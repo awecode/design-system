@@ -11,6 +11,9 @@ useSeoMeta({ title: 'Payment example' })
       color="neutral"
       variant="ghost"
     />
+    <h1 class="sr-only">
+      Payment example
+    </h1>
     <ExamplesPayment />
   </div>
 </template>

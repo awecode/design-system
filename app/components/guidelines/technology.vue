@@ -41,12 +41,12 @@
           <a
             href="https://lucide.dev/icons/"
             target="_blank"
-            class="text-primary hover:underline font-medium"
+            class="text-primary underline font-medium"
           >Lucide</a>. Use
           <a
             href="https://simpleicons.org/"
             target="_blank"
-            class="text-primary hover:underline font-medium"
+            class="text-primary underline font-medium"
           >Simple Icons</a> strictly for brand logos or when Lucide is insufficient. Use other icon sets of these two don't suffice.
         </p>
       </UCard>

@@ -46,6 +46,8 @@ defineShortcuts({
   <UDashboardGroup>
     <UDashboardSidebar
       collapsible
+      role="navigation"
+      aria-label="Sidebar"
       resizable
     >
       <template #header="{ collapsed }">
@@ -67,11 +69,13 @@ defineShortcuts({
           :collapsed="collapsed"
           :items="items[0]"
           orientation="vertical"
+          aria-label="Main"
         />
         <UNavigationMenu
           :collapsed="collapsed"
           :items="items[1]"
           orientation="vertical"
+          aria-label="Settings"
           class="mt-auto"
         />
       </template>

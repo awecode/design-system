@@ -54,7 +54,7 @@ const examples = [
           <p class="text-sm font-semibold">
             {{ example.label }}
           </p>
-          <p class="text-xs text-muted mt-1">
+          <p class="text-xs text-toned mt-1">
             {{ example.description }}
           </p>
         </NuxtLink>

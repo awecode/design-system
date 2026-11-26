@@ -133,7 +133,10 @@ useEventListener('beforeunload', (event: BeforeUnloadEvent) => {
 </script>
 
 <template>
-  <UDashboardPanel id="order-form">
+  <UDashboardPanel
+    id="order-form"
+    role="main"
+  >
     <template #header>
       <UDashboardNavbar>
         <template #leading>

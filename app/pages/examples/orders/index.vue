@@ -137,7 +137,7 @@ const columns: TableColumn<Order>[] = [
     cell: ({ row }) => formatCurrency(row.original.total),
     meta: { class: { th: 'w-32 text-right', td: 'text-right tabular-nums' } }
   },
-  { id: 'actions', meta: { class: { th: 'w-16' } } }
+  { id: 'actions', header: () => h('span', { class: 'sr-only' }, 'Actions'), meta: { class: { th: 'w-16' } } }
 ]
 
 const hovered = ref<Order>()
@@ -288,6 +288,7 @@ defineShortcuts({
 <template>
   <UDashboardPanel
     id="orders"
+    role="main"
     :ui="{ body: selectedIds.length ? 'pt-0 sm:pt-0 pb-20 sm:pb-20' : 'pt-0 sm:pt-0' }"
   >
     <template #header>

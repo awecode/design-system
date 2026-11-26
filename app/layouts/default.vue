@@ -22,12 +22,18 @@ const navLinks = [
           orientation="vertical"
           class="h-6 mx-2"
         />
-        <NuxtLink to="/">
+        <NuxtLink
+          to="/"
+          aria-label="Design System"
+        >
           <span class="text-sm font-medium text-muted hidden sm:inline-block">Design System</span>
         </NuxtLink>
       </template>
 
-      <UNavigationMenu :items="navLinks" />
+      <UNavigationMenu
+        :items="navLinks"
+        aria-label="Main"
+      />
 
       <template #right>
         <UColorModeButton />
@@ -57,6 +63,7 @@ const navLinks = [
         <UNavigationMenu
           :items="navLinks"
           orientation="vertical"
+          aria-label="Main"
           class="-mx-2.5"
         />
       </template>

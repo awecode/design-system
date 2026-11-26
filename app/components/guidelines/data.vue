@@ -165,6 +165,7 @@ const openAsyncModal = () => {
                       color="neutral"
                       variant="ghost"
                       icon="i-lucide-x"
+                      aria-label="Close"
                       class="-my-1"
                       @click="isAsyncModalOpen = false"
                     />

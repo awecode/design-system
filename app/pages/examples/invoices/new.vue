@@ -166,7 +166,10 @@ defineShortcuts({
 </script>
 
 <template>
-  <UDashboardPanel id="invoice-form">
+  <UDashboardPanel
+    id="invoice-form"
+    role="main"
+  >
     <template #header>
       <UDashboardNavbar title="New invoice">
         <template #leading>
@@ -278,7 +281,9 @@ defineShortcuts({
                   <th class="font-medium pb-2 pe-2 w-32 text-right">
                     Amount
                   </th>
-                  <th class="pb-2 w-10" />
+                  <th class="pb-2 w-10">
+                    <span class="sr-only">Remove</span>
+                  </th>
                 </tr>
               </thead>
               <tbody>

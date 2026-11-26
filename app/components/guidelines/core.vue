@@ -159,7 +159,7 @@ function copyToClipboard(text: string, id: string) {
               <a
                 href="https://fonts.google.com/specimen/PT+Sans"
                 target="_blank"
-                class="text-primary hover:underline"
+                class="text-primary underline"
               >PT Sans</a> (Sans-serif)
             </li>
             <li class="font-serif">
@@ -167,7 +167,7 @@ function copyToClipboard(text: string, id: string) {
               <a
                 href="https://fonts.google.com/specimen/PT+Serif"
                 target="_blank"
-                class="text-primary hover:underline"
+                class="text-primary underline"
               >PT Serif</a> (Serif)
             </li>
             <li class="font-mono">
@@ -175,7 +175,7 @@ function copyToClipboard(text: string, id: string) {
               <a
                 href="https://fonts.google.com/specimen/Fira+Code"
                 target="_blank"
-                class="text-primary hover:underline"
+                class="text-primary underline"
               >Fira Code</a> (Monospace)
             </li>
           </ul>
@@ -267,6 +267,7 @@ function copyToClipboard(text: string, id: string) {
                   variant="soft"
                   size="xs"
                   :icon="copied === format.id ? 'i-lucide-check' : 'i-lucide-copy'"
+                  :aria-label="`Copy ${format.label} value`"
                   @click="copyToClipboard(format.value, format.id)"
                 />
               </div>
@@ -311,6 +312,7 @@ function copyToClipboard(text: string, id: string) {
                   variant="soft"
                   size="xs"
                   :icon="copied === format.id ? 'i-lucide-check' : 'i-lucide-copy'"
+                  :aria-label="`Copy ${format.label} value`"
                   @click="copyToClipboard(format.value, format.id)"
                 />
               </div>
