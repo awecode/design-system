@@ -517,7 +517,8 @@ function showToast() {
           <UCarousel
             v-slot="{ item }"
             :items="carouselItems"
-            :ui="{ item: 'basis-full' }"
+            :ui="{ item: 'basis-4/5' }"
+            align="start"
             arrows
             dots
             class="mb-8 sm:mx-10"

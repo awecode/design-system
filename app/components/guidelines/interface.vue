@@ -236,6 +236,29 @@ const handleSignUp = () => {
             When handling long text in constrained spaces (like table cells or small cards), use a single-line text ellipsis paired with a tooltip to reveal the full content on hover. Wrap text to the next line only in dedicated detail views or expansive prose areas.
           </p>
         </UCard>
+
+        <UCard class="md:col-span-2">
+          <h4 class="font-bold mb-2 flex items-center gap-2">
+            <UIcon
+              name="i-lucide-gallery-horizontal"
+              class="text-muted size-5"
+            />
+            Carousels
+          </h4>
+          <p class="text-sm text-muted mb-4">
+            Prefer the peek style: make each slide narrower than the carousel (<code class="bg-muted/20 px-1 py-0.5 rounded">:ui="{ item: 'basis-4/5' }"</code> with <code class="bg-muted/20 px-1 py-0.5 rounded">align="start"</code>) so part of the next slide is always visible. The cut-off slide tells users there is more to the side, which matters most when arrows and dots are small, hidden on touch devices, or left out entirely. Use full-width slides only when each slide must be seen whole, such as a single hero image.
+          </p>
+          <UCarousel
+            v-slot="{ item }"
+            :items="[1, 2, 3, 4, 5]"
+            :ui="{ item: 'basis-4/5 sm:basis-2/5' }"
+            align="start"
+          >
+            <div class="h-28 rounded-lg bg-elevated flex items-center justify-center text-muted tabular-nums">
+              Slide {{ item }}
+            </div>
+          </UCarousel>
+        </UCard>
       </div>
     </section>
 
