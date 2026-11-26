@@ -519,11 +519,12 @@ function showToast() {
             :items="carouselItems"
             :ui="{ item: 'basis-full' }"
             arrows
-            class="rounded-lg overflow-hidden"
+            dots
+            class="mb-8 sm:mx-10"
           >
             <img
               :src="item"
-              class="w-full h-48 object-cover"
+              class="w-full h-48 object-cover rounded-lg"
               draggable="false"
             >
           </UCarousel>
