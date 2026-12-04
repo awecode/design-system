@@ -8,6 +8,12 @@ const examples = [
     icon: 'i-lucide-table'
   },
   {
+    to: '/examples/orders/ORD-1048',
+    label: 'Detail page',
+    description: 'Order detail with inline status changes, undo, previous and next navigation, and a fulfillment timeline.',
+    icon: 'i-lucide-file-search'
+  },
+  {
     to: '/examples/orders/new',
     label: 'Create / edit form',
     description: 'Order form with validation, split save button, saving state, and an unsaved-changes warning.',

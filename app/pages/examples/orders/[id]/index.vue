@@ -1,0 +1,319 @@
+<script setup lang="ts">
+import type { DropdownMenuItem, TimelineItem } from '@nuxt/ui'
+import { orderStatuses, orderStatusMeta, paymentMethods, paymentStatuses, paymentStatusColors, type OrderStatus, type PaymentStatus } from '~/composables/useExampleOrders'
+
+definePageMeta({ layout: 'dashboard' })
+
+const route = useRoute()
+const toast = useToast()
+const { orders, remove } = useExampleOrders()
+
+const id = route.params.id as string
+const order = computed(() => orders.value.find(o => o.id === id))
+if (!order.value) {
+  throw createError({ statusCode: 404, statusMessage: `Order ${id} not found`, fatal: true })
+}
+
+useSeoMeta({ title: `${id} example` })
+
+// Previous and next follow the list order (newest first), for J and K.
+const index = computed(() => orders.value.findIndex(o => o.id === id))
+const previous = computed(() => orders.value[index.value - 1])
+const next = computed(() => orders.value[index.value + 1])
+
+// Properties change immediately and offer Undo, per the Bulk Actions guideline.
+function setProperty<K extends 'status' | 'paymentStatus'>(key: K, value: OrderStatus | PaymentStatus) {
+  const current = order.value
+  if (!current || current[key] === value) return
+  const before = current[key]
+  current[key] = value as typeof current[K]
+  toast.add({
+    title: `${key === 'status' ? 'Status' : 'Payment'} changed to ${value}`,
+    icon: 'i-lucide-check',
+    actions: [{ label: 'Undo', onClick: () => { current[key] = before } }]
+  })
+}
+
+const status = computed({
+  get: () => order.value!.status,
+  set: value => setProperty('status', value)
+})
+const paymentStatus = computed({
+  get: () => order.value!.paymentStatus,
+  set: value => setProperty('paymentStatus', value)
+})
+
+const statusItems = orderStatuses.map(s => ({ label: s, value: s, icon: orderStatusMeta[s].icon }))
+const paymentMethod = computed(() => paymentMethods.find(m => m.value === order.value?.paymentMethod)?.label)
+
+// Fulfillment steps up to the current status. A cancelled order stops after "Placed".
+const timeline = computed<TimelineItem[]>(() => {
+  const o = order.value!
+  const steps: TimelineItem[] = [{ title: 'Order placed', date: formatDate(o.date), icon: 'i-lucide-shopping-cart' }]
+  if (o.status === 'Cancelled') {
+    steps.push({ title: 'Cancelled', description: o.paymentStatus === 'Refunded' ? 'Payment refunded to the customer.' : undefined, icon: orderStatusMeta.Cancelled.icon })
+    return steps
+  }
+  for (const s of ['Processing', 'Shipped', 'Delivered'] as const) {
+    steps.push({ title: s, icon: orderStatusMeta[s].icon })
+  }
+  return steps
+})
+const timelineStep = computed(() => {
+  const s = order.value!.status
+  if (s === 'Cancelled') return 1
+  return Math.max(0, ['Pending', 'Processing', 'Shipped', 'Delivered'].indexOf(s))
+})
+
+async function copy(text: string, label: string) {
+  await navigator.clipboard.writeText(text)
+  toast.add({ title: `${label} copied`, icon: 'i-lucide-copy' })
+}
+
+// Delete applies immediately, returns to the list, and offers Undo.
+function deleteOrder() {
+  const undo = remove(id)
+  toast.add({ title: `${id} deleted`, icon: 'i-lucide-trash-2', actions: [{ label: 'Undo', onClick: undo }] })
+  navigateTo('/examples/orders')
+}
+
+const moreActions: DropdownMenuItem[][] = [
+  [{ label: 'Copy order ID', icon: 'i-lucide-copy', onSelect: () => copy(id, 'Order ID') }],
+  [{ label: 'Delete', icon: 'i-lucide-trash-2', color: 'error', kbds: ['meta', 'backspace'], onSelect: deleteOrder }]
+]
+
+defineShortcuts({
+  e: () => navigateTo(`/examples/orders/${id}/edit`),
+  j: () => next.value && navigateTo(`/examples/orders/${next.value.id}`),
+  k: () => previous.value && navigateTo(`/examples/orders/${previous.value.id}`),
+  meta_backspace: deleteOrder
+})
+</script>
+
+<template>
+  <UDashboardPanel
+    id="order-detail"
+    role="main"
+  >
+    <template #header>
+      <UDashboardNavbar>
+        <template #leading>
+          <UDashboardSidebarCollapse />
+        </template>
+        <template #title>
+          <UBreadcrumb :items="[{ label: 'Orders', to: '/examples/orders' }, { label: id }]" />
+        </template>
+        <template #right>
+          <UTooltip
+            text="Previous order"
+            :kbds="['K']"
+          >
+            <UButton
+              icon="i-lucide-chevron-up"
+              aria-label="Previous order"
+              color="neutral"
+              variant="ghost"
+              :to="previous ? `/examples/orders/${previous.id}` : undefined"
+              :disabled="!previous"
+            />
+          </UTooltip>
+          <UTooltip
+            text="Next order"
+            :kbds="['J']"
+          >
+            <UButton
+              icon="i-lucide-chevron-down"
+              aria-label="Next order"
+              color="neutral"
+              variant="ghost"
+              :to="next ? `/examples/orders/${next.id}` : undefined"
+              :disabled="!next"
+            />
+          </UTooltip>
+          <UTooltip
+            text="Edit order"
+            :kbds="['E']"
+          >
+            <UButton
+              :to="`/examples/orders/${id}/edit`"
+              icon="i-lucide-pencil"
+              label="Edit"
+              color="neutral"
+              variant="outline"
+            />
+          </UTooltip>
+          <UDropdownMenu
+            :items="moreActions"
+            :content="{ align: 'end' }"
+          >
+            <UButton
+              icon="i-lucide-ellipsis"
+              aria-label="More actions"
+              color="neutral"
+              variant="ghost"
+            />
+          </UDropdownMenu>
+        </template>
+      </UDashboardNavbar>
+    </template>
+
+    <template #body>
+      <div
+        v-if="order"
+        class="grid lg:grid-cols-[minmax(0,1fr)_18rem] gap-8 w-full max-w-5xl"
+      >
+        <div class="space-y-8 min-w-0">
+          <div>
+            <h2 class="text-2xl font-semibold text-highlighted">
+              {{ order.id }}
+            </h2>
+            <p class="mt-1 text-sm text-muted">
+              Placed by {{ order.customer }} on {{ formatDate(order.date) }}
+            </p>
+          </div>
+
+          <section aria-labelledby="summary-heading">
+            <h3
+              id="summary-heading"
+              class="text-sm font-medium text-highlighted mb-3"
+            >
+              Summary
+            </h3>
+            <dl class="grid grid-cols-2 sm:grid-cols-3 gap-4 text-sm">
+              <div>
+                <dt class="text-muted">
+                  Total
+                </dt>
+                <dd class="mt-1 text-lg font-semibold tabular-nums text-highlighted">
+                  {{ formatCurrency(order.total) }}
+                </dd>
+              </div>
+              <div>
+                <dt class="text-muted">
+                  Payment method
+                </dt>
+                <dd class="mt-1">
+                  {{ paymentMethod }}
+                </dd>
+              </div>
+              <div>
+                <dt class="text-muted">
+                  Placed on
+                </dt>
+                <dd class="mt-1">
+                  {{ formatDate(order.date) }}
+                </dd>
+              </div>
+            </dl>
+          </section>
+
+          <section aria-labelledby="notes-heading">
+            <h3
+              id="notes-heading"
+              class="text-sm font-medium text-highlighted mb-3"
+            >
+              Notes
+            </h3>
+            <p
+              v-if="order.notes"
+              class="text-sm whitespace-pre-line"
+            >
+              {{ order.notes }}
+            </p>
+            <p
+              v-else
+              class="text-sm text-muted"
+            >
+              No notes.
+              <ULink
+                :to="`/examples/orders/${id}/edit`"
+                class="text-primary underline"
+              >
+                Add a note
+              </ULink>
+            </p>
+          </section>
+
+          <section aria-labelledby="fulfillment-heading">
+            <h3
+              id="fulfillment-heading"
+              class="text-sm font-medium text-highlighted mb-3"
+            >
+              Fulfillment
+            </h3>
+            <UTimeline
+              :items="timeline"
+              :default-value="timelineStep"
+              :color="order.status === 'Cancelled' ? 'neutral' : 'primary'"
+              size="xs"
+            />
+          </section>
+        </div>
+
+        <aside
+          aria-label="Properties"
+          class="space-y-6 lg:border-l lg:border-default lg:ps-6"
+        >
+          <div class="space-y-4">
+            <UFormField label="Status">
+              <USelect
+                v-model="status"
+                :items="statusItems"
+                :icon="orderStatusMeta[status].icon"
+                class="w-full"
+              />
+            </UFormField>
+            <UFormField label="Payment">
+              <USelect
+                v-model="paymentStatus"
+                :items="[...paymentStatuses]"
+                class="w-full"
+              >
+                <template #leading>
+                  <UChip
+                    standalone
+                    inset
+                    :color="paymentStatusColors[paymentStatus]"
+                    :ui="paymentStatus === 'Refunded' ? { base: 'bg-(--ui-text-dimmed)' } : undefined"
+                  />
+                </template>
+              </USelect>
+            </UFormField>
+          </div>
+
+          <USeparator />
+
+          <div>
+            <h3 class="text-sm font-medium text-highlighted mb-3">
+              Customer
+            </h3>
+            <UUser
+              :name="order.customer"
+              :description="order.email"
+              :avatar="{ alt: order.customer }"
+              :ui="{ description: 'break-all' }"
+            />
+            <div class="mt-3 flex gap-2">
+              <UButton
+                :to="`mailto:${order.email}`"
+                icon="i-lucide-mail"
+                label="Email"
+                color="neutral"
+                variant="outline"
+                size="sm"
+              />
+              <UButton
+                icon="i-lucide-copy"
+                label="Copy email"
+                color="neutral"
+                variant="ghost"
+                size="sm"
+                @click="copy(order.email, 'Email')"
+              />
+            </div>
+          </div>
+        </aside>
+      </div>
+    </template>
+  </UDashboardPanel>
+</template>

@@ -4,15 +4,15 @@ import { useEventListener } from '@vueuse/core'
 import { z } from 'zod'
 import { orderStatuses, orderStatusMeta, paymentMethods, paymentStatuses } from '~/composables/useExampleOrders'
 
-definePageMeta({ layout: 'dashboard' })
-
+// One form for create and edit, used by the /examples/orders/new and /examples/orders/[id]/edit pages.
+// It creates an order when the route has no id.
 const route = useRoute()
 const router = useRouter()
 const toast = useToast()
 const { orders, save } = useExampleOrders()
 
-const id = route.params.id as string
-const isNew = id === 'new'
+const id = route.params.id as string | undefined
+const isNew = !id
 const existing = isNew ? undefined : orders.value.find(o => o.id === id)
 if (!isNew && !existing) {
   throw createError({ statusCode: 404, statusMessage: `Order ${id} not found`, fatal: true })
@@ -90,7 +90,7 @@ async function onSubmit(event: FormSubmitEvent<Schema>) {
     return
   }
   snapshot.value = JSON.stringify(state)
-  router.push('/examples/orders')
+  router.push(`/examples/orders/${order.id}`)
 }
 
 // Leaving with unsaved changes asks first, both for in-app navigation and tab close.
@@ -143,7 +143,7 @@ useEventListener('beforeunload', (event: BeforeUnloadEvent) => {
           <UDashboardSidebarCollapse />
         </template>
         <template #title>
-          <UBreadcrumb :items="[{ label: 'Orders', to: '/examples/orders' }, { label: title }]" />
+          <UBreadcrumb :items="existing ? [{ label: 'Orders', to: '/examples/orders' }, { label: existing.id, to: `/examples/orders/${existing.id}` }, { label: 'Edit' }] : [{ label: 'Orders', to: '/examples/orders' }, { label: title }]" />
         </template>
         <template
           v-if="existing"
@@ -305,7 +305,7 @@ useEventListener('beforeunload', (event: BeforeUnloadEvent) => {
             />
           </UTooltip>
           <UButton
-            to="/examples/orders"
+            :to="existing ? `/examples/orders/${existing.id}` : '/examples/orders'"
             label="Cancel"
             color="neutral"
             variant="ghost"

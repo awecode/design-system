@@ -245,7 +245,7 @@ function rowActions(order: Order): DropdownMenuItem[][] {
   return [
     [
       { label: 'Preview', icon: 'i-lucide-eye', onSelect: () => openPreview(order) },
-      { label: 'Edit', icon: 'i-lucide-pencil', kbds: ['E'], to: `/examples/orders/${order.id}` }
+      { label: 'Edit', icon: 'i-lucide-pencil', kbds: ['E'], to: `/examples/orders/${order.id}/edit` }
     ],
     [{ label: 'Delete', icon: 'i-lucide-trash-2', color: 'error', kbds: ['meta', 'backspace'], onSelect: () => deleteOrder(order) }]
   ]
@@ -275,7 +275,7 @@ const searchInput = useTemplateRef('searchInput')
 defineShortcuts({
   'c': () => navigateTo('/examples/orders/new'),
   '/': () => searchInput.value?.inputRef?.focus(),
-  'e': () => hovered.value && navigateTo(`/examples/orders/${hovered.value.id}`),
+  'e': () => hovered.value && navigateTo(`/examples/orders/${hovered.value.id}/edit`),
   'x': () => hovered.value && (rowSelection.value = { ...rowSelection.value, [hovered.value.id]: !rowSelection.value[hovered.value.id] }),
   'escape': () => selectedIds.value.length && !previewOpen.value && clearSelection(),
   'meta_backspace': () => {
@@ -816,7 +816,7 @@ defineShortcuts({
           <div class="flex gap-2">
             <UButton
               v-if="previewOrder"
-              :to="`/examples/orders/${previewOrder.id}`"
+              :to="`/examples/orders/${previewOrder.id}/edit`"
               icon="i-lucide-pencil"
               label="Edit order"
             />
