@@ -31,8 +31,7 @@ const items = computed<DropdownMenuItem[][]>(() => [[
     }
   }))
 }], [
-  // There is no sign-in page yet, so signing out returns to the examples.
-  { label: 'Sign out', icon: 'i-lucide-log-out', to: '/examples' }
+  { label: 'Sign out', icon: 'i-lucide-log-out', to: '/examples/auth/sign-in' }
 ]])
 </script>
 

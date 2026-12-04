@@ -1,0 +1,88 @@
+<script setup lang="ts">
+import type { AuthFormField, FormSubmitEvent } from '@nuxt/ui'
+import { z } from 'zod'
+
+definePageMeta({ layout: 'auth' })
+useSeoMeta({ title: 'Forgot password example' })
+
+const fields: AuthFormField[] = [
+  { name: 'email', type: 'email', label: 'Email', autocomplete: 'username', autofocus: true, required: true }
+]
+
+const schema = z.object({ email: z.email('Enter a valid email address') })
+type Schema = z.output<typeof schema>
+
+const toast = useToast()
+const loading = ref(false)
+// Once sent, the form gives way to a confirmation. It reads the same whether or not
+// the email has an account, so the page can't be used to find out who has one.
+const sentTo = ref('')
+
+async function onSubmit(event: FormSubmitEvent<Schema>) {
+  loading.value = true
+  await new Promise(resolve => setTimeout(resolve, 800))
+  loading.value = false
+  sentTo.value = event.data.email
+}
+
+function resend() {
+  toast.add({ title: 'Reset link sent again', description: sentTo.value, color: 'success', icon: 'i-lucide-check-circle' })
+}
+</script>
+
+<template>
+  <UAuthForm
+    v-if="!sentTo"
+    title="Reset your password"
+    description="Enter the email you sign in with. We'll send you a link to set a new password."
+    :fields="fields"
+    :schema="schema"
+    :submit="{ label: loading ? 'Sending...' : 'Send reset link', block: true }"
+    :loading="loading"
+    @submit="onSubmit"
+  >
+    <template #footer>
+      <ULink
+        to="/examples/auth/sign-in"
+        class="text-primary font-medium hover:underline"
+      >Back to sign in</ULink>
+    </template>
+  </UAuthForm>
+
+  <div
+    v-else
+    class="flex flex-col items-center text-center gap-4"
+    role="status"
+  >
+    <UIcon
+      name="i-lucide-mail-check"
+      class="size-8 text-primary"
+    />
+    <div>
+      <h1 class="text-xl font-semibold text-highlighted">
+        Check your email
+      </h1>
+      <p class="text-muted mt-1">
+        If {{ sentTo }} has an account, a reset link is on its way. The link works for 30 minutes.
+      </p>
+    </div>
+    <!-- Demo only: stands in for the link in the email. -->
+    <UButton
+      to="/examples/auth/reset-password"
+      label="Open the reset link (demo)"
+      block
+    />
+    <p class="text-sm text-muted">
+      Didn't get it? Check spam, or
+      <ULink
+        as="button"
+        class="text-primary font-medium hover:underline"
+        @click="resend"
+      >send it again</ULink>.
+    </p>
+    <ULink
+      to="/examples/auth/sign-in"
+      class="text-sm text-primary font-medium hover:underline"
+    >Back to sign in</ULink>
+  </div>
+</template>

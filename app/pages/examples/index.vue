@@ -56,6 +56,12 @@ const examples = [
     icon: 'i-lucide-file-up'
   },
   {
+    to: '/examples/auth/sign-in',
+    label: 'Sign-in pages',
+    description: 'Sign in, sign up, forgot and reset password, Google, and a 6-digit email code.',
+    icon: 'i-lucide-log-in'
+  },
+  {
     to: '/examples/payment',
     label: 'Payment',
     description: 'Payment form with card details, validation, and billing address.',

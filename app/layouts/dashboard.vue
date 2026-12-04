@@ -3,7 +3,7 @@ import type { CommandPaletteGroup, CommandPaletteItem, NavigationMenuItem } from
 import { orderStatusMeta } from '~/composables/useExampleOrders'
 import { invoiceAmounts } from '~/composables/useExampleInvoices'
 
-// Only Dashboard, Orders, Invoices, Settings and the Import wizard are built. The rest show what a full app sidebar looks like.
+// Only Dashboard, Orders, Invoices, Settings, the Import wizard and Sign-in are built. The rest show what a full app sidebar looks like.
 // Main menu: the app's pages, then other examples. Groups get a separator.
 const mainItems: NavigationMenuItem[][] = [[
   { label: 'Dashboard', icon: 'i-lucide-layout-dashboard', to: '/examples/overview', tooltip: { text: 'Dashboard', kbds: ['G', 'D'] } },
@@ -15,7 +15,7 @@ const mainItems: NavigationMenuItem[][] = [[
   // Pages outside the store's own menu, then a link out of the example app. Unbuilt ones are disabled.
   { label: 'Other examples', type: 'label' },
   { label: 'Import wizard', icon: 'i-lucide-file-up', to: '/examples/import' },
-  { label: 'Sign-in', icon: 'i-lucide-log-in', disabled: true },
+  { label: 'Sign-in', icon: 'i-lucide-log-in', to: '/examples/auth/sign-in' },
   { label: 'Error pages', icon: 'i-lucide-triangle-alert', disabled: true },
   { label: 'All examples', icon: 'i-lucide-arrow-left', to: '/examples' }
 ]]
