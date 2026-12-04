@@ -4,6 +4,9 @@ const isArchived = ref(false)
 const isAgreed = ref(false)
 const isSigningUp = ref(false)
 const toast = useToast()
+const demoRangePreset = ref<DateRangePreset>('last-30-days')
+const demoRange = ref<{ start: string, end: string }>()
+const demoToday = new Date().toISOString().slice(0, 10)
 
 function archiveProject() {
   isArchived.value = true
@@ -258,6 +261,36 @@ const handleSignUp = () => {
               Slide {{ item }}
             </div>
           </UCarousel>
+        </UCard>
+
+        <UCard class="md:col-span-2">
+          <h4 class="font-bold mb-2 flex items-center gap-2">
+            <UIcon
+              name="i-lucide-calendar-range"
+              class="text-muted size-5"
+            />
+            Date Range Filters
+          </h4>
+          <div class="text-sm text-muted space-y-3 mb-4">
+            <p>
+              Every date range filter offers the same presets, in groups: <strong>All time</strong>; <strong>Today</strong> and <strong>Yesterday</strong>; <strong>Last 7 days</strong>, <strong>Last 30 days</strong>, <strong>Last 90 days</strong> and <strong>Last 12 months</strong>; <strong>This week</strong>, <strong>This month</strong> and <strong>This year</strong>; then <strong>Custom…</strong>. Within a group, put the presets users pick most often first, and leave out presets that don't fit the data (no Today for monthly figures). Default to the most common choice, usually Last 30 days, and keep the choice in the URL.
+            </p>
+            <ul class="list-disc ps-5 space-y-1">
+              <li><strong>Last N</strong> ranges are rolling and include today. <strong>Last 12 months</strong> is the current month so far plus the 11 whole months before it, so monthly charts show whole months.</li>
+              <li><strong>This</strong> ranges run from the start of the week, month or year to today. Weeks start on Sunday.</li>
+              <li><strong>Custom…</strong> opens a range calendar right away. Limit it to dates that have data, and never the future.</li>
+              <li>Compare like with like, and say what is compared: a rolling range with the same number of days right before it ("vs previous 30 days"), a This range with the same span so far of the period before ("vs same days last month"), and Today with yesterday up to the same time. All time has nothing to compare with, so show where the data starts instead.</li>
+              <li>Charts use hours for a single day, days for up to about three months, and months beyond that. Mark the bucket that is still in progress (a dashed line, "to date") so it doesn't read as a drop.</li>
+            </ul>
+            <p>
+              Use the <code class="bg-muted/20 px-1 py-0.5 rounded">DateRangeFilter</code> component with <code class="bg-muted/20 px-1 py-0.5 rounded">resolveDateRange()</code> from <code class="bg-muted/20 px-1 py-0.5 rounded">app/utils/dateRange.ts</code>, which returns the range, the range to compare with, and the comparison label.
+            </p>
+          </div>
+          <DateRangeFilter
+            v-model="demoRangePreset"
+            v-model:range="demoRange"
+            :max="demoToday"
+          />
         </UCard>
       </div>
     </section>

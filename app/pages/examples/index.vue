@@ -2,6 +2,12 @@
 // Add an entry here for every new example page.
 const examples = [
   {
+    to: '/examples/overview',
+    label: 'Dashboard overview',
+    description: 'Invoice totals for a chosen period with changes, a trend chart with a table view, and lists that need attention.',
+    icon: 'i-lucide-chart-area'
+  },
+  {
     to: '/examples/orders',
     label: 'Data table',
     description: 'Orders list with search, status filter, pagination, row actions, loading and empty states.',

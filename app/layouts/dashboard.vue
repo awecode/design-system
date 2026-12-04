@@ -3,9 +3,9 @@ import type { CommandPaletteGroup, CommandPaletteItem, NavigationMenuItem } from
 import { orderStatusMeta } from '~/composables/useExampleOrders'
 import { invoiceAmounts } from '~/composables/useExampleInvoices'
 
-// Only Orders and Invoices are built. The rest show what a full app sidebar looks like.
+// Only Home, Orders and Invoices are built. The rest show what a full app sidebar looks like.
 const items: NavigationMenuItem[][] = [[
-  { label: 'Home', icon: 'i-lucide-house', disabled: true },
+  { label: 'Home', icon: 'i-lucide-house', to: '/examples/overview', tooltip: { text: 'Home', kbds: ['G', 'H'] } },
   { label: 'Orders', icon: 'i-lucide-shopping-cart', to: '/examples/orders', tooltip: { text: 'Orders', kbds: ['G', 'O'] } },
   { label: 'Invoices', icon: 'i-lucide-file-text', to: '/examples/invoices', tooltip: { text: 'Invoices', kbds: ['G', 'I'] } },
   { label: 'Customers', icon: 'i-lucide-users', disabled: true },
@@ -28,6 +28,7 @@ const searchGroups = computed<CommandPaletteGroup<CommandPaletteItem>[]>(() => [
   id: 'navigation',
   label: 'Go to',
   items: [
+    { label: 'Home', icon: 'i-lucide-house', kbds: ['G', 'H'], to: '/examples/overview' },
     { label: 'Orders', icon: 'i-lucide-shopping-cart', kbds: ['G', 'O'], to: '/examples/orders' },
     { label: 'Invoices', icon: 'i-lucide-file-text', kbds: ['G', 'I'], to: '/examples/invoices' },
     { label: 'Back to examples', icon: 'i-lucide-arrow-left', to: '/examples' }
@@ -53,6 +54,7 @@ const searchGroups = computed<CommandPaletteGroup<CommandPaletteItem>[]>(() => [
 }])
 
 defineShortcuts({
+  'g-h': () => navigateTo('/examples/overview'),
   'g-o': () => navigateTo('/examples/orders'),
   'g-i': () => navigateTo('/examples/invoices')
 })
