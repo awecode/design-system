@@ -20,6 +20,12 @@ const examples = [
     icon: 'i-lucide-square-pen'
   },
   {
+    to: '/examples/invoices',
+    label: 'Invoice list',
+    description: 'Invoices with status tabs, search, sortable amounts, and links to each invoice and the invoice form.',
+    icon: 'i-lucide-files'
+  },
+  {
     to: '/examples/invoices/new',
     label: 'Invoice form',
     description: 'Invoice with editable line items, VAT, invoice discount, live totals, and draft or issue actions.',

@@ -1,3 +1,5 @@
+import type { BadgeProps } from '@nuxt/ui'
+
 // Mock data and calculations for the Invoice example. Field set follows the
 // sales invoice in Awecount (core fields only).
 
@@ -111,6 +113,14 @@ export interface Invoice {
 
 // What the side panel and lists show: Draft and Void as-is, issued invoices by how much is paid.
 export type InvoicePaymentState = 'Draft' | 'Void' | 'Unpaid' | 'Partially paid' | 'Paid'
+
+export const invoiceStateColors: Record<InvoicePaymentState, BadgeProps['color']> = {
+  'Draft': 'neutral',
+  'Void': 'neutral',
+  'Unpaid': 'warning',
+  'Partially paid': 'info',
+  'Paid': 'success'
+}
 
 export function invoiceAmounts(invoice: Invoice) {
   const totals = calculateInvoice(invoice.rows, invoice.discountType, invoice.discountValue)

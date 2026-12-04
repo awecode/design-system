@@ -1,8 +1,8 @@
 <script setup lang="ts">
-import type { BadgeProps, DropdownMenuItem, FormSubmitEvent } from '@nuxt/ui'
+import type { DropdownMenuItem, FormSubmitEvent } from '@nuxt/ui'
 import { getLocalTimeZone, today, type CalendarDate } from '@internationalized/date'
 import { z } from 'zod'
-import { invoiceAmounts, invoiceProducts, lineAmount, receiptModes, VAT_RATE, type InvoicePaymentState } from '~/composables/useExampleInvoices'
+import { invoiceAmounts, invoiceProducts, invoiceStateColors, lineAmount, receiptModes, VAT_RATE } from '~/composables/useExampleInvoices'
 
 definePageMeta({ layout: 'dashboard' })
 
@@ -21,14 +21,6 @@ useSeoMeta({ title: `${id} example` })
 const amounts = computed(() => invoiceAmounts(invoice.value!))
 const npr = (value: number) => formatCurrency(value, 'NPR')
 const productLabel = (value?: string) => invoiceProducts.find(p => p.value === value)?.label ?? value
-
-const stateColors: Record<InvoicePaymentState, BadgeProps['color']> = {
-  'Draft': 'neutral',
-  'Void': 'neutral',
-  'Unpaid': 'warning',
-  'Partially paid': 'info',
-  'Paid': 'success'
-}
 
 // Seller details printed on every invoice.
 const seller = { name: 'Acme Store', address: 'Durbar Marg, Kathmandu', pan: '601234567' }
@@ -55,6 +47,11 @@ function openPayment() {
   Object.assign(paymentState, { amount: amounts.value.due, date: today(getLocalTimeZone()), mode: 'Cash' })
   paymentOpen.value = true
 }
+
+// "Record payment" in the invoices list opens this page with ?action=record-payment.
+onMounted(() => {
+  if (route.query.action === 'record-payment' && invoice.value?.status === 'Issued' && amounts.value.due > 0) openPayment()
+})
 
 function recordPayment(event: FormSubmitEvent<PaymentSchema>) {
   invoice.value!.payments.push({ amount: event.data.amount, date: event.data.date.toString(), mode: event.data.mode })
@@ -102,9 +99,12 @@ function print() {
     role="main"
   >
     <template #header>
-      <UDashboardNavbar :title="id">
+      <UDashboardNavbar>
         <template #leading>
           <UDashboardSidebarCollapse />
+        </template>
+        <template #title>
+          <UBreadcrumb :items="[{ label: 'Invoices', to: '/examples/invoices' }, { label: id }]" />
         </template>
         <template #right>
           <UTooltip
@@ -347,7 +347,7 @@ function print() {
           <div class="space-y-3">
             <UBadge
               :label="amounts.state"
-              :color="stateColors[amounts.state]"
+              :color="invoiceStateColors[amounts.state]"
               variant="subtle"
             />
             <dl class="grid grid-cols-2 gap-y-1.5 text-sm tabular-nums">

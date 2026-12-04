@@ -184,9 +184,12 @@ defineShortcuts({
     role="main"
   >
     <template #header>
-      <UDashboardNavbar title="New invoice">
+      <UDashboardNavbar>
         <template #leading>
           <UDashboardSidebarCollapse />
+        </template>
+        <template #title>
+          <UBreadcrumb :items="[{ label: 'Invoices', to: '/examples/invoices' }, { label: 'New invoice' }]" />
         </template>
       </UDashboardNavbar>
     </template>
@@ -525,7 +528,7 @@ defineShortcuts({
             @click="saveDraft"
           />
           <UButton
-            :to="source ? `/examples/invoices/${source.id}` : '/examples'"
+            :to="source ? `/examples/invoices/${source.id}` : '/examples/invoices'"
             label="Cancel"
             color="neutral"
             variant="ghost"

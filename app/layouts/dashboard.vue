@@ -1,12 +1,13 @@
 <script setup lang="ts">
 import type { CommandPaletteGroup, CommandPaletteItem, NavigationMenuItem } from '@nuxt/ui'
 import { orderStatusMeta } from '~/composables/useExampleOrders'
+import { invoiceAmounts } from '~/composables/useExampleInvoices'
 
-// Only Orders and the invoice form are built. The rest show what a full app sidebar looks like.
+// Only Orders and Invoices are built. The rest show what a full app sidebar looks like.
 const items: NavigationMenuItem[][] = [[
   { label: 'Home', icon: 'i-lucide-house', disabled: true },
   { label: 'Orders', icon: 'i-lucide-shopping-cart', to: '/examples/orders', tooltip: { text: 'Orders', kbds: ['G', 'O'] } },
-  { label: 'Invoices', icon: 'i-lucide-file-text', to: '/examples/invoices/new' },
+  { label: 'Invoices', icon: 'i-lucide-file-text', to: '/examples/invoices', tooltip: { text: 'Invoices', kbds: ['G', 'I'] } },
   { label: 'Customers', icon: 'i-lucide-users', disabled: true },
   { label: 'Products', icon: 'i-lucide-package', disabled: true }
 ], [
@@ -15,15 +16,20 @@ const items: NavigationMenuItem[][] = [[
 
 // Command menu (⌘K): actions first, then navigation, then records.
 const { orders } = useExampleOrders()
+const { invoices } = useExampleInvoices()
 const searchGroups = computed<CommandPaletteGroup<CommandPaletteItem>[]>(() => [{
   id: 'actions',
   label: 'Actions',
-  items: [{ label: 'Create order', icon: 'i-lucide-plus', kbds: ['C'], to: '/examples/orders/new' }]
+  items: [
+    { label: 'Create order', icon: 'i-lucide-plus', kbds: ['C'], to: '/examples/orders/new' },
+    { label: 'Create invoice', icon: 'i-lucide-plus', to: '/examples/invoices/new' }
+  ]
 }, {
   id: 'navigation',
   label: 'Go to',
   items: [
     { label: 'Orders', icon: 'i-lucide-shopping-cart', kbds: ['G', 'O'], to: '/examples/orders' },
+    { label: 'Invoices', icon: 'i-lucide-file-text', kbds: ['G', 'I'], to: '/examples/invoices' },
     { label: 'Back to examples', icon: 'i-lucide-arrow-left', to: '/examples' }
   ]
 }, {
@@ -35,10 +41,20 @@ const searchGroups = computed<CommandPaletteGroup<CommandPaletteItem>[]>(() => [
     icon: orderStatusMeta[o.status].icon,
     to: `/examples/orders/${o.id}`
   }))
+}, {
+  id: 'invoices',
+  label: 'Invoices',
+  items: invoices.value.map(i => ({
+    label: `${i.id} ${i.partyName}`,
+    suffix: formatCurrency(invoiceAmounts(i).total, 'NPR'),
+    icon: 'i-lucide-file-text',
+    to: `/examples/invoices/${i.id}`
+  }))
 }])
 
 defineShortcuts({
-  'g-o': () => navigateTo('/examples/orders')
+  'g-o': () => navigateTo('/examples/orders'),
+  'g-i': () => navigateTo('/examples/invoices')
 })
 </script>
 
