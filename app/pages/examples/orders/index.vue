@@ -546,7 +546,11 @@ defineShortcuts({
           </template>
 
           <template #id-cell="{ row }">
-            <ULink :to="`/examples/orders/${row.original.id}`">
+            <ULink
+              :to="`/examples/orders/${row.original.id}`"
+              raw
+              class="font-medium text-primary hover:underline"
+            >
               {{ row.original.id }}
             </ULink>
           </template>
