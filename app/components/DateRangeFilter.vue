@@ -56,7 +56,7 @@ const calendarStart = computed(() => {
 </script>
 
 <template>
-  <div class="flex flex-wrap items-center gap-2">
+  <div class="flex items-center gap-2">
     <USelect
       :model-value="preset"
       :items="dateRangePresetGroups"
@@ -70,13 +70,16 @@ const calendarStart = computed(() => {
       v-if="preset === 'custom'"
       v-model:open="open"
     >
+      <!-- Small screens: icon only, so the filter fits in the top bar next to the page title. -->
       <UButton
-        :label="rangeLabel"
+        icon="i-lucide-calendar-range"
         color="neutral"
         variant="outline"
         :aria-label="`Custom range: ${rangeLabel}`"
         class="tabular-nums"
-      />
+      >
+        <span class="hidden sm:inline">{{ rangeLabel }}</span>
+      </UButton>
       <template #content>
         <UCalendar
           range

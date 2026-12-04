@@ -234,14 +234,12 @@ const recentPayments = computed(() => invoices.value
     role="main"
   >
     <template #header>
-      <UDashboardNavbar title="Home">
+      <UDashboardNavbar title="Dashboard">
         <template #leading>
           <UDashboardSidebarCollapse />
         </template>
-      </UDashboardNavbar>
-
-      <UDashboardToolbar>
-        <template #left>
+        <!-- The date range is the page's only filter, so it sits in the top bar instead of a toolbar. -->
+        <template #right>
           <DateRangeFilter
             v-model="preset"
             v-model:range="customRange"
@@ -249,7 +247,7 @@ const recentPayments = computed(() => invoices.value
             :max="dayToIso(now.day)"
           />
         </template>
-      </UDashboardToolbar>
+      </UDashboardNavbar>
     </template>
 
     <template #body>

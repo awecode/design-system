@@ -5,10 +5,12 @@
 export type DateRangePreset = 'all-time' | 'today' | 'yesterday' | 'last-7-days' | 'last-30-days' | 'last-90-days'
   | 'last-12-months' | 'this-week' | 'this-month' | 'this-year' | 'custom'
 
-// Groups for the dropdown: all time, single days, rolling ranges, calendar ranges, custom.
+// Groups for the dropdown: custom, all time, single days, rolling ranges, calendar ranges.
+// Custom comes first so it is always in view: the list is taller than the dropdown.
 // An app may reorder presets within a group by how often its users pick them, and leave out
 // presets that make no sense for its data.
 export const dateRangePresetGroups: { value: DateRangePreset, label: string }[][] = [
+  [{ value: 'custom', label: 'Custom…' }],
   [{ value: 'all-time', label: 'All time' }],
   [{ value: 'today', label: 'Today' }, { value: 'yesterday', label: 'Yesterday' }],
   [
@@ -21,8 +23,7 @@ export const dateRangePresetGroups: { value: DateRangePreset, label: string }[][
     { value: 'this-week', label: 'This week' },
     { value: 'this-month', label: 'This month' },
     { value: 'this-year', label: 'This year' }
-  ],
-  [{ value: 'custom', label: 'Custom…' }]
+  ]
 ]
 
 export const dateRangePresets = dateRangePresetGroups.flat()
