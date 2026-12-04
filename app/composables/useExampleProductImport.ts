@@ -15,21 +15,23 @@ export const existingSkus = ['LAP-14', 'MON-24', 'KEY-WL']
 
 export const MAX_ROWS = 1000
 
+// The demo never reads the chosen file: every upload loads this sample instead.
 // Headers and values differ from ours on purpose, to show column matching and errors.
-export const sampleCsv = `Product Name,Code,UOM,Price (Rs),Taxable,Supplier
-Laptop 15",LAP-15,pcs,"92,000",Yes,Himalayan Traders
-USB-C charger,CHG-65,pcs,2800,Yes,Everest Supplies
-Wireless mouse,MOU-WL,pcs,1450,yes,Everest Supplies
-Monitor 24",MON-24,pcs,22500,Yes,Himalayan Traders
-,CAB-HDMI,pcs,650,Yes,Everest Supplies
-Network cable (Cat 6),CAB-C6,m,55,Yes,Lumbini Hardware
-Basmati rice,RICE-BAS,kg,180,No,Annapurna Mart
-Lentils (masoor),DAL-MAS,kg,165,No,Annapurna Mart
-Installation,SRV-INS,hr,1500,Yes,
-Printer paper A4,PAP-A4,ream,about 600,Yes,Lumbini Hardware
-Desk lamp,LMP-DSK,pcs,1900,Maybe,Kathmandu Cafe
-Extension board,EXT-4,pcs,1100,Yes,Lumbini Hardware
-`
+export const sampleHeaders = ['Product Name', 'Code', 'UOM', 'Price (Rs)', 'Taxable', 'Supplier']
+export const sampleRows = [
+  ['Laptop 15"', 'LAP-15', 'pcs', '92,000', 'Yes', 'Himalayan Traders'],
+  ['USB-C charger', 'CHG-65', 'pcs', '2800', 'Yes', 'Everest Supplies'],
+  ['Wireless mouse', 'MOU-WL', 'pcs', '1450', 'yes', 'Everest Supplies'],
+  ['Monitor 24"', 'MON-24', 'pcs', '22500', 'Yes', 'Himalayan Traders'],
+  ['', 'CAB-HDMI', 'pcs', '650', 'Yes', 'Everest Supplies'],
+  ['Network cable (Cat 6)', 'CAB-C6', 'm', '55', 'Yes', 'Lumbini Hardware'],
+  ['Basmati rice', 'RICE-BAS', 'kg', '180', 'No', 'Annapurna Mart'],
+  ['Lentils (masoor)', 'DAL-MAS', 'kg', '165', 'No', 'Annapurna Mart'],
+  ['Installation', 'SRV-INS', 'hr', '1500', 'Yes', ''],
+  ['Printer paper A4', 'PAP-A4', 'ream', 'about 600', 'Yes', 'Lumbini Hardware'],
+  ['Desk lamp', 'LMP-DSK', 'pcs', '1900', 'Maybe', 'Kathmandu Cafe'],
+  ['Extension board', 'EXT-4', 'pcs', '1100', 'Yes', 'Lumbini Hardware']
+]
 
 export const templateRows = [
   productFields.map(f => f.label),

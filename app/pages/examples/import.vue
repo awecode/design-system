@@ -6,7 +6,8 @@ import {
   parseRate,
   parseVat,
   productFields,
-  sampleCsv,
+  sampleHeaders,
+  sampleRows,
   templateRows,
   validateRows,
   type ProductField,
@@ -25,44 +26,22 @@ const steps = computed<StepperItem[]>(() => [
   { title: 'Done', icon: 'i-lucide-check' }
 ].map((item, index) => ({ ...item, disabled: index > step.value || step.value === 3 })))
 
-// 1. Upload
+// 1. Upload. A demo: the chosen file is never read, any choice loads the sample.
 const file = ref<File | null>(null)
 const fileName = ref('')
-const uploadError = ref('')
 const headers = ref<string[]>([])
 const dataRows = ref<string[][]>([])
 
-// A rejected file is cleared so the drop zone is ready for the next try. The error names it.
-watch(file, async (value) => {
-  if (!value) return
-  loadFile(value.name, await value.text())
-  if (uploadError.value) file.value = null
+watch(file, (value) => {
+  if (value) loadSample(value.name)
 })
 
-function loadFile(name: string, text: string) {
-  uploadError.value = ''
-  if (!name.toLowerCase().endsWith('.csv')) {
-    uploadError.value = `${name} isn't a CSV file. Save it as CSV (comma separated) and try again.`
-    return
-  }
-  const [header, ...rows] = parseCsv(text)
-  if (!header || !rows.length) {
-    uploadError.value = `${name} has no products. The first row should be the column names, followed by one product per row.`
-    return
-  }
-  if (rows.length > MAX_ROWS) {
-    uploadError.value = `${name} has ${rows.length.toLocaleString()} products. Split it into files of up to ${MAX_ROWS.toLocaleString()}.`
-    return
-  }
+function loadSample(name = 'products-sample.csv') {
   fileName.value = name
-  headers.value = header.map(h => h.trim())
-  dataRows.value = rows
+  headers.value = sampleHeaders
+  dataRows.value = sampleRows
   Object.assign(mapping, autoMatch(headers.value))
   step.value = 1
-}
-
-function trySample() {
-  loadFile('products-sample.csv', sampleCsv)
 }
 
 // 2. Match columns. -1 means the field is not imported.
@@ -199,6 +178,7 @@ function preview(field: ProductField, value: string) {
             </h2>
             <p class="text-sm text-muted">
               A CSV with one product per row and column names in the first row. Column names don't have to match ours: you match them in the next step.
+              In this demo, any file you choose loads sample data.
             </p>
           </div>
 
@@ -211,14 +191,6 @@ function preview(field: ProductField, value: string) {
             class="w-full min-h-48"
           />
 
-          <UAlert
-            v-if="uploadError"
-            :description="uploadError"
-            icon="i-lucide-circle-alert"
-            color="error"
-            variant="outline"
-          />
-
           <div class="flex flex-wrap gap-2">
             <UButton
               label="Download template"
@@ -228,11 +200,11 @@ function preview(field: ProductField, value: string) {
               @click="downloadCsv('products-template.csv', templateRows)"
             />
             <UButton
-              label="Try a sample file"
+              label="Use the sample file"
               icon="i-lucide-flask-conical"
               color="neutral"
               variant="ghost"
-              @click="trySample"
+              @click="loadSample()"
             />
           </div>
         </section>
