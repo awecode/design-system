@@ -12,7 +12,7 @@ const items: NavigationMenuItem[][] = [[
   { label: 'Products', icon: 'i-lucide-package', disabled: true }
 ], [
   { label: 'Settings', icon: 'i-lucide-settings', to: '/examples/settings', tooltip: { text: 'Settings', kbds: ['G', 'S'] } },
-  { label: 'Back to examples', icon: 'i-lucide-arrow-left', to: '/examples' }
+  { label: 'All examples', icon: 'i-lucide-arrow-left', to: '/examples' }
 ]]
 
 // Command menu (⌘K): actions first, then navigation, then records.
