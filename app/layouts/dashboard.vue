@@ -11,7 +11,8 @@ const items: NavigationMenuItem[][] = [[
   { label: 'Customers', icon: 'i-lucide-users', disabled: true },
   { label: 'Products', icon: 'i-lucide-package', disabled: true }
 ], [
-  { label: 'Settings', icon: 'i-lucide-settings', to: '/examples/settings', tooltip: { text: 'Settings', kbds: ['G', 'S'] } }
+  { label: 'Settings', icon: 'i-lucide-settings', to: '/examples/settings', tooltip: { text: 'Settings', kbds: ['G', 'S'] } },
+  { label: 'Back to examples', icon: 'i-lucide-arrow-left', to: '/examples' }
 ]]
 
 // Command menu (⌘K): actions first, then navigation, then records.
@@ -101,21 +102,7 @@ defineShortcuts({
       </template>
 
       <template #footer="{ collapsed }">
-        <div
-          class="flex w-full gap-2"
-          :class="collapsed ? 'flex-col items-center' : 'items-center'"
-        >
-          <UButton
-            to="/examples"
-            icon="i-lucide-arrow-left"
-            :label="collapsed ? undefined : 'Back to examples'"
-            :aria-label="collapsed ? 'Back to examples' : undefined"
-            color="neutral"
-            variant="ghost"
-            class="flex-1"
-          />
-          <UColorModeButton />
-        </div>
+        <ExamplesUserMenu :collapsed="collapsed" />
       </template>
     </UDashboardSidebar>
 
