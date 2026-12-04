@@ -7,6 +7,10 @@ const toast = useToast()
 const demoRangePreset = ref<DateRangePreset>('last-30-days')
 const demoRange = ref<{ start: string, end: string }>()
 const demoToday = new Date().toISOString().slice(0, 10)
+const demoPeople = [
+  { name: 'Sita Sharma', email: 'sita@example.com', role: 'Admin' },
+  { name: 'Ram Thapa', email: 'ram@example.com', role: 'Member' }
+]
 
 function archiveProject() {
   isArchived.value = true
@@ -238,6 +242,39 @@ const handleSignUp = () => {
           <p class="text-sm text-muted">
             When handling long text in constrained spaces (like table cells or small cards), use a single-line text ellipsis paired with a tooltip to reveal the full content on hover. Wrap text to the next line only in dedicated detail views or expansive prose areas.
           </p>
+        </UCard>
+
+        <UCard class="md:col-span-2">
+          <h4 class="font-bold mb-2 flex items-center gap-2">
+            <UIcon
+              name="i-lucide-mouse-pointer-click"
+              class="text-muted size-5"
+            />
+            First Column Links to the Record
+          </h4>
+          <div class="text-sm text-muted space-y-3 mb-4">
+            <p>
+              The first column of a list shows what people call the record, and links to it. Use a name or number people recognize and say out loud: a person's full name in a user list, a product's name, or a document number such as <code class="bg-muted/20 px-1 py-0.5 rounded">INV-0004</code>. Use a machine identifier (a database ID or UUID) only when the record has nothing friendlier.
+            </p>
+            <p>
+              Style that cell as a link: primary color, underlined on hover (<code class="bg-muted/20 px-1 py-0.5 rounded">&lt;ULink raw class="font-medium text-primary hover:underline"&gt;</code>). Link only this cell, not the whole row, so text in other cells stays selectable and other cells can hold their own actions.
+            </p>
+          </div>
+          <UTable
+            :data="demoPeople"
+            :columns="[{ accessorKey: 'name', header: 'Name' }, { accessorKey: 'email', header: 'Email' }, { accessorKey: 'role', header: 'Role' }]"
+          >
+            <template #name-cell="{ row }">
+              <ULink
+                to="#"
+                raw
+                class="font-medium text-primary hover:underline"
+                @click.prevent
+              >
+                {{ row.original.name }}
+              </ULink>
+            </template>
+          </UTable>
         </UCard>
 
         <UCard class="md:col-span-2">
