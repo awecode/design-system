@@ -4,16 +4,20 @@ import { orderStatusMeta } from '~/composables/useExampleOrders'
 import { invoiceAmounts } from '~/composables/useExampleInvoices'
 
 // Only Dashboard, Orders, Invoices and Settings are built. The rest show what a full app sidebar looks like.
-const items: NavigationMenuItem[][] = [[
+// Main menu, with a link out of the example app in its own group below a separator.
+const mainItems: NavigationMenuItem[][] = [[
   { label: 'Dashboard', icon: 'i-lucide-layout-dashboard', to: '/examples/overview', tooltip: { text: 'Dashboard', kbds: ['G', 'D'] } },
   { label: 'Orders', icon: 'i-lucide-shopping-cart', to: '/examples/orders', tooltip: { text: 'Orders', kbds: ['G', 'O'] } },
   { label: 'Invoices', icon: 'i-lucide-file-text', to: '/examples/invoices', tooltip: { text: 'Invoices', kbds: ['G', 'I'] } },
   { label: 'Customers', icon: 'i-lucide-users', disabled: true },
   { label: 'Products', icon: 'i-lucide-package', disabled: true }
 ], [
-  { label: 'Settings', icon: 'i-lucide-settings', to: '/examples/settings', tooltip: { text: 'Settings', kbds: ['G', 'S'] } },
   { label: 'All examples', icon: 'i-lucide-arrow-left', to: '/examples' }
 ]]
+
+const settingsItems: NavigationMenuItem[] = [
+  { label: 'Settings', icon: 'i-lucide-settings', to: '/examples/settings', tooltip: { text: 'Settings', kbds: ['G', 'S'] } }
+]
 
 // Command menu (⌘K): actions first, then navigation, then records.
 const { orders } = useExampleOrders()
@@ -88,13 +92,13 @@ defineShortcuts({
         <UDashboardSearchButton :collapsed="collapsed" />
         <UNavigationMenu
           :collapsed="collapsed"
-          :items="items[0]"
+          :items="mainItems"
           orientation="vertical"
           aria-label="Main"
         />
         <UNavigationMenu
           :collapsed="collapsed"
-          :items="items[1]"
+          :items="settingsItems"
           orientation="vertical"
           aria-label="Settings"
           class="mt-auto"
