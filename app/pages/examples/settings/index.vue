@@ -1,0 +1,200 @@
+<script setup lang="ts">
+import type { Form, FormSubmitEvent } from '@nuxt/ui'
+import { z } from 'zod'
+import { fiscalYearStarts } from '~/composables/useExampleSettings'
+
+useSeoMeta({ title: 'Settings example' })
+
+const toast = useToast()
+const { business } = useExampleSettings()
+
+const schema = z.object({
+  name: z.string().trim().min(1, 'Enter the business name'),
+  logo: z.string(),
+  email: z.union([z.email('Enter a valid email address'), z.literal('')]),
+  phone: z.string(),
+  address: z.string(),
+  pan: z.string().regex(/^\d{9}$/, 'PAN is 9 digits').or(z.literal('')),
+  fiscalYearStart: z.string()
+})
+type Schema = z.output<typeof schema>
+
+const form = useTemplateRef<Form<typeof schema>>('form')
+const state = reactive({ ...business.value })
+
+// A group of related fields saves together. Save stays off until something changes.
+const isDirty = computed(() => JSON.stringify(state) !== JSON.stringify(business.value))
+const hasErrors = computed<boolean>(() => (form.value?.getErrors().length ?? 0) > 0)
+const saving = ref(false)
+
+async function onSubmit(event: FormSubmitEvent<Schema>) {
+  saving.value = true
+  await new Promise(resolve => setTimeout(resolve, 800))
+  business.value = { ...event.data }
+  saving.value = false
+  toast.add({ title: 'Business details saved', color: 'success', icon: 'i-lucide-check-circle' })
+}
+
+// The logo previews right away and is saved with the rest of the form.
+const logoFile = ref<File | null>(null)
+watch(logoFile, (file) => {
+  if (file) state.logo = URL.createObjectURL(file)
+})
+
+defineShortcuts({
+  meta_enter: {
+    usingInput: true,
+    handler: () => {
+      if (isDirty.value && !saving.value && !hasErrors.value) form.value?.submit()
+    }
+  }
+})
+</script>
+
+<template>
+  <UForm
+    ref="form"
+    :schema="schema"
+    :state="state"
+    :validate-on="['change', 'input']"
+    @submit="onSubmit"
+  >
+    <UPageCard
+      title="Business"
+      description="Shown on invoices and in emails to your customers."
+      variant="naked"
+      orientation="horizontal"
+      class="mb-4"
+    >
+      <UButton
+        type="submit"
+        :label="saving ? 'Saving...' : 'Save changes'"
+        :loading="saving"
+        :disabled="!isDirty || hasErrors"
+        class="w-fit lg:ms-auto"
+      />
+    </UPageCard>
+
+    <UPageCard variant="subtle">
+      <UFormField
+        name="name"
+        label="Business name"
+        required
+        class="flex max-sm:flex-col justify-between items-start gap-4"
+      >
+        <UInput
+          v-model="state.name"
+          autocomplete="organization"
+          class="w-full sm:w-72"
+        />
+      </UFormField>
+      <USeparator />
+      <UFormField
+        name="logo"
+        label="Logo"
+        description="PNG or JPG, at least 256 × 256 pixels."
+        class="flex max-sm:flex-col justify-between items-start gap-4"
+      >
+        <UFileUpload
+          v-slot="{ open }"
+          v-model="logoFile"
+          accept="image/png,image/jpeg"
+        >
+          <div class="flex items-center gap-3">
+            <UAvatar
+              :src="state.logo || undefined"
+              :alt="state.name"
+              size="lg"
+            />
+            <UButton
+              label="Choose"
+              color="neutral"
+              variant="outline"
+              @click="open()"
+            />
+          </div>
+        </UFileUpload>
+      </UFormField>
+      <USeparator />
+      <UFormField
+        name="email"
+        label="Email"
+        description="Customers reply to this address."
+        class="flex max-sm:flex-col justify-between items-start gap-4"
+      >
+        <UInput
+          v-model="state.email"
+          type="email"
+          autocomplete="email"
+          class="w-full sm:w-72"
+        />
+      </UFormField>
+      <USeparator />
+      <UFormField
+        name="phone"
+        label="Phone"
+        class="flex max-sm:flex-col justify-between items-start gap-4"
+      >
+        <UInput
+          v-model="state.phone"
+          type="tel"
+          autocomplete="tel"
+          class="w-full sm:w-72"
+        />
+      </UFormField>
+      <USeparator />
+      <UFormField
+        name="address"
+        label="Address"
+        class="flex max-sm:flex-col justify-between items-start gap-4"
+      >
+        <UInput
+          v-model="state.address"
+          autocomplete="street-address"
+          class="w-full sm:w-72"
+        />
+      </UFormField>
+      <USeparator />
+      <UFormField
+        name="pan"
+        label="PAN"
+        description="Permanent Account Number, printed on tax invoices."
+        class="flex max-sm:flex-col justify-between items-start gap-4"
+      >
+        <UInput
+          v-model="state.pan"
+          inputmode="numeric"
+          maxlength="9"
+          class="w-full sm:w-72 tabular-nums"
+        />
+      </UFormField>
+      <USeparator />
+      <UFormField
+        name="fiscalYearStart"
+        label="Fiscal year starts"
+        class="flex max-sm:flex-col justify-between items-start gap-4"
+      >
+        <USelect
+          v-model="state.fiscalYearStart"
+          :items="fiscalYearStarts"
+          class="w-full sm:w-72"
+        />
+      </UFormField>
+      <USeparator />
+      <UFormField
+        label="Currency"
+        description="Can't be changed after the first invoice."
+        class="flex max-sm:flex-col justify-between items-start gap-4"
+      >
+        <USelect
+          model-value="NPR"
+          :items="[{ value: 'NPR', label: 'Nepalese rupee (NPR)' }]"
+          disabled
+          class="w-full sm:w-72"
+        />
+      </UFormField>
+    </UPageCard>
+
+    <ExamplesUnsavedChangesModal :dirty="isDirty" />
+  </UForm>
+</template>

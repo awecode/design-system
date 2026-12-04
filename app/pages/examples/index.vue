@@ -44,6 +44,12 @@ const examples = [
     icon: 'i-lucide-receipt-text'
   },
   {
+    to: '/examples/settings',
+    label: 'Settings',
+    description: 'Settings in tabs: forms that save together, switches that save at once, and members with roles and invitations.',
+    icon: 'i-lucide-settings'
+  },
+  {
     to: '/examples/payment',
     label: 'Payment',
     description: 'Payment form with card details, validation, and billing address.',

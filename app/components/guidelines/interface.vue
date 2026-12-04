@@ -447,6 +447,29 @@ const handleSignUp = () => {
             </div>
           </form>
         </UCard>
+
+        <UCard class="md:col-span-2">
+          <h4 class="font-bold mb-2 flex items-center gap-2">
+            <UIcon
+              name="i-lucide-save"
+              class="text-muted"
+            /> Saving Settings
+          </h4>
+          <ul class="text-sm text-muted space-y-2 list-disc list-inside">
+            <li><strong>Fields that belong together save together.</strong> A group such as the business details is one form with one <strong>Save changes</strong> button at the top right of the group, including any selects inside it. The button stays disabled until something changes. Leaving with unsaved changes asks first.</li>
+            <li><strong>A control that stands alone saves at once.</strong> A notification switch or a member's role applies as soon as it changes and shows a short toast. Add <strong>Undo</strong> to the toast when the change is hard to reverse by hand, such as a role change or removing someone. A switch needs no Undo: flipping it back is the undo.</li>
+            <li>Split settings into sections, each on its own route, and link them in the toolbar below the page title.</li>
+          </ul>
+          <div class="border-t border-default pt-4 mt-4">
+            <UButton
+              to="/examples/settings"
+              label="See it in the settings example"
+              color="neutral"
+              variant="outline"
+              trailing-icon="i-lucide-arrow-right"
+            />
+          </div>
+        </UCard>
       </div>
     </section>
 

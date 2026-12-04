@@ -3,7 +3,7 @@ import type { CommandPaletteGroup, CommandPaletteItem, NavigationMenuItem } from
 import { orderStatusMeta } from '~/composables/useExampleOrders'
 import { invoiceAmounts } from '~/composables/useExampleInvoices'
 
-// Only Dashboard, Orders and Invoices are built. The rest show what a full app sidebar looks like.
+// Only Dashboard, Orders, Invoices and Settings are built. The rest show what a full app sidebar looks like.
 const items: NavigationMenuItem[][] = [[
   { label: 'Dashboard', icon: 'i-lucide-layout-dashboard', to: '/examples/overview', tooltip: { text: 'Dashboard', kbds: ['G', 'D'] } },
   { label: 'Orders', icon: 'i-lucide-shopping-cart', to: '/examples/orders', tooltip: { text: 'Orders', kbds: ['G', 'O'] } },
@@ -11,7 +11,7 @@ const items: NavigationMenuItem[][] = [[
   { label: 'Customers', icon: 'i-lucide-users', disabled: true },
   { label: 'Products', icon: 'i-lucide-package', disabled: true }
 ], [
-  { label: 'Settings', icon: 'i-lucide-settings', disabled: true }
+  { label: 'Settings', icon: 'i-lucide-settings', to: '/examples/settings', tooltip: { text: 'Settings', kbds: ['G', 'S'] } }
 ]]
 
 // Command menu (⌘K): actions first, then navigation, then records.
@@ -31,6 +31,7 @@ const searchGroups = computed<CommandPaletteGroup<CommandPaletteItem>[]>(() => [
     { label: 'Dashboard', icon: 'i-lucide-layout-dashboard', kbds: ['G', 'D'], to: '/examples/overview' },
     { label: 'Orders', icon: 'i-lucide-shopping-cart', kbds: ['G', 'O'], to: '/examples/orders' },
     { label: 'Invoices', icon: 'i-lucide-file-text', kbds: ['G', 'I'], to: '/examples/invoices' },
+    { label: 'Settings', icon: 'i-lucide-settings', kbds: ['G', 'S'], to: '/examples/settings' },
     { label: 'Back to examples', icon: 'i-lucide-arrow-left', to: '/examples' }
   ]
 }, {
@@ -56,7 +57,8 @@ const searchGroups = computed<CommandPaletteGroup<CommandPaletteItem>[]>(() => [
 defineShortcuts({
   'g-d': () => navigateTo('/examples/overview'),
   'g-o': () => navigateTo('/examples/orders'),
-  'g-i': () => navigateTo('/examples/invoices')
+  'g-i': () => navigateTo('/examples/invoices'),
+  'g-s': () => navigateTo('/examples/settings')
 })
 </script>
 
