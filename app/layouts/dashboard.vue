@@ -4,7 +4,7 @@ import { orderStatusMeta } from '~/composables/useExampleOrders'
 import { invoiceAmounts } from '~/composables/useExampleInvoices'
 
 // Only Dashboard, Orders, Invoices and Settings are built. The rest show what a full app sidebar looks like.
-// Main menu, with a link out of the example app in its own group below a separator.
+// Main menu: the app's pages, then other examples. Groups get a separator.
 const mainItems: NavigationMenuItem[][] = [[
   { label: 'Dashboard', icon: 'i-lucide-layout-dashboard', to: '/examples/overview', tooltip: { text: 'Dashboard', kbds: ['G', 'D'] } },
   { label: 'Orders', icon: 'i-lucide-shopping-cart', to: '/examples/orders', tooltip: { text: 'Orders', kbds: ['G', 'O'] } },
@@ -12,6 +12,11 @@ const mainItems: NavigationMenuItem[][] = [[
   { label: 'Customers', icon: 'i-lucide-users', disabled: true },
   { label: 'Products', icon: 'i-lucide-package', disabled: true }
 ], [
+  // Examples that are not built yet, then a link out of the example app.
+  { label: 'Other examples', type: 'label' },
+  { label: 'Import wizard', icon: 'i-lucide-file-up', disabled: true },
+  { label: 'Sign-in', icon: 'i-lucide-log-in', disabled: true },
+  { label: 'Error pages', icon: 'i-lucide-triangle-alert', disabled: true },
   { label: 'All examples', icon: 'i-lucide-arrow-left', to: '/examples' }
 ]]
 
