@@ -1,0 +1,537 @@
+<script setup lang="ts">
+import type { BadgeProps, DropdownMenuItem, FormSubmitEvent } from '@nuxt/ui'
+import { getLocalTimeZone, today, type CalendarDate } from '@internationalized/date'
+import { z } from 'zod'
+import { invoiceAmounts, invoiceProducts, lineAmount, receiptModes, VAT_RATE, type InvoicePaymentState } from '~/composables/useExampleInvoices'
+
+definePageMeta({ layout: 'dashboard' })
+
+const route = useRoute()
+const toast = useToast()
+const { invoices } = useExampleInvoices()
+
+const id = route.params.id as string
+const invoice = computed(() => invoices.value.find(i => i.id === id))
+if (!invoice.value) {
+  throw createError({ statusCode: 404, statusMessage: `Invoice ${id} not found`, fatal: true })
+}
+
+useSeoMeta({ title: `${id} example` })
+
+const amounts = computed(() => invoiceAmounts(invoice.value!))
+const npr = (value: number) => formatCurrency(value, 'NPR')
+const productLabel = (value?: string) => invoiceProducts.find(p => p.value === value)?.label ?? value
+
+const stateColors: Record<InvoicePaymentState, BadgeProps['color']> = {
+  'Draft': 'neutral',
+  'Void': 'neutral',
+  'Unpaid': 'warning',
+  'Partially paid': 'info',
+  'Paid': 'success'
+}
+
+// Seller details printed on every invoice.
+const seller = { name: 'Acme Store', address: 'Durbar Marg, Kathmandu', pan: '601234567' }
+
+// Drafts become invoices only when issued; until then they print as "Draft invoice".
+function issue() {
+  invoice.value!.status = 'Issued'
+  toast.add({ title: `${id} issued`, color: 'success', icon: 'i-lucide-check-circle' })
+}
+
+// Record payment: the amount defaults to what is still due and cannot exceed it.
+const paymentOpen = ref(false)
+const paymentSchema = computed(() => z.object({
+  amount: z.number({ error: 'Enter the amount received' })
+    .positive('Amount must be more than Rs 0.00')
+    .max(amounts.value.due, `Cannot be more than the amount due (${npr(amounts.value.due)})`),
+  date: z.custom<CalendarDate>(value => !!value, 'Pick the payment date'),
+  mode: z.enum(receiptModes)
+}))
+type PaymentSchema = z.output<typeof paymentSchema.value>
+const paymentState = shallowReactive<{ amount?: number, date?: CalendarDate, mode: typeof receiptModes[number] }>({ mode: 'Cash' })
+
+function openPayment() {
+  Object.assign(paymentState, { amount: amounts.value.due, date: today(getLocalTimeZone()), mode: 'Cash' })
+  paymentOpen.value = true
+}
+
+function recordPayment(event: FormSubmitEvent<PaymentSchema>) {
+  invoice.value!.payments.push({ amount: event.data.amount, date: event.data.date.toString(), mode: event.data.mode })
+  paymentOpen.value = false
+  toast.add({
+    title: 'Payment recorded',
+    description: amounts.value.due ? `${npr(amounts.value.due)} still due.` : `${id} is fully paid.`,
+    color: 'success',
+    icon: 'i-lucide-check-circle'
+  })
+}
+
+// Void: an issued invoice is a legal record, so it is never deleted and voiding has no undo.
+// That is why this asks for confirmation and a reason, unlike other destructive actions.
+const voidOpen = ref(false)
+const voidSchema = z.object({ reason: z.string().trim().min(1, 'Enter why this invoice is being voided') })
+const voidState = reactive({ reason: '' })
+
+function openVoid() {
+  voidState.reason = ''
+  voidOpen.value = true
+}
+
+function voidInvoice(event: FormSubmitEvent<z.output<typeof voidSchema>>) {
+  invoice.value!.status = 'Void'
+  invoice.value!.voidReason = event.data.reason
+  voidOpen.value = false
+  toast.add({ title: `${id} voided`, icon: 'i-lucide-ban' })
+}
+
+const moreActions = computed<DropdownMenuItem[][]>(() => [
+  [{ label: 'Duplicate', icon: 'i-lucide-copy', to: `/examples/invoices/new?from=${id}` }],
+  ...(invoice.value?.status === 'Issued' ? [[{ label: 'Void invoice', icon: 'i-lucide-ban', color: 'error' as const, onSelect: openVoid }]] : [])
+])
+
+// Printing outputs only the invoice document (see [data-print-area] in main.css).
+function print() {
+  window.print()
+}
+</script>
+
+<template>
+  <UDashboardPanel
+    id="invoice-detail"
+    role="main"
+  >
+    <template #header>
+      <UDashboardNavbar :title="id">
+        <template #leading>
+          <UDashboardSidebarCollapse />
+        </template>
+        <template #right>
+          <UTooltip
+            text="Print"
+            :kbds="['meta', 'p']"
+          >
+            <UButton
+              icon="i-lucide-printer"
+              label="Print"
+              color="neutral"
+              variant="outline"
+              @click="print"
+            />
+          </UTooltip>
+          <UDropdownMenu
+            :items="moreActions"
+            :content="{ align: 'end' }"
+          >
+            <UButton
+              icon="i-lucide-ellipsis"
+              aria-label="More actions"
+              color="neutral"
+              variant="ghost"
+            />
+          </UDropdownMenu>
+        </template>
+      </UDashboardNavbar>
+    </template>
+
+    <template #body>
+      <div
+        v-if="invoice"
+        class="grid xl:grid-cols-[minmax(0,1fr)_18rem] gap-8 w-full max-w-6xl"
+      >
+        <!-- The document: what the customer receives and what Print outputs. -->
+        <article
+          data-print-area
+          class="rounded-lg border border-default p-6 sm:p-10 space-y-8 min-w-0"
+          aria-label="Invoice document"
+        >
+          <div
+            v-if="invoice.status === 'Void'"
+            class="rounded-md border border-error px-4 py-3 text-sm text-error"
+          >
+            <p class="font-semibold uppercase tracking-wide">
+              Void
+            </p>
+            <p>{{ invoice.voidReason }}</p>
+          </div>
+
+          <header class="flex flex-wrap justify-between gap-6">
+            <div class="text-sm">
+              <p class="text-base font-semibold text-highlighted">
+                {{ seller.name }}
+              </p>
+              <p class="text-muted">
+                {{ seller.address }}
+              </p>
+              <p class="text-muted">
+                PAN {{ seller.pan }}
+              </p>
+            </div>
+            <div class="sm:text-right">
+              <h2 class="text-xl font-semibold text-highlighted">
+                {{ invoice.status === 'Draft' ? 'Draft invoice' : 'Tax invoice' }}
+              </h2>
+              <dl class="mt-2 grid grid-cols-[auto_auto] sm:justify-end gap-x-4 gap-y-1 text-sm">
+                <dt class="text-muted">
+                  Invoice no.
+                </dt>
+                <dd class="tabular-nums">
+                  {{ invoice.status === 'Draft' ? 'Not issued' : invoice.id }}
+                </dd>
+                <dt class="text-muted">
+                  Date
+                </dt>
+                <dd>{{ formatDate(invoice.date) }}</dd>
+                <dt class="text-muted">
+                  Payment mode
+                </dt>
+                <dd>{{ invoice.paymentMode }}</dd>
+              </dl>
+            </div>
+          </header>
+
+          <div class="text-sm">
+            <p class="text-muted">
+              Bill to
+            </p>
+            <p class="mt-1 font-medium text-highlighted">
+              {{ invoice.partyName }}
+            </p>
+            <p
+              v-if="invoice.address"
+              class="text-muted"
+            >
+              {{ invoice.address }}
+            </p>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full min-w-xl text-sm">
+              <thead>
+                <tr class="border-b border-default text-left text-muted">
+                  <th class="font-medium py-2 pe-3 w-8">
+                    #
+                  </th>
+                  <th class="font-medium py-2 pe-3">
+                    Item
+                  </th>
+                  <th class="font-medium py-2 pe-3 text-right">
+                    Qty
+                  </th>
+                  <th class="font-medium py-2 pe-3 text-right">
+                    Rate
+                  </th>
+                  <th class="font-medium py-2 pe-3 text-right">
+                    Disc.
+                  </th>
+                  <th class="font-medium py-2 text-right">
+                    Amount
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr
+                  v-for="(row, index) in invoice.rows"
+                  :key="row.key"
+                  class="border-b border-default align-top"
+                >
+                  <td class="py-2 pe-3 text-muted tabular-nums">
+                    {{ index + 1 }}
+                  </td>
+                  <td class="py-2 pe-3">
+                    <p class="text-highlighted">
+                      {{ productLabel(row.item) }}
+                    </p>
+                    <p
+                      v-if="row.description || row.tax === 'None'"
+                      class="text-xs text-muted"
+                    >
+                      {{ [row.description, row.tax === 'None' ? 'No VAT' : ''].filter(Boolean).join(' · ') }}
+                    </p>
+                  </td>
+                  <td class="py-2 pe-3 text-right tabular-nums whitespace-nowrap">
+                    {{ row.quantity }} {{ row.unit }}
+                  </td>
+                  <td class="py-2 pe-3 text-right tabular-nums whitespace-nowrap">
+                    {{ npr(row.rate ?? 0) }}
+                  </td>
+                  <td class="py-2 pe-3 text-right tabular-nums">
+                    {{ row.discount ? `${row.discount}%` : '' }}
+                  </td>
+                  <td class="py-2 text-right tabular-nums whitespace-nowrap">
+                    {{ npr(lineAmount(row)) }}
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <dl class="ms-auto w-full max-w-xs grid grid-cols-2 gap-y-1.5 text-sm tabular-nums">
+            <dt class="text-muted">
+              Subtotal
+            </dt>
+            <dd class="text-right">
+              {{ npr(amounts.subtotal) }}
+            </dd>
+            <template v-if="amounts.discount">
+              <dt class="text-muted">
+                Discount
+              </dt>
+              <dd class="text-right">
+                -{{ npr(amounts.discount) }}
+              </dd>
+            </template>
+            <dt class="text-muted">
+              Taxable amount
+            </dt>
+            <dd class="text-right">
+              {{ npr(amounts.taxable) }}
+            </dd>
+            <template v-if="amounts.nonTaxable">
+              <dt class="text-muted">
+                Non-taxable amount
+              </dt>
+              <dd class="text-right">
+                {{ npr(amounts.nonTaxable) }}
+              </dd>
+            </template>
+            <dt class="text-muted">
+              VAT {{ VAT_RATE * 100 }}%
+            </dt>
+            <dd class="text-right">
+              {{ npr(amounts.vat) }}
+            </dd>
+            <dt class="pt-2 border-t border-default font-semibold text-highlighted">
+              Total
+            </dt>
+            <dd class="pt-2 border-t border-default text-right font-semibold text-highlighted">
+              {{ npr(amounts.total) }}
+            </dd>
+            <template v-if="amounts.paid">
+              <dt class="text-muted">
+                Paid
+              </dt>
+              <dd class="text-right">
+                -{{ npr(amounts.paid) }}
+              </dd>
+              <dt class="font-medium text-highlighted">
+                Balance due
+              </dt>
+              <dd class="text-right font-medium text-highlighted">
+                {{ npr(amounts.due) }}
+              </dd>
+            </template>
+          </dl>
+
+          <div
+            v-if="invoice.remarks"
+            class="text-sm"
+          >
+            <p class="text-muted">
+              Remarks
+            </p>
+            <p class="mt-1 whitespace-pre-line">
+              {{ invoice.remarks }}
+            </p>
+          </div>
+
+          <p class="text-xs text-muted">
+            This is a computer-generated invoice.
+          </p>
+        </article>
+
+        <aside
+          aria-label="Invoice status and payments"
+          class="space-y-6"
+        >
+          <div class="space-y-3">
+            <UBadge
+              :label="amounts.state"
+              :color="stateColors[amounts.state]"
+              variant="subtle"
+            />
+            <dl class="grid grid-cols-2 gap-y-1.5 text-sm tabular-nums">
+              <dt class="text-muted">
+                Total
+              </dt>
+              <dd class="text-right">
+                {{ npr(amounts.total) }}
+              </dd>
+              <dt class="text-muted">
+                Paid
+              </dt>
+              <dd class="text-right">
+                {{ npr(amounts.paid) }}
+              </dd>
+              <dt class="font-medium text-highlighted">
+                Due
+              </dt>
+              <dd class="text-right font-medium text-highlighted">
+                {{ invoice.status === 'Void' ? npr(0) : npr(amounts.due) }}
+              </dd>
+            </dl>
+            <UButton
+              v-if="invoice.status === 'Draft'"
+              label="Issue invoice"
+              icon="i-lucide-send"
+              block
+              @click="issue"
+            />
+            <UButton
+              v-else-if="invoice.status === 'Issued' && amounts.due > 0"
+              label="Record payment"
+              icon="i-lucide-banknote"
+              block
+              @click="openPayment"
+            />
+          </div>
+
+          <template v-if="invoice.payments.length">
+            <USeparator />
+            <div>
+              <h3 class="text-sm font-medium text-highlighted mb-3">
+                Payments
+              </h3>
+              <ul class="space-y-2 text-sm">
+                <li
+                  v-for="(payment, index) in invoice.payments"
+                  :key="index"
+                  class="flex justify-between gap-4"
+                >
+                  <span>
+                    {{ formatDate(payment.date) }}
+                    <span class="text-muted">· {{ payment.mode }}</span>
+                  </span>
+                  <span class="tabular-nums">{{ npr(payment.amount) }}</span>
+                </li>
+              </ul>
+            </div>
+          </template>
+        </aside>
+      </div>
+
+      <UModal
+        v-model:open="paymentOpen"
+        :title="`Record payment for ${id}`"
+        :description="`${npr(amounts.due)} is due.`"
+      >
+        <template #body>
+          <UForm
+            id="payment-form"
+            :schema="paymentSchema"
+            :state="paymentState"
+            class="space-y-4"
+            @submit="recordPayment"
+          >
+            <UFormField
+              label="Amount received"
+              name="amount"
+              required
+            >
+              <UInputNumber
+                v-model="paymentState.amount"
+                :min="0"
+                :step="0.01"
+                :format-options="{ style: 'currency', currency: 'NPR', currencyDisplay: 'narrowSymbol' }"
+                autofocus
+                class="w-full"
+              />
+            </UFormField>
+            <div class="grid sm:grid-cols-2 gap-4">
+              <UFormField
+                label="Date"
+                name="date"
+                required
+              >
+                <DatePicker v-model="paymentState.date" />
+              </UFormField>
+              <UFormField
+                label="Received by"
+                name="mode"
+                required
+              >
+                <USelect
+                  v-model="paymentState.mode"
+                  :items="[...receiptModes]"
+                  class="w-full"
+                />
+              </UFormField>
+            </div>
+          </UForm>
+        </template>
+        <template #footer>
+          <div class="flex justify-end gap-2 w-full">
+            <UButton
+              label="Cancel"
+              color="neutral"
+              variant="ghost"
+              @click="paymentOpen = false"
+            />
+            <UButton
+              type="submit"
+              form="payment-form"
+              label="Record payment"
+            />
+          </div>
+        </template>
+      </UModal>
+
+      <UModal
+        v-model:open="voidOpen"
+        :title="`Void ${id}?`"
+        description="The invoice stays on record marked as void and can't be paid or changed. This can't be undone."
+      >
+        <template #body>
+          <!-- Money received can't disappear with the invoice: payments are refunded first. -->
+          <UAlert
+            v-if="amounts.paid"
+            color="warning"
+            variant="subtle"
+            icon="i-lucide-triangle-alert"
+            title="This invoice has payments"
+            :description="`Refund the ${npr(amounts.paid)} received before voiding it.`"
+          />
+          <UForm
+            v-else
+            id="void-form"
+            :schema="voidSchema"
+            :state="voidState"
+            @submit="voidInvoice"
+          >
+            <UFormField
+              label="Reason"
+              name="reason"
+              required
+            >
+              <UTextarea
+                v-model="voidState.reason"
+                :rows="2"
+                autoresize
+                autofocus
+                placeholder="For example: issued to the wrong party"
+                class="w-full"
+              />
+            </UFormField>
+          </UForm>
+        </template>
+        <template #footer>
+          <div class="flex justify-end gap-2 w-full">
+            <UButton
+              label="Cancel"
+              color="neutral"
+              variant="ghost"
+              @click="voidOpen = false"
+            />
+            <UButton
+              type="submit"
+              form="void-form"
+              label="Void invoice"
+              color="error"
+              :disabled="amounts.paid > 0"
+            />
+          </div>
+        </template>
+      </UModal>
+    </template>
+  </UDashboardPanel>
+</template>

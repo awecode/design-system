@@ -79,3 +79,133 @@ export function calculateInvoice(rows: InvoiceRow[], discountType: DiscountType,
     total: taxable + nonTaxable + vat
   }
 }
+
+// Stored invoices. Party name and address are copied in when the invoice is saved,
+// so an issued invoice keeps showing what was billed even if the party changes later.
+export const invoiceStatuses = ['Draft', 'Issued', 'Void'] as const
+export type InvoiceStatus = typeof invoiceStatuses[number]
+
+export const receiptModes = ['Cash', 'Bank deposit'] as const
+export type ReceiptMode = typeof receiptModes[number]
+
+export interface InvoicePayment {
+  date: string
+  amount: number
+  mode: ReceiptMode
+}
+
+export interface Invoice {
+  id: string
+  status: InvoiceStatus
+  partyName: string
+  address?: string
+  date: string
+  paymentMode: typeof paymentModes[number]
+  discountType: DiscountType
+  discountValue?: number
+  rows: InvoiceRow[]
+  remarks?: string
+  payments: InvoicePayment[]
+  voidReason?: string
+}
+
+// What the side panel and lists show: Draft and Void as-is, issued invoices by how much is paid.
+export type InvoicePaymentState = 'Draft' | 'Void' | 'Unpaid' | 'Partially paid' | 'Paid'
+
+export function invoiceAmounts(invoice: Invoice) {
+  const totals = calculateInvoice(invoice.rows, invoice.discountType, invoice.discountValue)
+  const paid = invoice.payments.reduce((sum, p) => sum + p.amount, 0)
+  const due = Math.max(0, Math.round((totals.total - paid) * 100) / 100)
+  let state: InvoicePaymentState = 'Unpaid'
+  if (invoice.status !== 'Issued') state = invoice.status
+  else if (due === 0) state = 'Paid'
+  else if (paid > 0) state = 'Partially paid'
+  return { ...totals, paid, due, state }
+}
+
+const DAY = 24 * 60 * 60 * 1000
+
+function daysAgo(days: number) {
+  const now = new Date()
+  return new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()) - days * DAY).toISOString().slice(0, 10)
+}
+
+function seedRow(key: number, item: string, quantity: number, discount?: number, description?: string): InvoiceRow {
+  const product = invoiceProducts.find(p => p.value === item)!
+  return { key, item, description, quantity, unit: product.unit, rate: product.rate, discount, tax: product.tax }
+}
+
+// Dates are relative to today, like the orders seed.
+function createSeed(): Invoice[] {
+  return [
+    {
+      id: 'INV-0004',
+      status: 'Issued',
+      partyName: 'Himalayan Traders Pvt. Ltd.',
+      address: 'New Road, Kathmandu',
+      date: daysAgo(2),
+      paymentMode: 'Credit',
+      discountType: 'Percent',
+      discountValue: 5,
+      rows: [
+        seedRow(1, 'laptop', 2, undefined, 'Core i5, 16 GB RAM'),
+        seedRow(2, 'monitor', 2),
+        seedRow(3, 'cable', 30),
+        seedRow(4, 'support', 3, 10, 'On-site setup')
+      ],
+      remarks: 'Payment due within 30 days.',
+      payments: []
+    },
+    {
+      id: 'INV-0003',
+      status: 'Issued',
+      partyName: 'Everest Supplies',
+      address: 'Lakeside, Pokhara',
+      date: daysAgo(9),
+      paymentMode: 'Credit',
+      discountType: 'Amount',
+      rows: [seedRow(1, 'monitor', 4), seedRow(2, 'keyboard', 4)],
+      payments: [{ date: daysAgo(4), amount: 50000, mode: 'Bank deposit' }]
+    },
+    {
+      id: 'INV-0002',
+      status: 'Issued',
+      partyName: 'Kathmandu Cafe',
+      address: 'Thamel, Kathmandu',
+      date: daysAgo(15),
+      paymentMode: 'Cash',
+      discountType: 'Percent',
+      rows: [seedRow(1, 'rice', 50), seedRow(2, 'keyboard', 1)],
+      payments: [{ date: daysAgo(15), amount: 12616, mode: 'Cash' }]
+    },
+    {
+      id: 'INV-0001',
+      status: 'Void',
+      partyName: 'Annapurna Mart',
+      address: 'Bhairahawa, Rupandehi',
+      date: daysAgo(21),
+      paymentMode: 'Credit',
+      discountType: 'Percent',
+      rows: [seedRow(1, 'laptop', 1)],
+      payments: [],
+      voidReason: 'Issued to the wrong party.'
+    }
+  ]
+}
+
+export function useExampleInvoices() {
+  const invoices = useState<Invoice[]>('example-invoices', createSeed)
+
+  function nextId() {
+    const max = Math.max(0, ...invoices.value.map(i => Number(i.id.slice(4))))
+    return `INV-${String(max + 1).padStart(4, '0')}`
+  }
+
+  function create(input: Omit<Invoice, 'id' | 'payments'>) {
+    const invoice: Invoice = { ...input, id: nextId(), payments: [] }
+    invoices.value.unshift(invoice)
+    return invoice
+  }
+
+  return { invoices, create }
+}

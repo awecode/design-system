@@ -66,3 +66,43 @@
   --ui-error: var(--ui-color-error-400);
   --ui-text-dimmed: var(--ui-color-neutral-400);
 }
+
+/*
+ * Print area: when a page has an element with [data-print-area], printing
+ * (the Print button or Ctrl+P) outputs only that element, on white paper in
+ * light colors. Everything else is hidden and the dashboard's fixed-height,
+ * scrolling containers are released so long documents flow onto more pages.
+ */
+@media print {
+  body :not(:has([data-print-area]), [data-print-area], [data-print-area] *) {
+    display: none !important;
+  }
+
+  :has([data-print-area]) {
+    display: block !important;
+    position: static !important;
+    overflow: visible !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    width: auto !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+  }
+
+  [data-print-area] {
+    --ui-bg: #fff;
+    --ui-text: var(--ui-color-neutral-700);
+    --ui-text-muted: var(--ui-color-neutral-600);
+    --ui-text-highlighted: var(--ui-color-neutral-900);
+    --ui-border: var(--ui-color-neutral-300);
+    --ui-border-accented: var(--ui-color-neutral-400);
+    --ui-error: var(--ui-color-error-700);
+    border: 0 !important;
+    padding: 0 !important;
+    color: var(--ui-text);
+    background: #fff;
+  }
+}

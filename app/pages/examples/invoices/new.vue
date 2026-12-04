@@ -17,6 +17,11 @@ definePageMeta({ layout: 'dashboard' })
 useSeoMeta({ title: 'New invoice example' })
 
 const toast = useToast()
+const route = useRoute()
+const { invoices, create } = useExampleInvoices()
+
+// Duplicate: /examples/invoices/new?from=INV-0004 starts from that invoice's party and lines.
+const source = invoices.value.find(i => i.id === route.query.from)
 
 // Row fields are optional in the state (a new row starts empty), so the required
 // checks run on the whole row: Zod skips refinements on missing optional values.
@@ -58,14 +63,14 @@ function emptyRow(): InvoiceRow {
 // their private fields); the rows array is reactive so line edits update totals.
 function initialState() {
   return {
-    party: undefined as string | undefined,
-    address: '',
+    party: source ? invoiceParties.find(p => p.label === source.partyName)?.value : undefined as string | undefined,
+    address: source?.address ?? '',
     date: today(getLocalTimeZone()) as CalendarDate | undefined,
-    paymentMode: 'Credit' as typeof paymentModes[number],
-    discountType: 'Percent' as typeof discountTypes[number],
-    discountValue: undefined as number | undefined,
-    rows: reactive([emptyRow()]) as InvoiceRow[],
-    remarks: ''
+    paymentMode: source?.paymentMode ?? 'Credit' as typeof paymentModes[number],
+    discountType: source?.discountType ?? 'Percent' as typeof discountTypes[number],
+    discountValue: source?.discountValue as number | undefined,
+    rows: reactive(source ? source.rows.map(r => ({ ...r, key: nextRowKey++ })) : [emptyRow()]) as InvoiceRow[],
+    remarks: source?.remarks ?? ''
   }
 }
 
@@ -138,20 +143,28 @@ function saveDraft() {
   form.value?.submit()
 }
 
-async function onSubmit(_event: FormSubmitEvent<Schema>) {
+// Saving opens the new invoice's page.
+async function onSubmit(event: FormSubmitEvent<Schema>) {
   saving.value = saveMode
   await new Promise(resolve => setTimeout(resolve, 1000))
-  const total = formatCurrency(totals.value.total, 'NPR')
+  const invoice = create({
+    status: saveMode === 'issue' ? 'Issued' : 'Draft',
+    partyName: parties.value.find(p => p.value === event.data.party)?.label ?? '',
+    address: event.data.address,
+    date: event.data.date.toString(),
+    paymentMode: event.data.paymentMode,
+    discountType: event.data.discountType,
+    discountValue: event.data.discountValue,
+    rows: state.rows.map(r => ({ ...r })),
+    remarks: event.data.remarks
+  })
   toast.add({
     title: saveMode === 'issue' ? 'Invoice issued' : 'Draft saved',
-    description: `${parties.value.find(p => p.value === state.party)?.label} · ${total}`,
+    description: `${invoice.id} · ${invoice.partyName} · ${formatCurrency(totals.value.total, 'NPR')}`,
     color: 'success',
     icon: 'i-lucide-check-circle'
   })
-  saving.value = undefined
-  saveMode = 'issue'
-  Object.assign(state, initialState())
-  form.value?.clear()
+  await navigateTo(`/examples/invoices/${invoice.id}`)
 }
 
 // ⌘↵ issues the invoice from any field, per the Keyboard First guideline.
@@ -512,7 +525,7 @@ defineShortcuts({
             @click="saveDraft"
           />
           <UButton
-            to="/examples"
+            :to="source ? `/examples/invoices/${source.id}` : '/examples'"
             label="Cancel"
             color="neutral"
             variant="ghost"

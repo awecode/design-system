@@ -26,6 +26,12 @@ const examples = [
     icon: 'i-lucide-file-text'
   },
   {
+    to: '/examples/invoices/INV-0004',
+    label: 'Invoice',
+    description: 'Read-only invoice that prints cleanly, with payments, balance due, void with a reason, and duplicate.',
+    icon: 'i-lucide-receipt-text'
+  },
+  {
     to: '/examples/payment',
     label: 'Payment',
     description: 'Payment form with card details, validation, and billing address.',
