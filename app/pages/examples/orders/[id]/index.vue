@@ -64,6 +64,12 @@ const timelineStep = computed(() => {
   if (s === 'Cancelled') return 1
   return Math.max(0, ['Pending', 'Processing', 'Shipped', 'Delivered'].indexOf(s))
 })
+// Reached steps keep the plain circle and only color the icon, so the timeline doesn't compete for attention.
+// The colored line between steps still shows progress.
+const doneIndicator = {
+  primary: 'group-data-[state=completed]:bg-elevated group-data-[state=active]:bg-elevated group-data-[state=completed]:text-primary group-data-[state=active]:text-primary',
+  neutral: 'group-data-[state=completed]:bg-elevated group-data-[state=active]:bg-elevated group-data-[state=completed]:text-highlighted group-data-[state=active]:text-highlighted'
+}
 
 async function copy(text: string, label: string) {
   await navigator.clipboard.writeText(text)
@@ -245,6 +251,7 @@ defineShortcuts({
               :items="timeline"
               :default-value="timelineStep"
               :color="order.status === 'Cancelled' ? 'neutral' : 'primary'"
+              :ui="{ indicator: order.status === 'Cancelled' ? doneIndicator.neutral : doneIndicator.primary }"
               size="xs"
             />
           </section>
