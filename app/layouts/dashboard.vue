@@ -3,7 +3,7 @@ import type { CommandPaletteGroup, CommandPaletteItem, NavigationMenuItem } from
 import { orderStatusMeta } from '~/composables/useExampleOrders'
 import { invoiceAmounts } from '~/composables/useExampleInvoices'
 
-// Only Dashboard, Orders, Invoices and Settings are built. The rest show what a full app sidebar looks like.
+// Only Dashboard, Orders, Invoices, Settings and the Import wizard are built. The rest show what a full app sidebar looks like.
 // Main menu: the app's pages, then other examples. Groups get a separator.
 const mainItems: NavigationMenuItem[][] = [[
   { label: 'Dashboard', icon: 'i-lucide-layout-dashboard', to: '/examples/overview', tooltip: { text: 'Dashboard', kbds: ['G', 'D'] } },
@@ -12,9 +12,9 @@ const mainItems: NavigationMenuItem[][] = [[
   { label: 'Customers', icon: 'i-lucide-users', disabled: true },
   { label: 'Products', icon: 'i-lucide-package', disabled: true }
 ], [
-  // Examples that are not built yet, then a link out of the example app.
+  // Pages outside the store's own menu, then a link out of the example app. Unbuilt ones are disabled.
   { label: 'Other examples', type: 'label' },
-  { label: 'Import wizard', icon: 'i-lucide-file-up', disabled: true },
+  { label: 'Import wizard', icon: 'i-lucide-file-up', to: '/examples/import' },
   { label: 'Sign-in', icon: 'i-lucide-log-in', disabled: true },
   { label: 'Error pages', icon: 'i-lucide-triangle-alert', disabled: true },
   { label: 'All examples', icon: 'i-lucide-arrow-left', to: '/examples' }
@@ -32,7 +32,8 @@ const searchGroups = computed<CommandPaletteGroup<CommandPaletteItem>[]>(() => [
   label: 'Actions',
   items: [
     { label: 'Create order', icon: 'i-lucide-plus', kbds: ['C'], to: '/examples/orders/new' },
-    { label: 'Create invoice', icon: 'i-lucide-plus', to: '/examples/invoices/new' }
+    { label: 'Create invoice', icon: 'i-lucide-plus', to: '/examples/invoices/new' },
+    { label: 'Import products', icon: 'i-lucide-file-up', to: '/examples/import' }
   ]
 }, {
   id: 'navigation',

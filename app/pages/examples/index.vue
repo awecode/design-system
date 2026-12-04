@@ -50,6 +50,12 @@ const examples = [
     icon: 'i-lucide-settings'
   },
   {
+    to: '/examples/import',
+    label: 'Import wizard',
+    description: 'Product import in steps: upload a CSV, match columns, fix or skip rows with errors, and download skipped rows.',
+    icon: 'i-lucide-file-up'
+  },
+  {
     to: '/examples/payment',
     label: 'Payment',
     description: 'Payment form with card details, validation, and billing address.',
