@@ -58,7 +58,7 @@ const examples = [
   {
     to: '/examples/auth/sign-in',
     label: 'Sign-in pages',
-    description: 'Sign in, sign up, forgot and reset password, Google, and a 6-digit email code.',
+    description: 'Passwordless sign-in and sign-up with an email link or code, Google, Apple, and a password with reset.',
     icon: 'i-lucide-log-in'
   },
   {

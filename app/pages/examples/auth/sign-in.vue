@@ -5,61 +5,126 @@ import { z } from 'zod'
 definePageMeta({ layout: 'auth' })
 useSeoMeta({ title: 'Sign in example' })
 
-const fields: AuthFormField[] = [
-  { name: 'email', type: 'email', label: 'Email', autocomplete: 'username', autofocus: true, required: true },
-  { name: 'password', type: 'password', label: 'Password', autocomplete: 'current-password', required: true },
-  { name: 'remember', type: 'checkbox', label: 'Keep me signed in' }
-]
+const toast = useToast()
+const { members } = useExampleSettings()
 
-const providers: ButtonProps[] = [
-  { label: 'Continue with Google', icon: 'i-simple-icons-google', color: 'neutral', variant: 'outline', block: true, to: '/examples/overview' },
-  { label: 'Email me a sign-in code', icon: 'i-lucide-mail', color: 'neutral', variant: 'outline', block: true, to: '/examples/auth/code' }
-]
-
-const schema = z.object({
-  email: z.email('Enter a valid email address'),
-  password: z.string().min(1, 'Enter your password'),
-  remember: z.boolean().optional()
-})
-type Schema = z.output<typeof schema>
-
-// Demo: any email and password sign in, except the password "wrong", which shows the error.
-// The error never says which of the two was wrong.
+// One page for signing in and signing up. Email is passwordless first: it sends a link and a code.
+// A password is one click away, and a new email gets an account, then a name.
+type Step = 'email' | 'password' | 'sent' | 'welcome'
+const step = ref<Step>('email')
+const email = ref('')
 const error = ref('')
 const loading = ref(false)
 
-async function onSubmit(event: FormSubmitEvent<Schema>) {
+const providers: ButtonProps[] = [
+  { label: 'Continue with Google', icon: 'i-simple-icons-google', color: 'neutral', variant: 'outline', block: true, to: '/examples/overview' },
+  { label: 'Continue with Apple', icon: 'i-simple-icons-apple', color: 'neutral', variant: 'outline', block: true, to: '/examples/overview' }
+]
+
+const emailField: AuthFormField = { name: 'email', type: 'email', label: 'Email', placeholder: 'you@example.com', autocomplete: 'username', autofocus: true, required: true }
+
+const emailFields: AuthFormField[] = [
+  { ...emailField, help: 'We\'ll email you a link and a code to sign in, or to create your account.' }
+]
+const passwordFields: AuthFormField[] = [
+  emailField,
+  { name: 'password', type: 'password', label: 'Password', autocomplete: 'current-password', required: true }
+]
+
+const emailSchema = z.object({ email: z.email('Enter a valid email address') })
+const passwordSchema = emailSchema.extend({ password: z.string('Enter your password').min(1, 'Enter your password') })
+
+function wait() {
+  return new Promise(resolve => setTimeout(resolve, 800))
+}
+
+function usePassword(value: boolean) {
+  error.value = ''
+  step.value = value ? 'password' : 'email'
+  if (value) nextTick(() => document.querySelector<HTMLInputElement>('input[name="password"]')?.focus())
+}
+
+// Demo: any password signs in, except "wrong". The error never says which of the two was wrong.
+async function onSubmit(event: FormSubmitEvent<{ email: string, password?: string }>) {
   error.value = ''
   loading.value = true
-  await new Promise(resolve => setTimeout(resolve, 800))
+  await wait()
   loading.value = false
-  if (event.data.password === 'wrong') {
-    error.value = 'That email and password don\'t match. Try again or reset your password.'
+  if (step.value === 'email') {
+    email.value = event.data.email
+    step.value = 'sent'
+  } else if (event.data.password === 'wrong') {
+    error.value = 'That email and password don\'t match. Try again, or email yourself a sign-in link.'
+  } else {
+    await navigateTo('/examples/overview')
+  }
+}
+
+const codeFields: AuthFormField[] = [
+  { name: 'code', type: 'otp', label: 'Code', length: 6, required: true }
+]
+const codeSchema = z.object({ code: z.array(z.number()).refine(v => v.length === 6, 'Enter all 6 digits') })
+
+// Demo: any code works, except 000000.
+async function verify(event: FormSubmitEvent<z.output<typeof codeSchema>>) {
+  error.value = ''
+  loading.value = true
+  await wait()
+  loading.value = false
+  if (event.data.code.join('') === '000000') {
+    error.value = 'That code is wrong or has expired. Check the latest email, or send a new one.'
     return
   }
+  await signedIn()
+}
+
+// Demo: team members from the settings example have accounts. Any other email is new.
+async function signedIn() {
+  const known = members.value.some(m => m.email === email.value.toLowerCase() && !m.pending)
+  if (known) return navigateTo('/examples/overview')
+  error.value = ''
+  step.value = 'welcome'
+}
+
+function resend() {
+  toast.add({ title: 'New link and code sent', description: email.value, color: 'success', icon: 'i-lucide-check-circle' })
+}
+
+function startOver() {
+  error.value = ''
+  step.value = 'email'
+}
+
+const nameFields: AuthFormField[] = [
+  { name: 'name', type: 'text', label: 'Full name', autocomplete: 'name', autofocus: true, required: true }
+]
+const nameSchema = z.object({ name: z.string().trim().min(1, 'Enter your name') })
+
+async function finish(event: FormSubmitEvent<z.output<typeof nameSchema>>) {
+  loading.value = true
+  await wait()
+  loading.value = false
+  toast.add({ title: `Welcome, ${event.data.name.split(' ')[0]}`, color: 'success', icon: 'i-lucide-check-circle' })
   await navigateTo('/examples/overview')
 }
 </script>
 
 <template>
+  <!-- No validation on blur: an error appearing as focus leaves would shift the link below mid-click. -->
   <UAuthForm
+    v-if="step === 'email' || step === 'password'"
     title="Sign in to Acme Store"
-    :fields="fields"
+    :fields="step === 'password' ? passwordFields : emailFields"
     :providers="providers"
     separator="or"
-    :schema="schema"
-    :submit="{ label: loading ? 'Signing in...' : 'Sign in', block: true }"
+    :schema="step === 'password' ? passwordSchema : emailSchema"
+    :submit="step === 'password'
+      ? { label: loading ? 'Signing in...' : 'Sign in', block: true }
+      : { label: loading ? 'Sending...' : 'Email me a sign-in link', block: true }"
     :loading="loading"
+    :validate-on="['input']"
     @submit="onSubmit"
   >
-    <template #description>
-      New here?
-      <ULink
-        to="/examples/auth/sign-up"
-        class="text-primary font-medium hover:underline"
-      >Create an account</ULink>
-    </template>
-
     <template #password-hint>
       <ULink
         to="/examples/auth/forgot-password"
@@ -79,7 +144,94 @@ async function onSubmit(event: FormSubmitEvent<Schema>) {
     </template>
 
     <template #footer>
-      Demo: any email and password work. Use the password <code class="text-default">wrong</code> to see the error.
+      <div class="flex flex-col gap-1">
+        <ULink
+          as="button"
+          class="text-primary font-medium hover:underline"
+          @click="usePassword(step !== 'password')"
+        >
+          {{ step === 'password' ? 'Email me a sign-in link instead' : 'Sign in with a password' }}
+        </ULink>
+        <span v-if="step === 'password'">Demo: any password works. Use <code class="text-default">wrong</code> to see the error.</span>
+        <span v-else>Demo: sita@acme.com.np has an account. Any other email creates one.</span>
+      </div>
     </template>
   </UAuthForm>
+
+  <UAuthForm
+    v-else-if="step === 'sent'"
+    title="Check your email"
+    :fields="codeFields"
+    :schema="codeSchema"
+    :submit="{ label: loading ? 'Checking...' : 'Continue', block: true }"
+    :loading="loading"
+    @submit="verify"
+  >
+    <template #description>
+      We sent a sign-in link and code to <span class="text-highlighted">{{ email }}</span>.
+      Open the link, or enter the code here. Both work for 10 minutes.
+    </template>
+
+    <template #code-field="{ state }">
+      <!-- Replaces the default input only to make it numeric, so phones show the number pad. -->
+      <UPinInput
+        id="code"
+        v-model="state.code"
+        type="number"
+        :length="6"
+        otp
+        autofocus
+      />
+    </template>
+
+    <template #validation>
+      <UAlert
+        v-if="error"
+        :description="error"
+        icon="i-lucide-circle-alert"
+        color="error"
+        variant="outline"
+        role="alert"
+      />
+    </template>
+
+    <template #footer>
+      <div class="flex flex-col gap-1">
+        <span>
+          Didn't get it?
+          <ULink
+            as="button"
+            class="text-primary font-medium hover:underline"
+            @click="resend"
+          >Send it again</ULink>
+          or
+          <ULink
+            as="button"
+            class="text-primary font-medium hover:underline"
+            @click="startOver"
+          >use a different email</ULink>.
+        </span>
+        <span>
+          Demo: any code works, except 000000.
+          <!-- Stands in for the link in the email. -->
+          <ULink
+            as="button"
+            class="text-primary font-medium hover:underline"
+            @click="signedIn"
+          >Open the sign-in link</ULink>
+        </span>
+      </div>
+    </template>
+  </UAuthForm>
+
+  <UAuthForm
+    v-else
+    title="Welcome to Acme Store"
+    description="Your account is ready. What should we call you?"
+    :fields="nameFields"
+    :schema="nameSchema"
+    :submit="{ label: loading ? 'Saving...' : 'Continue', block: true }"
+    :loading="loading"
+    @submit="finish"
+  />
 </template>
