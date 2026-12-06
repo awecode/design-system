@@ -24,7 +24,7 @@ const pages = [
     key: '404',
     label: '404',
     title: 'Page not found',
-    message: 'This page doesn\'t exist, or it was moved or deleted. Check the address, or go back to the dashboard.'
+    message: 'This page doesn\'t exist, or it was moved or deleted. Search for what you were looking for, or go back to the dashboard.'
   },
   {
     key: '403',
@@ -54,6 +54,12 @@ const pages = [
     retry: 'Maintenance isn\'t finished yet. Try again after 2:00 PM.'
   }
 ]
+
+// Demo: an old link to the unbuilt Customers page. The real app reads route.path.
+// The 404 search starts with the last segment's words, so a renamed or deleted record finds its neighbours.
+const missingPath = '/examples/customers/olivia-martin'
+const searchTerm = ref(missingPath.split('/').filter(Boolean).pop()!.replace(/[-_+]+/g, ' '))
+const { groups } = useExampleSearch()
 
 // The route's validate guarantees a match.
 const page = computed(() => pages.find(p => p.key === route.params.type)!)
@@ -107,14 +113,24 @@ const actions = computed<ButtonProps[]>(() => {
     <UError
       :error="{ statusMessage: page.title, message: page.message }"
       class="flex-1 min-h-0 py-12"
-      :ui="{ message: 'max-w-xl' }"
+      :ui="{ message: 'max-w-xl', links: 'w-full' }"
     >
       <template #statusCode>
         {{ page.label }}
       </template>
 
       <template
-        v-if="page.key === '500'"
+        v-if="page.key === '404'"
+        #message
+      >
+        {{ page.message }}
+        <span class="mt-3 block text-sm">
+          Address: <code class="text-default break-all">{{ missingPath }}</code>
+        </span>
+      </template>
+
+      <template
+        v-else-if="page.key === '500'"
         #message
       >
         {{ page.message }}
@@ -132,13 +148,28 @@ const actions = computed<ButtonProps[]>(() => {
       </template>
 
       <template #links>
-        <div class="flex flex-wrap items-center justify-center gap-3">
-          <UButton
-            v-for="action in actions"
-            :key="action.label"
-            size="lg"
-            v-bind="action"
-          />
+        <div class="w-full flex flex-col items-center gap-6">
+          <template v-if="page.key === '404'">
+            <label
+              for="not-found-search"
+              class="sr-only"
+            >Search</label>
+            <UCommandPalette
+              v-model:search-term="searchTerm"
+              :groups="groups"
+              :input="{ id: 'not-found-search' }"
+              placeholder="Search pages, orders and invoices..."
+              class="w-full max-w-xl max-h-80 text-left border border-default rounded-lg"
+            />
+          </template>
+          <div class="flex flex-wrap items-center justify-center gap-3">
+            <UButton
+              v-for="action in actions"
+              :key="action.label"
+              size="lg"
+              v-bind="action"
+            />
+          </div>
         </div>
       </template>
     </UError>

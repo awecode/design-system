@@ -1,7 +1,5 @@
 <script setup lang="ts">
-import type { CommandPaletteGroup, CommandPaletteItem, NavigationMenuItem } from '@nuxt/ui'
-import { orderStatusMeta } from '~/composables/useExampleOrders'
-import { invoiceAmounts } from '~/composables/useExampleInvoices'
+import type { NavigationMenuItem } from '@nuxt/ui'
 
 // Only Dashboard, Orders, Invoices, Settings, the Import wizard, Sign-in and Error pages are built. The rest show what a full app sidebar looks like.
 // Main menu: the app's pages, then other examples. Groups get a separator.
@@ -24,46 +22,8 @@ const settingsItems: NavigationMenuItem[] = [
   { label: 'Settings', icon: 'i-lucide-settings', to: '/examples/settings', tooltip: { text: 'Settings', kbds: ['G', 'S'] } }
 ]
 
-// Command menu (⌘K): actions first, then navigation, then records.
-const { orders } = useExampleOrders()
-const { invoices } = useExampleInvoices()
-const searchGroups = computed<CommandPaletteGroup<CommandPaletteItem>[]>(() => [{
-  id: 'actions',
-  label: 'Actions',
-  items: [
-    { label: 'Create order', icon: 'i-lucide-plus', kbds: ['C'], to: '/examples/orders/new' },
-    { label: 'Create invoice', icon: 'i-lucide-plus', to: '/examples/invoices/new' },
-    { label: 'Import products', icon: 'i-lucide-file-up', to: '/examples/import' }
-  ]
-}, {
-  id: 'navigation',
-  label: 'Go to',
-  items: [
-    { label: 'Dashboard', icon: 'i-lucide-layout-dashboard', kbds: ['G', 'D'], to: '/examples/overview' },
-    { label: 'Orders', icon: 'i-lucide-shopping-cart', kbds: ['G', 'O'], to: '/examples/orders' },
-    { label: 'Invoices', icon: 'i-lucide-file-text', kbds: ['G', 'I'], to: '/examples/invoices' },
-    { label: 'Settings', icon: 'i-lucide-settings', kbds: ['G', 'S'], to: '/examples/settings' },
-    { label: 'Back to examples', icon: 'i-lucide-arrow-left', to: '/examples' }
-  ]
-}, {
-  id: 'orders',
-  label: 'Orders',
-  items: orders.value.map(o => ({
-    label: `${o.id} ${o.customer}`,
-    suffix: formatCurrency(o.total),
-    icon: orderStatusMeta[o.status].icon,
-    to: `/examples/orders/${o.id}`
-  }))
-}, {
-  id: 'invoices',
-  label: 'Invoices',
-  items: invoices.value.map(i => ({
-    label: `${i.id} ${i.partyName}`,
-    suffix: formatCurrency(invoiceAmounts(i).total, 'NPR'),
-    icon: 'i-lucide-file-text',
-    to: `/examples/invoices/${i.id}`
-  }))
-}])
+// Command menu (⌘K).
+const { groups: searchGroups } = useExampleSearch()
 
 defineShortcuts({
   'g-d': () => navigateTo('/examples/overview'),

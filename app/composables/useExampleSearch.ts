@@ -1,0 +1,50 @@
+import type { CommandPaletteGroup, CommandPaletteItem } from '@nuxt/ui'
+import { orderStatusMeta } from '~/composables/useExampleOrders'
+import { invoiceAmounts } from '~/composables/useExampleInvoices'
+
+// Command menu groups: actions first, then navigation, then records.
+// Shared by the dashboard's ⌘K menu and the 404 page's search.
+export function useExampleSearch() {
+  const { orders } = useExampleOrders()
+  const { invoices } = useExampleInvoices()
+
+  const groups = computed<CommandPaletteGroup<CommandPaletteItem>[]>(() => [{
+    id: 'actions',
+    label: 'Actions',
+    items: [
+      { label: 'Create order', icon: 'i-lucide-plus', kbds: ['C'], to: '/examples/orders/new' },
+      { label: 'Create invoice', icon: 'i-lucide-plus', to: '/examples/invoices/new' },
+      { label: 'Import products', icon: 'i-lucide-file-up', to: '/examples/import' }
+    ]
+  }, {
+    id: 'navigation',
+    label: 'Go to',
+    items: [
+      { label: 'Dashboard', icon: 'i-lucide-layout-dashboard', kbds: ['G', 'D'], to: '/examples/overview' },
+      { label: 'Orders', icon: 'i-lucide-shopping-cart', kbds: ['G', 'O'], to: '/examples/orders' },
+      { label: 'Invoices', icon: 'i-lucide-file-text', kbds: ['G', 'I'], to: '/examples/invoices' },
+      { label: 'Settings', icon: 'i-lucide-settings', kbds: ['G', 'S'], to: '/examples/settings' },
+      { label: 'Back to examples', icon: 'i-lucide-arrow-left', to: '/examples' }
+    ]
+  }, {
+    id: 'orders',
+    label: 'Orders',
+    items: orders.value.map(o => ({
+      label: `${o.id} ${o.customer}`,
+      suffix: formatCurrency(o.total),
+      icon: orderStatusMeta[o.status].icon,
+      to: `/examples/orders/${o.id}`
+    }))
+  }, {
+    id: 'invoices',
+    label: 'Invoices',
+    items: invoices.value.map(i => ({
+      label: `${i.id} ${i.partyName}`,
+      suffix: formatCurrency(invoiceAmounts(i).total, 'NPR'),
+      icon: 'i-lucide-file-text',
+      to: `/examples/invoices/${i.id}`
+    }))
+  }])
+
+  return { groups }
+}
