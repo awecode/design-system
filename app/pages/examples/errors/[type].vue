@@ -1,0 +1,170 @@
+<script setup lang="ts">
+import type { ButtonProps } from '@nuxt/ui'
+import { useClipboard } from '@vueuse/core'
+
+// Demo of full-page error states. Each one says what happened, whether it is the person's fault,
+// and what they can do next. The real app would render these from error.vue.
+definePageMeta({
+  layout: false,
+  validate: route => ['404', '403', '500', 'offline', 'maintenance'].includes(String(route.params.type))
+})
+
+const route = useRoute()
+const router = useRouter()
+const toast = useToast()
+const { copy } = useClipboard()
+
+const reference = 'ERR-7F3K2'
+const retrying = ref(false)
+const accessRequested = ref(false)
+
+// `retry` is what Try again says in this demo, where retrying always fails.
+const pages = [
+  {
+    key: '404',
+    label: '404',
+    title: 'Page not found',
+    message: 'This page doesn\'t exist, or it was moved or deleted. Check the address, or go back to the dashboard.'
+  },
+  {
+    key: '403',
+    label: '403',
+    title: 'You don\'t have access to this page',
+    message: 'You\'re signed in as gita@acme.com.np, a Member. Ask an owner or admin to give you access.'
+  },
+  {
+    key: '500',
+    label: '500',
+    title: 'Something went wrong',
+    message: 'We couldn\'t load this page. It\'s not something you did. Try again in a moment, and if it keeps happening, contact support with the reference below.',
+    retry: 'Still not working. We\'ve been notified and are looking into it.'
+  },
+  {
+    key: 'offline',
+    label: 'Offline',
+    title: 'You\'re offline',
+    message: 'Check your Wi-Fi or mobile data, then try again. Anything you already saved is safe.',
+    retry: 'Still offline. Check your connection and try again.'
+  },
+  {
+    key: 'maintenance',
+    label: 'Maintenance',
+    title: 'We\'ll be back soon',
+    message: 'Acme Store is down for scheduled maintenance. We expect to be back by 2:00 PM Nepal time. Your data is safe.',
+    retry: 'Maintenance isn\'t finished yet. Try again after 2:00 PM.'
+  }
+]
+
+// The route's validate guarantees a match.
+const page = computed(() => pages.find(p => p.key === route.params.type)!)
+
+useSeoMeta({ title: () => `${page.value.title} example` })
+
+async function retry() {
+  retrying.value = true
+  await new Promise(resolve => setTimeout(resolve, 800))
+  retrying.value = false
+  toast.add({ title: page.value.retry, color: 'neutral', icon: 'i-lucide-info' })
+}
+
+async function requestAccess() {
+  retrying.value = true
+  await new Promise(resolve => setTimeout(resolve, 800))
+  retrying.value = false
+  accessRequested.value = true
+  toast.add({ title: 'Access requested', description: 'Sita Sharma (Owner) will get an email.', color: 'success', icon: 'i-lucide-check-circle' })
+}
+
+function copyReference() {
+  copy(reference)
+  toast.add({ title: 'Reference copied', color: 'success', icon: 'i-lucide-check-circle' })
+}
+
+const actions = computed<ButtonProps[]>(() => {
+  const dashboard: ButtonProps = { label: 'Go to dashboard', to: '/examples/overview' }
+  const tryAgain: ButtonProps = { label: retrying.value ? 'Trying again...' : 'Try again', loading: retrying.value, onClick: retry }
+
+  switch (page.value.key) {
+    case '404':
+      return [dashboard, { label: 'Go back', color: 'neutral', variant: 'outline', onClick: () => router.back() }]
+    case '403':
+      return [
+        accessRequested.value
+          ? { label: 'Access requested', icon: 'i-lucide-check', disabled: true }
+          : { label: retrying.value ? 'Requesting...' : 'Request access', loading: retrying.value, onClick: requestAccess },
+        { label: 'Switch account', color: 'neutral', variant: 'outline', to: '/examples/auth/sign-in' }
+      ]
+    case '500':
+      return [tryAgain, { label: 'Contact support', color: 'neutral', variant: 'outline', to: `mailto:support@acme.com.np?subject=Error ${reference}` }]
+    default:
+      return [tryAgain]
+  }
+})
+</script>
+
+<template>
+  <div class="min-h-svh flex flex-col px-4">
+    <UError
+      :error="{ statusMessage: page.title, message: page.message }"
+      class="flex-1 min-h-0 py-12"
+      :ui="{ message: 'max-w-xl' }"
+    >
+      <template #statusCode>
+        {{ page.label }}
+      </template>
+
+      <template
+        v-if="page.key === '500'"
+        #message
+      >
+        {{ page.message }}
+        <span class="mt-3 flex items-center justify-center gap-1 text-sm">
+          Reference: <code class="text-default">{{ reference }}</code>
+          <UButton
+            icon="i-lucide-copy"
+            color="neutral"
+            variant="ghost"
+            size="xs"
+            aria-label="Copy reference"
+            @click="copyReference"
+          />
+        </span>
+      </template>
+
+      <template #links>
+        <div class="flex flex-wrap items-center justify-center gap-3">
+          <UButton
+            v-for="action in actions"
+            :key="action.label"
+            size="lg"
+            v-bind="action"
+          />
+        </div>
+      </template>
+    </UError>
+
+    <!-- Demo only: moves between the error states. -->
+    <nav
+      aria-label="Error page examples"
+      class="py-6 flex flex-col items-center gap-3 text-sm"
+    >
+      <div class="flex flex-wrap justify-center gap-x-4 gap-y-2">
+        <ULink
+          v-for="item in pages"
+          :key="item.key"
+          :to="`/examples/errors/${item.key}`"
+          :aria-current="item.key === page.key ? 'page' : undefined"
+          :class="item.key === page.key ? 'text-highlighted font-medium' : 'text-muted hover:text-default'"
+        >
+          {{ item.label }}
+        </ULink>
+      </div>
+      <ULink
+        to="/examples"
+        class="text-muted hover:text-default"
+      >
+        All examples
+      </ULink>
+    </nav>
+  </div>
+</template>

@@ -62,6 +62,12 @@ const examples = [
     icon: 'i-lucide-log-in'
   },
   {
+    to: '/examples/errors/404',
+    label: 'Error pages',
+    description: 'Full-page 404, 403, 500, offline, and maintenance states that say what happened and what to do next.',
+    icon: 'i-lucide-triangle-alert'
+  },
+  {
     to: '/examples/payment',
     label: 'Payment',
     description: 'Payment form with card details, validation, and billing address.',
