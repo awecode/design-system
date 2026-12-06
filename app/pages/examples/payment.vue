@@ -7,7 +7,7 @@ useSeoMeta({ title: 'Payment example' })
     <UButton
       to="/examples"
       icon="i-lucide-arrow-left"
-      label="Back to examples"
+      label="All examples"
       color="neutral"
       variant="ghost"
     />

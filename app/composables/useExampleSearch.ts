@@ -24,7 +24,7 @@ export function useExampleSearch() {
       { label: 'Orders', icon: 'i-lucide-shopping-cart', kbds: ['G', 'O'], to: '/examples/orders' },
       { label: 'Invoices', icon: 'i-lucide-file-text', kbds: ['G', 'I'], to: '/examples/invoices' },
       { label: 'Settings', icon: 'i-lucide-settings', kbds: ['G', 'S'], to: '/examples/settings' },
-      { label: 'Back to examples', icon: 'i-lucide-arrow-left', to: '/examples' }
+      { label: 'All examples', icon: 'i-lucide-arrow-left', to: '/examples' }
     ]
   }, {
     id: 'orders',

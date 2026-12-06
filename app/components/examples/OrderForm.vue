@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import type { DropdownMenuItem, Form, FormSubmitEvent } from '@nuxt/ui'
-import { useEventListener } from '@vueuse/core'
 import { z } from 'zod'
 import { orderStatuses, orderStatusMeta, paymentMethods, paymentStatuses } from '~/composables/useExampleOrders'
 
@@ -93,28 +92,6 @@ async function onSubmit(event: FormSubmitEvent<Schema>) {
   router.push(`/examples/orders/${order.id}`)
 }
 
-// Leaving with unsaved changes asks first, both for in-app navigation and tab close.
-const leaveOpen = ref(false)
-let pendingRoute: string | undefined
-
-onBeforeRouteLeave((to) => {
-  if (!isDirty.value || pendingRoute === to.fullPath) return true
-  pendingRoute = to.fullPath
-  leaveOpen.value = true
-  return false
-})
-
-let discarding = false
-watch(leaveOpen, (open) => {
-  if (!open && !discarding) pendingRoute = undefined
-})
-
-function discardChanges() {
-  discarding = true
-  leaveOpen.value = false
-  if (pendingRoute) router.push(pendingRoute)
-}
-
 // ⌘↵ submits from any field, per the Keyboard First guideline.
 defineShortcuts({
   meta_enter: {
@@ -126,10 +103,6 @@ defineShortcuts({
 })
 
 const statusItems = orderStatuses.map(s => ({ label: s, value: s, icon: orderStatusMeta[s].icon }))
-
-useEventListener('beforeunload', (event: BeforeUnloadEvent) => {
-  if (isDirty.value) event.preventDefault()
-})
 </script>
 
 <template>
@@ -314,27 +287,8 @@ useEventListener('beforeunload', (event: BeforeUnloadEvent) => {
         </div>
       </UForm>
 
-      <UModal
-        v-model:open="leaveOpen"
-        title="Discard unsaved changes?"
-        description="You have changes that haven't been saved. If you leave now, they will be lost."
-      >
-        <template #footer>
-          <div class="flex justify-end gap-2 w-full">
-            <UButton
-              label="Keep editing"
-              color="neutral"
-              variant="ghost"
-              @click="leaveOpen = false"
-            />
-            <UButton
-              label="Discard changes"
-              color="error"
-              @click="discardChanges"
-            />
-          </div>
-        </template>
-      </UModal>
+      <!-- Leaving with unsaved changes asks first, both for in-app navigation and tab close. -->
+      <ExamplesUnsavedChangesModal :dirty="isDirty" />
     </template>
   </UDashboardPanel>
 </template>
