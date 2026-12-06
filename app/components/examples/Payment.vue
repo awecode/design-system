@@ -169,6 +169,7 @@ const state = reactive<Partial<Schema>>({
           label="Cancel"
           color="neutral"
           variant="outline"
+          to="/examples"
         />
       </div>
     </UForm>
