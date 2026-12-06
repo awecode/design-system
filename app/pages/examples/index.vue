@@ -74,6 +74,16 @@ const examples = [
     icon: 'i-lucide-credit-card'
   }
 ]
+
+// Nuxt UI's own references, after ours. Templates are the ones closest to business apps.
+const nuxtUi = [
+  { to: 'https://ui.nuxt.com/docs/components', label: 'Components', description: 'Every Nuxt UI component with props, slots, and live examples.', icon: 'i-lucide-component' },
+  { to: 'https://dashboard-template.nuxt.dev', label: 'Dashboard template', description: 'Multi-column admin layout with a sidebar, panels, and a command menu.', icon: 'i-lucide-layout-dashboard' },
+  { to: 'https://saas-template.nuxt.dev', label: 'SaaS template', description: 'Landing, pricing, docs, and blog pages with sign-in and sign-up.', icon: 'i-lucide-rocket' },
+  { to: 'https://chat-template.nuxt.dev', label: 'Chat template', description: 'AI chat with streaming replies, built on the Vercel AI SDK.', icon: 'i-lucide-message-circle' },
+  { to: 'https://editor-template.nuxt.dev', label: 'Editor template', description: 'Rich text editor with Markdown, HTML, and JSON output.', icon: 'i-lucide-pen-line' },
+  { to: 'https://calendar-template.nuxt.dev', label: 'Calendar template', description: 'Day, week, and month views with drag and drop.', icon: 'i-lucide-calendar' }
+]
 </script>
 
 <template>
@@ -104,6 +114,39 @@ const examples = [
           </p>
           <p class="text-xs text-toned mt-1">
             {{ example.description }}
+          </p>
+        </NuxtLink>
+      </div>
+
+      <h2 class="mt-12 text-xl font-bold">
+        From Nuxt UI
+      </h2>
+      <p class="mt-1 mb-6 text-muted">
+        The component docs and official templates, with live demos. They open in a new tab.
+      </p>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <NuxtLink
+          v-for="item in nuxtUi"
+          :key="item.to"
+          :to="item.to"
+          target="_blank"
+          class="group rounded-lg border border-default bg-elevated p-4 transition-all duration-200 hover:border-primary hover:bg-muted hover:shadow-md"
+        >
+          <div class="flex items-start justify-between mb-2">
+            <UIcon
+              :name="item.icon"
+              class="size-5 text-muted group-hover:text-primary transition-colors"
+            />
+            <UIcon
+              name="i-lucide-external-link"
+              class="size-4 text-dimmed"
+            />
+          </div>
+          <p class="text-sm font-semibold">
+            {{ item.label }}<span class="sr-only"> (opens in a new tab)</span>
+          </p>
+          <p class="text-xs text-toned mt-1">
+            {{ item.description }}
           </p>
         </NuxtLink>
       </div>

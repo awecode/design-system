@@ -2,8 +2,7 @@
 const navLinks = [
   { label: 'Guidelines', to: '/guidelines' },
   { label: 'Examples', to: '/examples' },
-  { label: 'Configuration', to: '/config' },
-  { label: 'Components', to: 'https://ui.nuxt.com/docs/components', target: '_blank' }
+  { label: 'Configuration', to: '/config' }
 ]
 </script>
 
