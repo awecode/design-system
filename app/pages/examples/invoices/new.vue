@@ -321,100 +321,112 @@ defineShortcuts({
                 </tr>
               </thead>
               <tbody>
-                <tr
+                <!-- Each item takes two rows: its fields, then a full-width description, as on the printed invoice. -->
+                <template
                   v-for="(row, index) in state.rows"
                   :key="row.key"
-                  class="align-top"
                 >
-                  <td class="pb-3 pe-2">
-                    <UFormField :name="`rows.${index}.item`">
-                      <USelectMenu
-                        v-model="row.item"
-                        :items="invoiceProducts"
-                        value-key="value"
-                        placeholder="Select an item"
-                        :aria-label="`Item ${index + 1}`"
-                        class="w-full"
-                        @update:model-value="value => onItemChange(row, value as string)"
-                      />
-                    </UFormField>
-                    <UInput
-                      v-model="row.description"
-                      placeholder="Description"
-                      :aria-label="`Description for item ${index + 1}`"
-                      variant="ghost"
-                      size="sm"
-                      class="w-full mt-1"
-                    />
-                  </td>
-                  <td class="pb-3 pe-2">
-                    <UFormField
-                      :name="`rows.${index}.quantity`"
-                      :help="row.unit"
+                  <tr class="align-top">
+                    <td class="pb-2 pe-2">
+                      <UFormField :name="`rows.${index}.item`">
+                        <USelectMenu
+                          v-model="row.item"
+                          :items="invoiceProducts"
+                          value-key="value"
+                          placeholder="Select an item"
+                          :aria-label="`Item ${index + 1}`"
+                          class="w-full"
+                          @update:model-value="value => onItemChange(row, value as string)"
+                        />
+                      </UFormField>
+                    </td>
+                    <td class="pb-2 pe-2">
+                      <UFormField
+                        :name="`rows.${index}.quantity`"
+                        :help="row.unit"
+                      >
+                        <UInputNumber
+                          v-model="row.quantity"
+                          :min="0"
+                          :increment="false"
+                          :decrement="false"
+                          :aria-label="`Quantity for item ${index + 1}`"
+                          class="w-full"
+                        />
+                      </UFormField>
+                    </td>
+                    <td class="pb-2 pe-2">
+                      <UFormField :name="`rows.${index}.rate`">
+                        <UInputNumber
+                          v-model="row.rate"
+                          :min="0"
+                          :increment="false"
+                          :decrement="false"
+                          :format-options="{ minimumFractionDigits: 2, maximumFractionDigits: 2 }"
+                          :aria-label="`Rate for item ${index + 1}`"
+                          class="w-full"
+                        />
+                      </UFormField>
+                    </td>
+                    <td class="pb-2 pe-2">
+                      <UFormField :name="`rows.${index}.discount`">
+                        <UInputNumber
+                          v-model="row.discount"
+                          :min="0"
+                          :max="100"
+                          :increment="false"
+                          :decrement="false"
+                          placeholder="0"
+                          :aria-label="`Discount for item ${index + 1}`"
+                          class="w-full"
+                        />
+                      </UFormField>
+                    </td>
+                    <td
+                      class="pb-2 pe-2"
                     >
-                      <UInputNumber
-                        v-model="row.quantity"
-                        :min="0"
-                        :increment="false"
-                        :decrement="false"
-                        :aria-label="`Quantity for item ${index + 1}`"
+                      <USelect
+                        v-model="row.tax"
+                        :items="[...rowTaxes]"
+                        :aria-label="`Tax for item ${index + 1}`"
                         class="w-full"
                       />
-                    </UFormField>
-                  </td>
-                  <td class="pb-3 pe-2">
-                    <UFormField :name="`rows.${index}.rate`">
-                      <UInputNumber
-                        v-model="row.rate"
-                        :min="0"
-                        :increment="false"
-                        :decrement="false"
-                        :format-options="{ minimumFractionDigits: 2, maximumFractionDigits: 2 }"
-                        :aria-label="`Rate for item ${index + 1}`"
-                        class="w-full"
-                      />
-                    </UFormField>
-                  </td>
-                  <td class="pb-3 pe-2">
-                    <UFormField :name="`rows.${index}.discount`">
-                      <UInputNumber
-                        v-model="row.discount"
-                        :min="0"
-                        :max="100"
-                        :increment="false"
-                        :decrement="false"
-                        placeholder="0"
-                        :aria-label="`Discount for item ${index + 1}`"
-                        class="w-full"
-                      />
-                    </UFormField>
-                  </td>
-                  <td
-                    class="pb-3 pe-2"
-                  >
-                    <USelect
-                      v-model="row.tax"
-                      :items="[...rowTaxes]"
-                      :aria-label="`Tax for item ${index + 1}`"
-                      class="w-full"
-                    />
-                  </td>
-                  <td class="pb-3 pe-2 pt-1.5 text-right tabular-nums text-highlighted">
-                    {{ formatCurrency(lineAmount(row), 'NPR') }}
-                  </td>
-                  <td class="pb-3">
-                    <UTooltip text="Remove item">
-                      <UButton
-                        icon="i-lucide-x"
-                        color="neutral"
+                    </td>
+                    <td class="pb-2 pe-2 pt-1.5 text-right tabular-nums text-highlighted">
+                      {{ formatCurrency(lineAmount(row), 'NPR') }}
+                    </td>
+                    <td class="pb-2">
+                      <UTooltip text="Remove item">
+                        <UButton
+                          icon="i-lucide-x"
+                          color="neutral"
+                          variant="ghost"
+                          :aria-label="`Remove item ${index + 1}`"
+                          :disabled="state.rows.length === 1"
+                          @click="removeRow(index)"
+                        />
+                      </UTooltip>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td
+                      colspan="6"
+                      class="pb-4 pe-2"
+                    >
+                      <UTextarea
+                        v-model="row.description"
+                        placeholder="Add a description"
+                        :aria-label="`Description for item ${index + 1}`"
+                        :rows="1"
+                        autoresize
                         variant="ghost"
-                        :aria-label="`Remove item ${index + 1}`"
-                        :disabled="state.rows.length === 1"
-                        @click="removeRow(index)"
+                        size="sm"
+                        class="w-full"
                       />
-                    </UTooltip>
-                  </td>
-                </tr>
+                    </td>
+                    <td />
+                  </tr>
+                </template>
               </tbody>
             </table>
           </div>
