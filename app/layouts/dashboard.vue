@@ -27,6 +27,14 @@ const settingsItems = computed<NavigationMenuItem[]>(() => [
 // Command menu (⌘K).
 const { groups: searchGroups } = useExampleSearch()
 
+// Skip link: move focus past the sidebar to the page panel (its id differs per page).
+function skipToContent() {
+  const main = document.querySelector<HTMLElement>('[role="main"]')
+  if (!main) return
+  main.tabIndex = -1
+  main.focus()
+}
+
 singleKeys.define({
   'g-d': () => navigateTo('/examples/overview'),
   'g-o': () => navigateTo('/examples/orders'),
@@ -37,6 +45,14 @@ singleKeys.define({
 
 <template>
   <UDashboardGroup>
+    <!-- The first Tab stop on every page; hidden until it has focus. -->
+    <UButton
+      label="Skip to content"
+      color="neutral"
+      variant="outline"
+      class="fixed top-3 left-3 z-50 -translate-y-16 focus:translate-y-0"
+      @click="skipToContent"
+    />
     <!-- Drag-to-resize is fine for WCAG 2.5.7 (dragging movements): the collapse button
          in each page's top bar changes the sidebar without dragging. -->
     <UDashboardSidebar
