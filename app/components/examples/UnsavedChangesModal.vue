@@ -2,7 +2,19 @@
 import { useEventListener } from '@vueuse/core'
 
 // Asks before leaving a form with unsaved changes, both for in-app navigation and tab close.
-const props = defineProps<{ dirty: boolean }>()
+// Pages that are not forms pass their own wording, naming what is lost.
+const props = withDefaults(defineProps<{
+  dirty: boolean
+  title?: string
+  description?: string
+  stayLabel?: string
+  leaveLabel?: string
+}>(), {
+  title: 'Discard unsaved changes?',
+  description: 'You have changes that haven\'t been saved. If you leave now, they will be lost.',
+  stayLabel: 'Keep editing',
+  leaveLabel: 'Discard changes'
+})
 
 const router = useRouter()
 const open = ref(false)
@@ -30,19 +42,19 @@ useEventListener('beforeunload', (event: BeforeUnloadEvent) => {
 <template>
   <UModal
     v-model:open="open"
-    title="Discard unsaved changes?"
-    description="You have changes that haven't been saved. If you leave now, they will be lost."
+    :title="title"
+    :description="description"
   >
     <template #footer>
       <div class="flex justify-end gap-2 w-full">
         <UButton
-          label="Keep editing"
+          :label="stayLabel"
           color="neutral"
           variant="ghost"
           @click="open = false"
         />
         <UButton
-          label="Discard changes"
+          :label="leaveLabel"
           color="error"
           @click="discard"
         />

@@ -429,7 +429,13 @@ function preview(field: ProductField, value: string) {
         </section>
       </div>
 
-      <ExamplesUnsavedChangesModal :dirty="inProgress" />
+      <ExamplesUnsavedChangesModal
+        :dirty="inProgress"
+        title="Leave the import?"
+        description="Your file and the fixes you made will be lost."
+        stay-label="Stay"
+        leave-label="Leave import"
+      />
     </template>
   </UDashboardPanel>
 </template>
