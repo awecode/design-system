@@ -49,12 +49,12 @@ const paymentStatus = computed({
 const statusItems = orderStatuses.map(s => ({ label: s, value: s, icon: orderStatusMeta[s].icon }))
 const paymentMethod = computed(() => paymentMethods.find(m => m.value === order.value?.paymentMethod)?.label)
 
-// Fulfillment steps up to the current status. A cancelled order stops after "Placed".
+// Fulfillment steps up to the current status. A canceled order stops after "Placed".
 const timeline = computed<TimelineItem[]>(() => {
   const o = order.value!
   const steps: TimelineItem[] = [{ title: 'Order placed', date: formatDate(o.date), icon: 'i-lucide-shopping-cart' }]
-  if (o.status === 'Cancelled') {
-    steps.push({ title: 'Cancelled', description: o.paymentStatus === 'Refunded' ? 'Payment refunded to the customer.' : undefined, icon: orderStatusMeta.Cancelled.icon })
+  if (o.status === 'Canceled') {
+    steps.push({ title: 'Canceled', description: o.paymentStatus === 'Refunded' ? 'Payment refunded to the customer.' : undefined, icon: orderStatusMeta.Canceled.icon })
     return steps
   }
   for (const s of ['Processing', 'Shipped', 'Delivered'] as const) {
@@ -64,7 +64,7 @@ const timeline = computed<TimelineItem[]>(() => {
 })
 const timelineStep = computed(() => {
   const s = order.value!.status
-  if (s === 'Cancelled') return 1
+  if (s === 'Canceled') return 1
   return Math.max(0, ['Pending', 'Processing', 'Shipped', 'Delivered'].indexOf(s))
 })
 // Reached steps keep the plain circle and only color the icon, so the timeline doesn't compete for attention.
@@ -261,8 +261,8 @@ defineShortcuts({ meta_backspace: deleteOrder })
             <UTimeline
               :items="timeline"
               :default-value="timelineStep"
-              :color="order.status === 'Cancelled' ? 'neutral' : 'primary'"
-              :ui="{ indicator: order.status === 'Cancelled' ? doneIndicator.neutral : doneIndicator.primary }"
+              :color="order.status === 'Canceled' ? 'neutral' : 'primary'"
+              :ui="{ indicator: order.status === 'Canceled' ? doneIndicator.neutral : doneIndicator.primary }"
               size="xs"
             />
           </section>

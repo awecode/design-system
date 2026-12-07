@@ -25,7 +25,7 @@ const sections: { title: string, description: string, fields: { name: Key, label
   description: 'Changes to orders.',
   fields: [
     { name: 'newOrder', label: 'New order', description: 'A customer places an order.' },
-    { name: 'orderCancelled', label: 'Order cancelled', description: 'A customer or teammate cancels an order.' }
+    { name: 'orderCanceled', label: 'Order canceled', description: 'A customer or teammate cancels an order.' }
   ]
 }, {
   title: 'Team',

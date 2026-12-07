@@ -8,7 +8,7 @@ const statuses: { label: string, icon: string, color: BadgeProps['color'] }[] = 
   { label: 'To do', icon: 'i-lucide-circle', color: 'neutral' },
   { label: 'In progress', icon: 'i-lucide-circle-dot', color: 'warning' },
   { label: 'Done', icon: 'i-lucide-circle-check', color: 'success' },
-  { label: 'Cancelled', icon: 'i-lucide-circle-x', color: 'neutral' }
+  { label: 'Canceled', icon: 'i-lucide-circle-x', color: 'neutral' }
 ]
 
 const rowActions: DropdownMenuItem[][] = [
@@ -99,7 +99,7 @@ function onCommand(item: { label?: string }) {
             Status indicators
           </h4>
           <p class="text-sm text-muted mb-4">
-            Show a status as an outlined badge with a leading icon, so it reads without relying on color. Use the same icon for the same stage across every workflow: dashed circle for not started, empty circle for to do, dotted circle for in progress, check for done, and cross for cancelled.
+            Show a status as an outlined badge with a leading icon, so it reads without relying on color. Use the same icon for the same stage across every workflow: dashed circle for not started, empty circle for to do, dotted circle for in progress, check for done, and cross for canceled.
           </p>
           <div class="border-t border-default pt-4 flex flex-wrap gap-2">
             <UBadge

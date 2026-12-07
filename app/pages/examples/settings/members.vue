@@ -41,7 +41,7 @@ function remove(member: Member) {
   const index = members.value.indexOf(member)
   members.value.splice(index, 1)
   undoToast.add({
-    title: member.pending ? 'Invitation cancelled' : `${member.name} removed`,
+    title: member.pending ? 'Invitation canceled' : `${member.name} removed`,
     icon: member.pending ? 'i-lucide-x' : 'i-lucide-user-minus'
   }, () => { members.value.splice(index, 0, member) })
 }

@@ -57,7 +57,7 @@ export function useExampleSettings() {
     invoicePaid: true,
     invoiceOverdue: true,
     newOrder: false,
-    orderCancelled: true,
+    orderCanceled: true,
     memberJoined: false
   }))
 

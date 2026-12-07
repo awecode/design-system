@@ -4,7 +4,7 @@ import type { BadgeProps } from '@nuxt/ui'
 // creating, editing, and deleting an order is reflected everywhere.
 
 // Order status tracks fulfillment; payment status is tracked separately below.
-export const orderStatuses = ['Pending', 'Processing', 'Shipped', 'Delivered', 'Cancelled'] as const
+export const orderStatuses = ['Pending', 'Processing', 'Shipped', 'Delivered', 'Canceled'] as const
 export type OrderStatus = typeof orderStatuses[number]
 
 // Status badge icon and color (see Status Indicators).
@@ -13,7 +13,7 @@ export const orderStatusMeta: Record<OrderStatus, { icon: string, color: BadgePr
   Processing: { icon: 'i-lucide-circle-dot', color: 'warning' },
   Shipped: { icon: 'i-lucide-circle-arrow-right', color: 'info' },
   Delivered: { icon: 'i-lucide-circle-check', color: 'success' },
-  Cancelled: { icon: 'i-lucide-circle-x', color: 'neutral' }
+  Canceled: { icon: 'i-lucide-circle-x', color: 'neutral' }
 }
 
 export const paymentStatuses = ['Unpaid', 'Paid', 'Refunded'] as const
@@ -55,11 +55,11 @@ const customers = [
   ['Noah Wilson', 'noah.wilson.purchasing@northwind-trading-company.example.com']
 ] as const
 
-const seedStatuses: OrderStatus[] = ['Delivered', 'Pending', 'Shipped', 'Processing', 'Cancelled', 'Delivered']
+const seedStatuses: OrderStatus[] = ['Delivered', 'Pending', 'Shipped', 'Processing', 'Canceled', 'Delivered']
 
-// Cash is collected on delivery; cancelled orders paid upfront are refunded.
+// Cash is collected on delivery; canceled orders paid upfront are refunded.
 function seedPayment(status: OrderStatus, method: PaymentMethod): PaymentStatus {
-  if (status === 'Cancelled') return method === 'cash' ? 'Unpaid' : 'Refunded'
+  if (status === 'Canceled') return method === 'cash' ? 'Unpaid' : 'Refunded'
   if (method === 'cash' && status !== 'Delivered') return 'Unpaid'
   return 'Paid'
 }
