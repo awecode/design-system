@@ -1,7 +1,7 @@
 <script setup>
 useHead({
   link: [
-    { rel: 'icon', href: '/favicon.ico' }
+    { rel: 'icon', href: `${useRuntimeConfig().app.baseURL}favicon.ico` }
   ],
   htmlAttrs: {
     lang: 'en'

@@ -9,6 +9,10 @@ export default defineNuxtConfig({
     enabled: false
   },
 
+  app: {
+    baseURL: '/design-system/'
+  },
+
   css: ['~/assets/css/main.css'],
 
   routeRules: {
@@ -16,6 +20,18 @@ export default defineNuxtConfig({
   },
 
   compatibilityDate: '2025-01-15',
+
+  // Served at awecode.com/design-system by its own worker. The route sends that path here.
+  nitro: {
+    cloudflare: {
+      deployConfig: true,
+      wrangler: {
+        name: 'design-system',
+        workers_dev: false,
+        routes: [{ pattern: 'awecode.com/design-system*', zone_name: 'awecode.com' }]
+      }
+    }
+  },
 
   eslint: {
     config: {
