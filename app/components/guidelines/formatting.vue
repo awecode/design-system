@@ -61,6 +61,18 @@
           Always use proper pluralization. For example, use <code class="bg-muted/20 px-1 py-0.5 rounded">1 person</code> and <code class="bg-muted/20 px-1 py-0.5 rounded">0 people</code>. For words like "company", do not simply append "s"; use the correct plural, such as "companies". Only use the singular form exclusively for the count of 1. Use the plural form for 0, negative values, and indeterminate values.
         </p>
       </UCard>
+      <UCard class="md:col-span-2">
+        <h3 class="font-bold mb-2 flex items-center gap-2">
+          <UIcon
+            name="i-lucide-pen-line"
+            class="text-muted"
+          /> Writing
+        </h3>
+        <ul class="text-sm text-muted space-y-2 list-disc pl-5">
+          <li>Use plain words and short sentences. Use contractions ("don't", "can't"). No exclamation marks.</li>
+          <li>Use the same word for the same thing everywhere.</li>
+        </ul>
+      </UCard>
     </div>
   </section>
 </template>

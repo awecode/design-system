@@ -192,7 +192,8 @@ const rangeEnd = computed(() => Math.min(page.value * pageSize, filtered.value.l
 
 // Fixed widths on the narrow columns keep the layout steady while filtering; Customer takes the rest.
 const columns: TableColumn<Order>[] = [
-  { id: 'select', meta: { class: { th: 'w-10' } } },
+  // size sets where the pinned Order column starts (the table's default is 150 px).
+  { id: 'select', size: 40, meta: { class: { th: 'w-10 min-w-10' } } },
   { accessorKey: 'id', header: 'Order', meta: { class: { th: 'w-32' } } },
   { accessorKey: 'customer', header: sortableHeader<Order>('Customer'), meta: { class: { td: 'max-w-80' } } },
   { accessorKey: 'status', header: 'Status', meta: { class: { th: 'w-36' } } },
@@ -584,6 +585,7 @@ defineShortcuts({
           :columns="columns"
           :get-row-id="(order: Order) => order.id"
           :column-pinning="{ left: ['select', 'id'] }"
+          :ui="{ th: 'data-[pinned=left]:bg-default', td: 'data-[pinned=left]:bg-default' }"
           :loading="loading"
           class="shrink-0"
           @hover="onHover"

@@ -209,6 +209,7 @@ definePageCommands('Invoices', () => [{
         :data="filtered"
         :columns="columns"
         :column-pinning="{ left: ['id'] }"
+        :ui="{ th: 'data-[pinned=left]:bg-default', td: 'data-[pinned=left]:bg-default' }"
         class="shrink-0"
       >
         <template #id-cell="{ row }">
