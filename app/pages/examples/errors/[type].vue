@@ -136,14 +136,16 @@ const actions = computed<ButtonProps[]>(() => {
         {{ page.message }}
         <span class="mt-3 flex items-center justify-center gap-1 text-sm">
           Reference: <code class="text-default">{{ reference }}</code>
-          <UButton
-            icon="i-lucide-copy"
-            color="neutral"
-            variant="ghost"
-            size="xs"
-            aria-label="Copy reference"
-            @click="copyReference"
-          />
+          <UTooltip text="Copy reference">
+            <UButton
+              icon="i-lucide-copy"
+              color="neutral"
+              variant="ghost"
+              size="xs"
+              aria-label="Copy reference"
+              @click="copyReference"
+            />
+          </UTooltip>
         </span>
       </template>
 
