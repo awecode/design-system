@@ -18,7 +18,7 @@
           Date & time formats
         </h3>
         <p class="text-sm text-muted">
-          Always display absolute dates using the <code class="bg-muted/20 px-1 py-0.5 rounded">MMM DD, YYYY</code> format (e.g., Oct 12, 2024) instead of numeric structures like <code class="bg-muted/20 px-1 py-0.5 rounded">MM/DD/YYYY</code> to prevent regional confusion. Relative timestamps (e.g., "2 hours ago") can be mixed alongside this standard for recent events.
+          Always display absolute dates using the <code class="bg-muted/20 px-1 py-0.5 rounded">MMM DD, YYYY</code> format (e.g., Oct 12, 2024) instead of numeric structures like <code class="bg-muted/20 px-1 py-0.5 rounded">MM/DD/YYYY</code> to prevent regional confusion. Relative timestamps (e.g., "2 hours ago") can be mixed alongside this standard for recent events. Forms can use the ISO format (<code class="bg-muted/20 px-1 py-0.5 rounded">YYYY-MM-DD</code>) for easier typing.
         </p>
       </UCard>
 
