@@ -647,9 +647,17 @@ const handleSignUp = () => {
             />
             404 & 500 pages
           </h4>
-          <p class="text-sm text-muted">
-            Dead ends and server errors should stay friendly and helpful. Clearly explain what went wrong without exposing technical details, and always include a prominent action that takes users back to the Dashboard or Homepage. For example, 404 pages can intelligently extract segments or slugs from the broken URL and enable searching for it.
+          <p class="text-sm text-muted mb-3">
+            Dead ends and server errors should stay friendly and helpful. Clearly explain what went wrong without exposing technical details.
           </p>
+          <ul class="text-sm text-muted space-y-2 list-disc pl-5">
+            <li><strong>Every error page says</strong> what happened, whether it's the person's fault, and what to do next. The main button is that next step.</li>
+            <li><strong>404, page not found:</strong> say it may have been moved or deleted, offer a search started with words from the broken address, and offer "Go to dashboard" and "Go back".</li>
+            <li><strong>403, no access:</strong> show who is signed in and their role, offer "Request access" (which changes to "Access requested" once sent), and offer "Switch account".</li>
+            <li><strong>500, server error:</strong> say "It's not something you did", offer "Try again", and show a reference code people can copy and quote to support, with a "Contact support" link.</li>
+            <li><strong>Offline:</strong> say to check the connection, and reassure people that anything already saved is safe. Offer "Try again".</li>
+            <li><strong>Maintenance:</strong> say when it will be back, in local time, and that their data is safe.</li>
+          </ul>
         </UCard>
       </div>
     </section>
