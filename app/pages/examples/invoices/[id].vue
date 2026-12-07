@@ -432,6 +432,8 @@ function print() {
                 v-model="paymentState.amount"
                 :min="0"
                 :step="0.01"
+                :increment="false"
+                :decrement="false"
                 :format-options="{ style: 'currency', currency: 'NPR', currencyDisplay: 'narrowSymbol' }"
                 autofocus
                 class="w-full"

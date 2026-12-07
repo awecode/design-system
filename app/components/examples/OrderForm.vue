@@ -169,6 +169,8 @@ const statusItems = orderStatuses.map(s => ({ label: s, value: s, icon: orderSta
             v-model="state.total"
             :min="0"
             :step="0.01"
+            :increment="false"
+            :decrement="false"
             :format-options="{ style: 'currency', currency: 'USD' }"
             placeholder="$0.00"
             class="w-full"

@@ -515,6 +515,7 @@ const handleSignUp = () => {
             <li>Don't limit length with <code class="bg-muted/20 px-1 py-0.5 rounded font-mono text-xs">maxlength</code>. It silently cuts off pasted text, so a wrong value is saved without a warning. Check the length on submit and say what is expected, such as "PAN is 9 digits".</li>
             <li>Accept the spaces and dashes people type or paste in numbers and codes, and remove them before checking.</li>
             <li>For numbers that are not amounts, such as PAN or phone numbers, use a text field with <code class="bg-muted/20 px-1 py-0.5 rounded font-mono text-xs">inputmode="numeric"</code> so phones show the number keypad.</li>
+            <li>Hide increase and decrease arrows on amounts.</li>
           </ul>
         </UCard>
       </div>
