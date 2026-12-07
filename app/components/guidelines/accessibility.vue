@@ -9,28 +9,6 @@
       Accessibility (a11y)
     </h2>
     <div class="grid md:grid-cols-2 gap-6">
-      <!-- Focus States -->
-      <UCard
-        class="flex flex-col"
-      >
-        <h3 class="font-bold mb-2 flex items-center gap-2">
-          <UIcon
-            name="i-lucide-keyboard"
-            class="text-muted size-5"
-          />
-          Keyboard Focus States
-        </h3>
-        <p class="text-sm text-muted mb-4 flex-grow">
-          Keyboard focus rings must never be disabled via CSS without providing a custom visual fallback. When stripping default browser outlines using <code class="bg-muted/20 px-1 py-0.5 rounded font-mono text-xs">outline-none</code>, it must always be paired with <code class="bg-muted/20 px-1 py-0.5 rounded font-mono text-xs">focus-visible:ring</code> to guarantee clear, accessible navigation for keyboard users.
-        </p>
-        <div class="border-t border-default pt-4 flex gap-4 items-center">
-          <UButton
-            label="Focusable Action"
-            class="outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-primary dark:focus-visible:ring-offset-gray-900"
-          />
-        </div>
-      </UCard>
-
       <!-- Alt Text -->
       <UCard
         class="flex flex-col"
