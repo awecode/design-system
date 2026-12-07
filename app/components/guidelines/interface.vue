@@ -245,7 +245,7 @@ const handleSignUp = () => {
             Text Truncation
           </h4>
           <p class="text-sm text-muted">
-            When handling long text in constrained spaces (like table cells or small cards), use a single-line text ellipsis paired with a tooltip to reveal the full content on hover. Wrap text to the next line only in dedicated detail views or expansive prose areas.
+            When long text has to fit a small space, such as a table cell or a small card, cut it to one line with an ellipsis. The full text must still be reachable without hovering: on the record's own page, in its preview, or by wrapping where there is room. A tooltip with the full text is a convenience for mouse users, never the only way to read it, because keyboard and touch users can't open a tooltip on plain text. Wrap text to the next line in detail views and longer prose.
           </p>
         </UCard>
 

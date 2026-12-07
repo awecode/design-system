@@ -571,7 +571,8 @@ defineShortcuts({
           <template #customer-cell="{ row }">
             <div class="flex items-baseline gap-2 min-w-0">
               <span class="font-medium text-highlighted shrink-0">{{ row.original.customer }}</span>
-              <!-- Long values: single-line ellipsis with a tooltip for the full text -->
+              <!-- Long values: single-line ellipsis. The tooltip is a convenience for mouse users;
+                   the full email is also in the preview and on the order page. -->
               <UTooltip
                 :text="row.original.email"
                 :content="{ side: 'bottom', align: 'start' }"
