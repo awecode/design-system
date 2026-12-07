@@ -143,7 +143,7 @@ function onCommand(item: { label?: string }) {
             Shortcuts for frequent actions
           </h4>
           <p class="text-sm text-muted mb-4">
-            Every frequent action gets a shortcut. Use single keys for global actions and a <UKbd value="G" />-then-key sequence for navigation. Shortcuts never fire while the user is typing in a field. People can turn single-key shortcuts off in the user menu, because speech input users dictate words that would trigger them (WCAG 2.1.4). While they are off, hide their hints too. Shortcuts with <UKbd value="meta" /> always work. Give every single-key shortcut a matching command in the command menu, so it stays reachable when single keys are off. In a real app, save the on/off choice with the user's preferences so it follows them to every device.
+            Every frequent action gets a shortcut. Use single keys for global actions and a <UKbd value="G" />-then-key sequence for navigation. Shortcuts never fire while the user is typing in a field. People can turn single-key shortcuts off in the user menu, because speech input users dictate words that would trigger them (WCAG 2.1.4). While they are off, hide their hints too. Shortcuts with <UKbd value="meta" /> always work. Give every single-key shortcut a matching command in the command menu, so it stays reachable when single keys are off. In a real app, save the on/off choice with the user's preferences so it follows them to every device. A shortcut is never the only way to do something: every shortcut also has a button, a menu item or a command menu entry.
           </p>
           <ul class="border-t border-default pt-4 text-sm space-y-2">
             <li class="flex items-center justify-between">

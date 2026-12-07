@@ -72,7 +72,7 @@
               /> Meaningful image
             </span>
             <code class="block text-xs bg-muted/20 p-2 rounded font-mono text-muted overflow-x-auto whitespace-nowrap">
-              &lt;img src="revenue-chart.png" alt="Q3 Revenue Growth Chart" /&gt;
+              &lt;img src="revenue-chart.png" alt="Revenue grew 18% from July to September" /&gt;
             </code>
           </div>
           <div class="space-y-1">

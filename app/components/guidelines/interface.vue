@@ -134,9 +134,10 @@ const handleSignUp = () => {
           </p>
           <ul class="text-sm text-muted space-y-2 list-disc pl-5">
             <li>The sidebar holds the app name, the search button for the command menu, the main pages in groups, settings at the bottom, and the user menu in the footer.</li>
+            <li>Sidebar labels are visible by default. Icons alone are only for the collapsed state.</li>
             <li>It collapses to icons, with tooltips that show each page's name and shortcut. The collapse button sits at the start of each page's top bar.</li>
             <li>It can be resized by dragging its edge. Because the collapse button changes it without dragging, this meets the accessibility rule on dragging.</li>
-            <li>Each page's top bar shows its title or breadcrumb. On small screens the sidebar opens as a menu.</li>
+            <li>Each page's top bar shows its title. Detail pages show a breadcrumb back to their list, such as "Orders > ORD-1048". On small screens the sidebar opens as a menu.</li>
           </ul>
         </UCard>
 
