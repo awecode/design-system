@@ -189,7 +189,6 @@ definePageCommands('Invoices', () => [{
             icon="i-lucide-search"
             placeholder="Search by invoice number or party"
             aria-label="Search invoices"
-            :loading="search !== debouncedSearch"
             class="w-full sm:w-80"
             @keydown.esc="($event.target as HTMLInputElement).blur()"
           >

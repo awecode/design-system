@@ -430,7 +430,6 @@ defineShortcuts({
             icon="i-lucide-search"
             placeholder="Search by order, customer, or email"
             aria-label="Search orders"
-            :loading="search !== debouncedSearch"
             class="w-full sm:w-80"
             @keydown.esc="($event.target as HTMLInputElement).blur()"
           >

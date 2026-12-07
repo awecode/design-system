@@ -15,8 +15,8 @@ const handleSearchInput = () => {
     // Only show loading indicator once the debounce delay has passed
     isSearching.value = true
 
-    // Simulate the actual server-side API query processing time
-    await new Promise(resolve => setTimeout(resolve, 1000))
+    // Simulate a server query slow enough to need a spinner (over 1 second)
+    await new Promise(resolve => setTimeout(resolve, 2000))
 
     isSearching.value = false
   }, 300)
@@ -53,9 +53,14 @@ const openAsyncModal = () => {
       <h3 class="text-xl font-bold mb-4 pb-2">
         Data loading & processing
       </h3>
-      <p class="text-sm text-muted max-w-4xl">
-        Always provide immediate visual feedback for all user interactions. Utilize skeletons, loading icons, and progress indicators to clearly communicate system status and assure users that their action has been registered while work completes in the background.
+      <p class="text-sm text-muted max-w-4xl mb-2">
+        Match the feedback to the wait:
       </p>
+      <ul class="text-sm text-muted max-w-4xl list-disc ps-5 space-y-1">
+        <li><strong>Under about 1 second:</strong> no indicator. The result itself is the feedback, and a spinner would only flash.</li>
+        <li><strong>1 to 10 seconds:</strong> show where the work is happening, with a skeleton for a first load or a spinner in the busy area.</li>
+        <li><strong>Over 10 seconds:</strong> show how far along it is (percent done or steps) and offer a way to cancel.</li>
+      </ul>
     </div>
 
     <div class="grid md:grid-cols-2 gap-6">
@@ -68,10 +73,13 @@ const openAsyncModal = () => {
             name="i-lucide-database-zap"
             class="text-muted size-5"
           />
-          Optimistic loading & SWR
+          Optimistic updates & cached data
         </h4>
-        <p class="text-sm text-muted mb-0 flex-grow">
-          Implement Stale-While-Revalidate (SWR) patterns for frequently accessed entities. Save repetitive data (e.g., task assignees, tags) locally. Render the UI immediately from the local cache while silently fetching updates in the background using Nuxt's <code class="bg-muted/20 px-1 py-0.5 rounded font-mono text-xs">useAsyncData</code> or <code class="bg-muted/20 px-1 py-0.5 rounded font-mono text-xs">useFetch</code>.
+        <p class="text-sm text-muted mb-2 flex-grow">
+          When a change almost always succeeds, such as a toggle, a rename or a status change, show it at once and save in the background. If the save fails, put the old value back, say what wasn't saved ("Couldn't turn on email alerts"), and offer <strong>Retry</strong> in the toast. Like Undo, a toast with Retry stays until it is dismissed.
+        </p>
+        <p class="text-sm text-muted mb-0">
+          Keep data people see on many pages, such as assignees and tags, in a local cache. Show the cached copy at once and refresh it quietly in the background.
         </p>
       </UCard>
 
@@ -87,7 +95,7 @@ const openAsyncModal = () => {
           Skeletons & initial load states
         </h4>
         <p class="text-sm text-muted mb-4 flex-grow">
-          Always provide structural visual feedback during initial data fetches using Skeletons or loading indicators. <strong>Never display an empty "No Data" state while a request is still pending</strong>, as this confuses users and creates visual jarring when data finally populates.
+          Show skeletons shaped like the content while a page or panel loads its data for the first time. <strong>Never display an empty "No Data" state while a request is still pending</strong>, as this confuses users and creates visual jarring when data finally populates.
         </p>
         <div class="border-t border-default pt-4 flex flex-col gap-3">
           <div class="flex items-center gap-4">
@@ -112,7 +120,7 @@ const openAsyncModal = () => {
           Action feedback
         </h4>
         <p class="text-sm text-muted mb-4 flex-grow">
-          Consistently communicate processing status for user interactions. Apply the <code class="bg-muted/20 px-1 py-0.5 rounded font-mono text-xs">loading</code> prop to buttons triggering asynchronous operations. During this state, disable alternative actions (like cancel buttons) to prevent interrupted or orphaned requests.
+          Show the <code class="bg-muted/20 px-1 py-0.5 rounded font-mono text-xs">loading</code> state on the button that started a request, straight away, so it can't be clicked twice. During this state, disable alternative actions (like cancel buttons) to prevent interrupted or orphaned requests.
         </p>
         <div class="border-t border-default pt-4 flex gap-3">
           <UButton
@@ -207,7 +215,7 @@ const openAsyncModal = () => {
           Search & input debouncing
         </h4>
         <p class="text-sm text-muted mb-4 flex-grow">
-          Enforce a <strong>300ms debounce</strong> delay on all text inputs that trigger server-side queries. This standardizes API performance across the application, prevents race conditions, and ensures the UI remains responsive while the user is actively typing.
+          Enforce a <strong>300ms debounce</strong> delay on all text inputs that trigger server-side queries. This standardizes API performance across the application, prevents race conditions, and ensures the UI remains responsive while the user is actively typing. Show a spinner in the field only while a slow query runs after the debounce, never during the debounce itself. When the results are filtered on the page, show none.
         </p>
         <div class="border-t border-default pt-4">
           <UInput
