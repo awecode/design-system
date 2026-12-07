@@ -25,7 +25,7 @@ const index = computed(() => listIds.value.indexOf(id))
 const previous = computed(() => orders.value.find(o => o.id === listIds.value[index.value - 1]))
 const next = computed(() => orders.value.find(o => o.id === listIds.value[index.value + 1]))
 
-// Properties change immediately and offer Undo, per the Bulk Actions guideline.
+// Properties change immediately and offer Undo, per the "Bulk actions" guideline.
 function setProperty<K extends 'status' | 'paymentStatus'>(key: K, value: OrderStatus | PaymentStatus) {
   const current = order.value
   if (!current || current[key] === value) return

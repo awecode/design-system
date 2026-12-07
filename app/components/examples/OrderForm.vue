@@ -89,7 +89,7 @@ async function onSubmit(event: FormSubmitEvent<Schema>) {
   router.push(`/examples/orders/${order.id}`)
 }
 
-// ⌘↵ submits from any field, per the Keyboard First guideline.
+// ⌘↵ submits from any field, per the "Keyboard first" guideline.
 defineShortcuts({
   meta_enter: {
     usingInput: true,

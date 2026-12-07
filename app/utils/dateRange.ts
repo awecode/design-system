@@ -1,4 +1,4 @@
-// Date range presets for filters. See the Date Range Filters guideline.
+// Date range presets for filters. See the "Date range filters" guideline.
 // Days are UTC day numbers (days since 1970-01-01), inclusive at both ends, so ranges
 // can be compared and shifted with plain arithmetic.
 

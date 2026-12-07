@@ -128,7 +128,7 @@ const filtered = computed(() => {
   )
 })
 
-// Traditional pagination, per the Pagination guideline for data tables.
+// Traditional pagination, per the "Pagination vs. infinite scroll" guideline.
 const pageSize = 10
 const page = ref(Math.max(1, Number.parseInt(param('page') ?? '') || 1))
 watch([view, debouncedSearch, status, payment, dateRange], () => (page.value = 1))
@@ -261,7 +261,7 @@ function exportSelected() {
   toast.add({ title: `Exported ${pluralOrders(list.length)}`, icon: 'i-lucide-download' })
 }
 
-// Delete applies immediately and offers Undo, per the Destructive Actions guideline.
+// Delete applies immediately and offers Undo, per the "Destructive actions" guideline.
 function deleteOrder(order: Order) {
   if (hovered.value?.id === order.id) hovered.value = undefined
   const undo = remove(order.id)

@@ -173,7 +173,7 @@ async function onSubmit(event: FormSubmitEvent<Schema>) {
   await navigateTo(`/examples/invoices/${invoice.id}`)
 }
 
-// ⌘↵ issues the invoice from any field, per the Keyboard First guideline.
+// ⌘↵ issues the invoice from any field, per the "Keyboard first" guideline.
 defineShortcuts({
   meta_enter: {
     usingInput: true,

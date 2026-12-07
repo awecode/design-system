@@ -1,6 +1,6 @@
 <script setup lang="ts">
 // Date range filter: the standard presets in groups, plus a calendar for a custom range.
-// See the Date Range Filters guideline. Custom dates are ISO strings (YYYY-MM-DD).
+// See the "Date range filters" guideline. Custom dates are ISO strings (YYYY-MM-DD).
 import { parseDate, type DateValue } from '@internationalized/date'
 import { useMediaQuery } from '@vueuse/core'
 
