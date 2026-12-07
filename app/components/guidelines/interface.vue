@@ -541,13 +541,16 @@ const handleSignUp = () => {
             <UIcon
               name="i-lucide-text-cursor-input"
               class="text-muted"
-            /> Length and format
+            /> Inputs
           </h4>
           <ul class="text-sm text-muted space-y-2 list-disc pl-5">
             <li>Don't limit length with <code class="bg-muted/20 px-1 py-0.5 rounded font-mono text-xs">maxlength</code>. It silently cuts off pasted text, so a wrong value is saved without a warning. Check the length on submit and say what is expected, such as "PAN is 9 digits".</li>
             <li>Accept the spaces and dashes people type or paste in numbers and codes, and remove them before checking.</li>
             <li>For numbers that are not amounts, such as PAN or phone numbers, use a text field with <code class="bg-muted/20 px-1 py-0.5 rounded font-mono text-xs">inputmode="numeric"</code> so phones show the number keypad.</li>
             <li>Hide increase and decrease arrows on amounts.</li>
+            <li><strong>Units and currency go in the label</strong>, such as "Rate (Rs)" or "Disc. %", and also as a prefix or suffix inside the field when there is one. That way the unit is still visible when a screen reader reads the label, or when the field is empty.</li>
+            <li><strong>Turn on autofill for the person's own details</strong> with <code class="bg-muted/20 px-1 py-0.5 rounded font-mono text-xs">autocomplete</code> (name, email, phone). Turn it off with <code class="bg-muted/20 px-1 py-0.5 rounded font-mono text-xs">autocomplete="off"</code> when entering someone else's details, such as a customer on an order. Otherwise the browser fills in your own name.</li>
+            <li><strong>Date fields:</strong> use a calendar picker for dates close to today, such as an invoice or payment date. For dates people already know and would rather type, such as a date of birth, use a typed date field. Both can show ISO dates.</li>
           </ul>
         </UCard>
       </div>
