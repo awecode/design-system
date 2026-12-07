@@ -130,52 +130,52 @@ const statusItems = orderStatuses.map(s => ({ label: s, value: s, icon: orderSta
         :schema="schema"
         :state="state"
         :validate-on="['change', 'input']"
-        class="w-full max-w-3xl space-y-6"
+        class="w-full max-w-xl space-y-6"
         @submit="onSubmit"
         @error="addAnother = false; focusFirstError($event)"
       >
-        <div class="grid sm:grid-cols-2 gap-4">
-          <UFormField
-            label="Full name"
-            name="customer"
-            required
-          >
-            <UInput
-              v-model="state.customer"
-              autofocus
-              autocomplete="off"
-              class="w-full"
-            />
-          </UFormField>
-          <UFormField
-            label="Email"
-            name="email"
-            required
-          >
-            <UInput
-              v-model="state.email"
-              type="email"
-              autocomplete="off"
-              class="w-full"
-            />
-          </UFormField>
-        </div>
+        <!-- One field per row, except the two status selects, which belong together. -->
+        <UFormField
+          label="Full name"
+          name="customer"
+          required
+        >
+          <UInput
+            v-model="state.customer"
+            autofocus
+            autocomplete="off"
+            class="w-full"
+          />
+        </UFormField>
+        <UFormField
+          label="Email"
+          name="email"
+          required
+        >
+          <UInput
+            v-model="state.email"
+            type="email"
+            autocomplete="off"
+            class="w-full"
+          />
+        </UFormField>
 
-        <div class="grid sm:grid-cols-3 gap-4">
-          <UFormField
-            label="Total"
-            name="total"
-            required
-          >
-            <UInputNumber
-              v-model="state.total"
-              :min="0"
-              :step="0.01"
-              :format-options="{ style: 'currency', currency: 'USD' }"
-              placeholder="$0.00"
-              class="w-full"
-            />
-          </UFormField>
+        <UFormField
+          label="Total"
+          name="total"
+          required
+        >
+          <UInputNumber
+            v-model="state.total"
+            :min="0"
+            :step="0.01"
+            :format-options="{ style: 'currency', currency: 'USD' }"
+            placeholder="$0.00"
+            class="w-full"
+          />
+        </UFormField>
+
+        <div class="grid sm:grid-cols-2 gap-4">
           <UFormField
             label="Order status"
             name="status"
