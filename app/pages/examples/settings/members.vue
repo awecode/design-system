@@ -42,8 +42,7 @@ function remove(member: Member) {
   members.value.splice(index, 1)
   undoToast.add({
     title: member.pending ? 'Invitation cancelled' : `${member.name} removed`,
-    color: 'success',
-    icon: 'i-lucide-check-circle'
+    icon: member.pending ? 'i-lucide-x' : 'i-lucide-user-minus'
   }, () => { members.value.splice(index, 0, member) })
 }
 
@@ -59,7 +58,7 @@ function rowActions(member: Member): DropdownMenuItem[][] {
 
 // Invite: a quick dialog with two fields.
 const inviteSchema = z.object({
-  email: z.email('Enter a valid email address')
+  email: z.email('Enter an email address like name@example.com')
     .refine(email => !members.value.some(m => m.email === email.toLowerCase()), 'This person is already on the team'),
   role: z.enum(['Admin', 'Member'])
 })

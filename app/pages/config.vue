@@ -315,13 +315,13 @@ const toast = useToast()
 
 function copyToClipboard(text: string) {
   copy(text)
-  toast.add({ title: 'Copied to clipboard!', color: 'success' })
+  toast.add({ title: 'Copied to clipboard', color: 'success' })
 }
 
 function copyForAgent(content: string, instructions: string) {
   const text = `${content}\n\n---\nINSTRUCTIONS FOR AGENT:\n${instructions}`
   copy(text)
-  toast.add({ title: 'Copied for Agent!', description: 'Included code and instructions.' })
+  toast.add({ title: 'Copied for Agent', description: 'Included code and instructions.' })
 }
 </script>
 

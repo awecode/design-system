@@ -11,7 +11,7 @@ const { business } = useExampleSettings()
 const schema = z.object({
   name: z.string().trim().min(1, 'Enter the business name'),
   logo: z.string(),
-  email: z.union([z.email('Enter a valid email address'), z.literal('')]),
+  email: z.union([z.email('Enter an email address like name@example.com'), z.literal('')]),
   phone: z.string(),
   address: z.string(),
   pan: z.string().regex(/^\d{9}$/, 'PAN is 9 digits').or(z.literal('')),

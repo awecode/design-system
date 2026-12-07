@@ -32,7 +32,7 @@ const passwordFields: AuthFormField[] = [
   { name: 'password', type: 'password', label: 'Password', autocomplete: 'current-password', required: true }
 ]
 
-const emailSchema = z.object({ email: z.email('Enter a valid email address') })
+const emailSchema = z.object({ email: z.email('Enter an email address like name@example.com') })
 const passwordSchema = emailSchema.extend({ password: z.string('Enter your password').min(1, 'Enter your password') })
 
 function wait() {

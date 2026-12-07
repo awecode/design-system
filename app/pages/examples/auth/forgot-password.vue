@@ -9,7 +9,7 @@ const fields: AuthFormField[] = [
   { name: 'email', type: 'email', label: 'Email', autocomplete: 'username', autofocus: true, required: true }
 ]
 
-const schema = z.object({ email: z.email('Enter a valid email address') })
+const schema = z.object({ email: z.email('Enter an email address like name@example.com') })
 type Schema = z.output<typeof schema>
 
 const toast = useToast()

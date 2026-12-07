@@ -10,7 +10,7 @@ const { invoicing } = useExampleSettings()
 
 const schema = z.object({
   prefix: z.string().max(10, 'Keep the prefix under 10 characters'),
-  nextNumber: z.number({ error: 'Enter the next number' }).int('Use a whole number').min(1, 'Must be 1 or more'),
+  nextNumber: z.number({ error: 'Enter the next number' }).int('Next number must be a whole number').min(1, 'Next number must be 1 or more'),
   dueDays: z.number(),
   terms: z.string().max(500, 'Keep the terms under 500 characters')
 })

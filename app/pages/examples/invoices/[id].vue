@@ -36,7 +36,7 @@ const paymentOpen = ref(false)
 const paymentSchema = computed(() => z.object({
   amount: z.number({ error: 'Enter the amount received' })
     .positive('Amount must be more than Rs 0.00')
-    .max(amounts.value.due, `Cannot be more than the amount due (${npr(amounts.value.due)})`),
+    .max(amounts.value.due, `Amount cannot be more than the amount due (${npr(amounts.value.due)})`),
   date: z.custom<CalendarDate>(value => !!value, 'Pick the payment date'),
   mode: z.enum(receiptModes)
 }))

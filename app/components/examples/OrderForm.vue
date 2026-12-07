@@ -22,7 +22,7 @@ useSeoMeta({ title: `${title} example` })
 
 const schema = z.object({
   customer: z.string().trim().min(1, 'Enter the customer name'),
-  email: z.email('Enter a valid email address'),
+  email: z.email('Enter an email address like name@example.com'),
   status: z.enum(orderStatuses),
   paymentStatus: z.enum(paymentStatuses),
   total: z.number({ error: 'Enter the order total' }).positive('Total must be more than $0.00'),

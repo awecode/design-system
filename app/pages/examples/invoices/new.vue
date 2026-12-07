@@ -33,13 +33,13 @@ const rowSchema = z.object({
   tax: z.enum(['VAT', 'None']),
   quantity: z.number().optional(),
   rate: z.number().optional(),
-  discount: z.number().min(0, 'Cannot be negative').max(100, 'Cannot be more than 100%').optional()
+  discount: z.number().min(0, 'Discount cannot be negative').max(100, 'Discount cannot be more than 100%').optional()
 }).superRefine((row, ctx) => {
   if (!row.item) ctx.addIssue({ code: 'custom', path: ['item'], message: 'Select an item' })
   if (row.quantity === undefined) ctx.addIssue({ code: 'custom', path: ['quantity'], message: 'Enter a quantity' })
-  else if (row.quantity <= 0) ctx.addIssue({ code: 'custom', path: ['quantity'], message: 'Must be more than 0' })
+  else if (row.quantity <= 0) ctx.addIssue({ code: 'custom', path: ['quantity'], message: 'Quantity must be more than 0' })
   if (row.rate === undefined) ctx.addIssue({ code: 'custom', path: ['rate'], message: 'Enter a rate' })
-  else if (row.rate < 0) ctx.addIssue({ code: 'custom', path: ['rate'], message: 'Cannot be negative' })
+  else if (row.rate < 0) ctx.addIssue({ code: 'custom', path: ['rate'], message: 'Rate cannot be negative' })
 })
 
 const schema = z.object({
@@ -48,7 +48,7 @@ const schema = z.object({
   date: z.custom<CalendarDate>(value => !!value, 'Pick the invoice date'),
   paymentMode: z.enum(paymentModes),
   discountType: z.enum(discountTypes),
-  discountValue: z.number().min(0, 'Cannot be negative').optional(),
+  discountValue: z.number().min(0, 'Discount cannot be negative').optional(),
   rows: z.array(rowSchema).min(1, 'Add at least one item'),
   remarks: z.string().max(500, 'Keep remarks under 500 characters').optional()
 })
@@ -104,7 +104,7 @@ const partySchema = z.object({
   name: z.string().trim().min(1, 'Enter the party name'),
   address: z.string().optional(),
   contact: z.string().optional(),
-  email: z.union([z.email('Enter a valid email address'), z.literal('')]).optional(),
+  email: z.union([z.email('Enter an email address like name@example.com'), z.literal('')]).optional(),
   taxId: z.string().regex(/^\d{9}$/, 'PAN is 9 digits').or(z.literal('')).optional()
 })
 type PartySchema = z.output<typeof partySchema>
