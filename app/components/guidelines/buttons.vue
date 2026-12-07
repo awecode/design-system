@@ -84,11 +84,8 @@ const saveOptions = [
           Use split buttons when you have more than two related tasks. They keep the primary action instantly accessible, while grouping alternatives in a dropdown. The main button triggers the default action (e.g., “Save”), and the chevron opens less common options.
         </p>
         <div class="border-t border-default pt-4 flex gap-3">
-          <div class="inline-flex">
-            <UButton
-              label="Save changes"
-              class="rounded-r-none"
-            />
+          <UFieldGroup>
+            <UButton label="Save changes" />
 
             <UDropdownMenu
               :items="saveOptions"
@@ -96,10 +93,10 @@ const saveOptions = [
               <UButton
                 icon="i-lucide-chevron-down"
                 aria-label="More save options"
-                class="rounded-l-none border-l border-white/20"
+                class="border-l border-white/20"
               />
             </UDropdownMenu>
-          </div>
+          </UFieldGroup>
         </div>
       </UCard>
 

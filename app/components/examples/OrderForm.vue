@@ -234,10 +234,8 @@ const statusItems = orderStatuses.map(s => ({ label: s, value: s, icon: orderSta
         />
 
         <div class="flex items-center gap-2">
-          <div
-            v-if="isNew"
-            class="inline-flex"
-          >
+          <!-- Split button: the group joins the two buttons; the thin border keeps the menu part visibly separate. -->
+          <UFieldGroup v-if="isNew">
             <UTooltip
               text="Create order"
               :kbds="['meta', 'enter']"
@@ -246,7 +244,6 @@ const statusItems = orderStatuses.map(s => ({ label: s, value: s, icon: orderSta
                 type="submit"
                 :label="saving ? 'Creating...' : 'Create order'"
                 :loading="saving"
-                class="rounded-r-none"
               />
             </UTooltip>
             <UDropdownMenu
@@ -257,10 +254,10 @@ const statusItems = orderStatuses.map(s => ({ label: s, value: s, icon: orderSta
                 icon="i-lucide-chevron-down"
                 aria-label="More save options"
                 :disabled="saving"
-                class="rounded-l-none border-l border-white/20"
+                class="border-l border-white/20"
               />
             </UDropdownMenu>
-          </div>
+          </UFieldGroup>
           <UTooltip
             v-else
             text="Save changes"
