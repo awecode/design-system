@@ -298,7 +298,7 @@ defineShortcuts({
                   <th class="font-medium pb-2 pe-2">
                     <span class="after:content-['*'] after:ms-0.5 after:text-error">Item</span>
                   </th>
-                  <th class="font-medium pb-2 pe-2 w-24">
+                  <th class="font-medium pb-2 pe-2 w-32">
                     <span class="after:content-['*'] after:ms-0.5 after:text-error">Qty</span>
                   </th>
                   <th class="font-medium pb-2 pe-2 w-36">
@@ -341,18 +341,24 @@ defineShortcuts({
                       </UFormField>
                     </td>
                     <td class="pt-3 group-first/item:pt-0 pb-1 pe-2">
-                      <UFormField
-                        :name="`rows.${index}.quantity`"
-                        :help="row.unit"
-                      >
-                        <UInputNumber
-                          v-model="row.quantity"
-                          :min="0"
-                          :increment="false"
-                          :decrement="false"
-                          :aria-label="`Quantity for item ${index + 1}`"
-                          class="w-full"
-                        />
+                      <UFormField :name="`rows.${index}.quantity`">
+                        <UFieldGroup class="w-full">
+                          <UInputNumber
+                            v-model="row.quantity"
+                            :min="0"
+                            :increment="false"
+                            :decrement="false"
+                            :aria-label="row.unit ? `Quantity for item ${index + 1} in ${row.unit}` : `Quantity for item ${index + 1}`"
+                            class="w-full"
+                          />
+                          <UBadge
+                            v-if="row.unit"
+                            :label="row.unit"
+                            color="neutral"
+                            variant="outline"
+                            size="lg"
+                          />
+                        </UFieldGroup>
                       </UFormField>
                     </td>
                     <td class="pt-3 group-first/item:pt-0 pb-1 pe-2">
