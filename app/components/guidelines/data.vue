@@ -221,7 +221,7 @@ const openAsyncModal = () => {
           <UInput
             v-model="searchQuery"
             icon="i-lucide-search"
-            placeholder="Search records..."
+            placeholder="Search records…"
             :loading="isSearching"
             class="w-full max-w-sm"
             @input="handleSearchInput"

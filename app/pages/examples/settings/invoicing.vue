@@ -60,7 +60,7 @@ defineShortcuts({
     >
       <UButton
         type="submit"
-        :label="saving ? 'Saving...' : 'Save changes'"
+        :label="saving ? 'Saving…' : 'Save changes'"
         :loading="saving"
         :disabled="!isDirty"
         class="w-fit lg:ms-auto"

@@ -128,12 +128,21 @@ function createParty(event: FormSubmitEvent<PartySchema>) {
   toast.add({ title: 'Party created', description: event.data.name, color: 'success', icon: 'i-lucide-check-circle' })
 }
 
+// Focus follows the change: a new row's item select, or after a removal, the remove
+// button now in that place (the item select when only one row is left).
+function focusRow(label: string) {
+  nextTick(() => document.querySelector<HTMLElement>(`[aria-label="${label}"]`)?.focus())
+}
+
 function addRow() {
   state.rows.push(emptyRow())
+  focusRow(`Item ${state.rows.length}`)
 }
 
 function removeRow(index: number) {
   state.rows.splice(index, 1)
+  const next = Math.min(index, state.rows.length - 1) + 1
+  focusRow(state.rows.length > 1 ? `Remove item ${next}` : `Item ${next}`)
 }
 
 const totals = computed(() => calculateInvoice(state.rows, state.discountType, state.discountValue))
@@ -527,13 +536,13 @@ defineShortcuts({
           >
             <UButton
               type="submit"
-              :label="saving === 'issue' ? 'Issuing...' : 'Issue invoice'"
+              :label="saving === 'issue' ? 'Issuing…' : 'Issue invoice'"
               :loading="saving === 'issue'"
               :disabled="!!saving"
             />
           </UTooltip>
           <UButton
-            :label="saving === 'draft' ? 'Saving...' : 'Save draft'"
+            :label="saving === 'draft' ? 'Saving…' : 'Save draft'"
             color="neutral"
             variant="outline"
             :loading="saving === 'draft'"

@@ -386,7 +386,7 @@ function preview(field: ProductField, value: string) {
 
           <div class="flex flex-wrap items-center gap-3">
             <UButton
-              :label="importing ? 'Importing...' : `Import ${pluralize(validCount, 'product', 'products')}`"
+              :label="importing ? 'Importing…' : `Import ${pluralize(validCount, 'product', 'products')}`"
               :loading="importing"
               :disabled="validCount === 0"
               @click="runImport"

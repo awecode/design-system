@@ -45,7 +45,7 @@ function resend() {
     description="Enter the email you sign in with. We'll send you a link to set a new password."
     :fields="fields"
     :schema="schema"
-    :submit="{ label: loading ? 'Sending...' : 'Send reset link', block: true }"
+    :submit="{ label: loading ? 'Sending…' : 'Send reset link', block: true }"
     :loading="loading"
     @submit="onSubmit"
   >

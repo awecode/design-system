@@ -240,7 +240,7 @@ async function sendInvite(event: FormSubmitEvent<InviteSchema>) {
           <UButton
             type="submit"
             form="invite-form"
-            :label="inviting ? 'Sending...' : 'Send invitation'"
+            :label="inviting ? 'Sending…' : 'Send invitation'"
             :loading="inviting"
           />
         </div>

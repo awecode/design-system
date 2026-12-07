@@ -48,7 +48,7 @@ async function onSubmit(_event: FormSubmitEvent<Schema>) {
     description="Choose a password you don't use anywhere else. A few unrelated words work well."
     :fields="fields"
     :schema="schema"
-    :submit="{ label: loading ? 'Saving...' : 'Reset password', block: true }"
+    :submit="{ label: loading ? 'Saving…' : 'Reset password', block: true }"
     :loading="loading"
     @submit="onSubmit"
   >

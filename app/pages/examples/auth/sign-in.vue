@@ -141,8 +141,8 @@ async function finish(event: FormSubmitEvent<z.output<typeof nameSchema>>) {
     separator="or"
     :schema="step === 'password' ? passwordSchema : emailSchema"
     :submit="step === 'password'
-      ? { label: loading ? 'Signing in...' : 'Sign in', block: true }
-      : { label: loading ? 'Sending...' : 'Continue with email', block: true }"
+      ? { label: loading ? 'Signing in…' : 'Sign in', block: true }
+      : { label: loading ? 'Sending…' : 'Continue with email', block: true }"
     :loading="loading"
     :validate-on="['input']"
     @submit="onSubmit"
@@ -222,7 +222,7 @@ async function finish(event: FormSubmitEvent<z.output<typeof nameSchema>>) {
     title="Check your email"
     :fields="codeFields"
     :schema="codeSchema"
-    :submit="{ label: loading ? 'Checking...' : 'Continue', block: true }"
+    :submit="{ label: loading ? 'Checking…' : 'Continue', block: true }"
     :loading="loading"
     @submit="verify"
   >
@@ -317,7 +317,7 @@ async function finish(event: FormSubmitEvent<z.output<typeof nameSchema>>) {
     description="Your account is ready. What should we call you?"
     :fields="nameFields"
     :schema="nameSchema"
-    :submit="{ label: loading ? 'Saving...' : 'Continue', block: true }"
+    :submit="{ label: loading ? 'Saving…' : 'Continue', block: true }"
     :loading="loading"
     @submit="finish"
   />

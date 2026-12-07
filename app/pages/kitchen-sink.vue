@@ -287,7 +287,7 @@ function showToast() {
             <UFormField label="With Icon">
               <UInput
                 icon="i-lucide-search"
-                placeholder="Search..."
+                placeholder="Search…"
                 class="w-full"
               />
             </UFormField>
@@ -316,7 +316,7 @@ function showToast() {
             </UFormField>
             <UFormField label="Textarea">
               <UTextarea
-                placeholder="Message..."
+                placeholder="Message…"
                 class="w-full"
               />
             </UFormField>

@@ -245,7 +245,7 @@ const statusItems = orderStatuses.map(s => ({ label: s, value: s, icon: orderSta
             >
               <UButton
                 type="submit"
-                :label="saving ? 'Creating...' : 'Create order'"
+                :label="saving ? 'Creating…' : 'Create order'"
                 :loading="saving"
               />
             </UTooltip>
@@ -268,7 +268,7 @@ const statusItems = orderStatuses.map(s => ({ label: s, value: s, icon: orderSta
           >
             <UButton
               type="submit"
-              :label="saving ? 'Saving...' : 'Save changes'"
+              :label="saving ? 'Saving…' : 'Save changes'"
               :loading="saving"
             />
           </UTooltip>

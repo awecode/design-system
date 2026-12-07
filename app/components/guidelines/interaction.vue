@@ -213,7 +213,7 @@ function onCommand(item: { label?: string }) {
           <div class="border border-default rounded-md overflow-hidden">
             <UCommandPalette
               :groups="commandGroups"
-              placeholder="Type a command or search..."
+              placeholder="Type a command or search…"
               class="h-64"
               @update:model-value="onCommand"
             />

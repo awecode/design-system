@@ -102,7 +102,7 @@ singleKeys.define({
       :groups="searchGroups"
       title="Command menu"
       description="Search pages and run actions."
-      placeholder="Type a command or search..."
+      placeholder="Type a command or search…"
     />
   </UDashboardGroup>
 </template>

@@ -41,10 +41,13 @@
             name="i-lucide-case-sensitive"
             class="text-muted size-5"
           />
-          Capitalization
+          Capitalization and punctuation
         </h3>
         <p class="text-sm text-muted">
           Strictly utilize <strong>Sentence case</strong> for modern, conversational interfaces. Apply this to all buttons, menus, form labels, and headings (e.g., "Create new project"). Reserve Title Case for proper nouns, brand names, and the page title.
+        </p>
+        <p class="text-sm text-muted mt-2">
+          Use the ellipsis character (…), not three dots, as in "Saving…" or "Search…".
         </p>
       </UCard>
       <UCard>

@@ -88,7 +88,7 @@ function copyReference() {
 
 const actions = computed<ButtonProps[]>(() => {
   const dashboard: ButtonProps = { label: 'Go to dashboard', to: '/examples/overview' }
-  const tryAgain: ButtonProps = { label: retrying.value ? 'Trying again...' : 'Try again', loading: retrying.value, onClick: retry }
+  const tryAgain: ButtonProps = { label: retrying.value ? 'Trying again…' : 'Try again', loading: retrying.value, onClick: retry }
 
   switch (page.value.key) {
     case '404':
@@ -97,7 +97,7 @@ const actions = computed<ButtonProps[]>(() => {
       return [
         accessRequested.value
           ? { label: 'Access requested', icon: 'i-lucide-check', disabled: true }
-          : { label: retrying.value ? 'Requesting...' : 'Request access', loading: retrying.value, onClick: requestAccess },
+          : { label: retrying.value ? 'Requesting…' : 'Request access', loading: retrying.value, onClick: requestAccess },
         { label: 'Switch account', color: 'neutral', variant: 'outline', to: '/examples/auth/sign-in' }
       ]
     case '500':
@@ -160,7 +160,7 @@ const actions = computed<ButtonProps[]>(() => {
               v-model:search-term="searchTerm"
               :groups="groups"
               :input="{ id: 'not-found-search' }"
-              placeholder="Search pages, orders and invoices..."
+              placeholder="Search pages, orders and invoices…"
               class="w-full max-w-xl max-h-80 text-left border border-default rounded-lg"
             />
           </template>
