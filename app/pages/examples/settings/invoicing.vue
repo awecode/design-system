@@ -71,6 +71,7 @@ defineShortcuts({
       <UFormField
         name="prefix"
         label="Number prefix"
+        hint="Optional"
         class="flex max-sm:flex-col justify-between items-start gap-4"
       >
         <UInput
@@ -83,6 +84,7 @@ defineShortcuts({
       <UFormField
         name="nextNumber"
         label="Next number"
+        required
         :description="`The next invoice will be ${nextInvoice}.`"
         class="flex max-sm:flex-col justify-between items-start gap-4"
       >
@@ -109,6 +111,7 @@ defineShortcuts({
       <UFormField
         name="terms"
         label="Terms"
+        hint="Optional"
         description="Printed at the bottom of every invoice."
         :help="`${state.terms?.length ?? 0}/500 characters`"
         class="flex max-sm:flex-col justify-between items-start gap-4"

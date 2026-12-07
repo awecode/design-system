@@ -250,7 +250,6 @@ defineShortcuts({
           <UFormField
             label="Payment mode"
             name="paymentMode"
-            required
           >
             <USelect
               v-model="state.paymentMode"
@@ -261,6 +260,7 @@ defineShortcuts({
           <UFormField
             label="Address"
             name="address"
+            hint="Optional"
             class="sm:col-span-2"
           >
             <UInput
@@ -446,6 +446,7 @@ defineShortcuts({
             <UFormField
               label="Remarks"
               name="remarks"
+              hint="Optional"
             >
               <UTextarea
                 v-model="state.remarks"
@@ -569,6 +570,7 @@ defineShortcuts({
             <UFormField
               label="Address"
               name="address"
+              hint="Optional"
             >
               <UInput
                 v-model="partyState.address"
@@ -579,6 +581,7 @@ defineShortcuts({
               <UFormField
                 label="Contact number"
                 name="contact"
+                hint="Optional"
               >
                 <UInput
                   v-model="partyState.contact"
@@ -589,6 +592,7 @@ defineShortcuts({
               <UFormField
                 label="Email"
                 name="email"
+                hint="Optional"
               >
                 <UInput
                   v-model="partyState.email"
@@ -600,6 +604,7 @@ defineShortcuts({
             <UFormField
               label="Tax identification number"
               name="taxId"
+              hint="Optional"
               help="PAN or VAT number"
             >
               <UInput

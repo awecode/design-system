@@ -92,6 +92,7 @@ defineShortcuts({
       <UFormField
         name="logo"
         label="Logo"
+        hint="Optional"
         description="PNG or JPG, at least 256 × 256 pixels."
         class="flex max-sm:flex-col justify-between items-start gap-4"
       >
@@ -119,6 +120,7 @@ defineShortcuts({
       <UFormField
         name="email"
         label="Email"
+        hint="Optional"
         description="Customers reply to this address."
         class="flex max-sm:flex-col justify-between items-start gap-4"
       >
@@ -133,6 +135,7 @@ defineShortcuts({
       <UFormField
         name="phone"
         label="Phone"
+        hint="Optional"
         class="flex max-sm:flex-col justify-between items-start gap-4"
       >
         <UInput
@@ -146,6 +149,7 @@ defineShortcuts({
       <UFormField
         name="address"
         label="Address"
+        hint="Optional"
         class="flex max-sm:flex-col justify-between items-start gap-4"
       >
         <UInput
@@ -158,6 +162,7 @@ defineShortcuts({
       <UFormField
         name="pan"
         label="PAN"
+        hint="Optional"
         description="Permanent Account Number, printed on tax invoices."
         class="flex max-sm:flex-col justify-between items-start gap-4"
       >
