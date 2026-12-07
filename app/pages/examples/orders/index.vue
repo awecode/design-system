@@ -742,7 +742,7 @@ defineShortcuts({
         class="absolute inset-x-0 bottom-4 z-10 flex justify-center px-4 pointer-events-none"
       >
         <div
-          role="toolbar"
+          role="group"
           aria-label="Bulk actions"
           class="pointer-events-auto flex items-center gap-1 rounded-md border border-default bg-default p-1 shadow-lg"
         >
