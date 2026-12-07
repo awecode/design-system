@@ -49,7 +49,7 @@ function remove(member: Member) {
 function rowActions(member: Member): DropdownMenuItem[][] {
   if (member.pending) {
     return [[
-      { label: 'Resend invitation', icon: 'i-lucide-send', onSelect: () => toast.add({ title: 'Invitation sent again', description: member.email, color: 'success', icon: 'i-lucide-check-circle' }) },
+      { label: 'Resend invitation', icon: 'i-lucide-send', onSelect: () => toast.add({ id: `invitation-resent-${member.email}`, title: 'Invitation sent again', description: member.email, color: 'success', icon: 'i-lucide-check-circle' }) },
       { label: 'Cancel invitation', icon: 'i-lucide-x', color: 'error', onSelect: () => remove(member) }
     ]]
   }

@@ -107,7 +107,7 @@ async function signedIn() {
 function resend() {
   if (resendWait.value) return
   startResendWait()
-  toast.add({ title: 'New link and code sent', description: email.value, color: 'success', icon: 'i-lucide-check-circle' })
+  toast.add({ id: 'code-resent', title: 'New link and code sent', description: email.value, color: 'success', icon: 'i-lucide-check-circle' })
 }
 
 function startOver() {

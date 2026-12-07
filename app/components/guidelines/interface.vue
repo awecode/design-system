@@ -544,7 +544,7 @@ const handleSignUp = () => {
             <li><strong>Errors never appear only in a toast.</strong> A form error shows beside its field. A failed page load shows in the page.</li>
             <li><strong>Removals use the neutral color.</strong> Green is for things added or completed.</li>
             <li><strong>Titles name the object in the past tense</strong>, such as "Order ORD-1048 deleted" or "Invitation sent". Keep them short.</li>
-            <li><strong>Skip the toast when the screen already shows the result</strong>, such as moving to the new record after saving.</li>
+            <li><strong>A short toast is fine after moving to the new record</strong>, but don't repeat what the page already says.</li>
             <li><strong>Repeat toasts replace each other</strong> instead of stacking, such as clicking "Send again" twice.</li>
           </ul>
           <UAlert

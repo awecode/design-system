@@ -83,7 +83,7 @@ async function requestAccess() {
 
 function copyReference() {
   copy(reference)
-  toast.add({ title: 'Reference copied', color: 'success', icon: 'i-lucide-check-circle' })
+  toast.add({ id: 'reference-copied', title: 'Reference copied', color: 'success', icon: 'i-lucide-check-circle' })
 }
 
 const actions = computed<ButtonProps[]>(() => {

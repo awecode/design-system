@@ -76,7 +76,7 @@ const doneIndicator = {
 
 async function copy(text: string, label: string) {
   await navigator.clipboard.writeText(text)
-  toast.add({ title: `${label} copied`, icon: 'i-lucide-copy' })
+  toast.add({ id: 'copied', title: `${label} copied`, icon: 'i-lucide-copy' })
 }
 
 // Delete applies immediately, returns to the list, and offers Undo.

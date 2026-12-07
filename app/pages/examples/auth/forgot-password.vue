@@ -34,7 +34,7 @@ async function onSubmit(event: FormSubmitEvent<Schema>) {
 function resend() {
   if (resendWait.value) return
   startResendWait()
-  toast.add({ title: 'Reset link sent again', description: sentTo.value, color: 'success', icon: 'i-lucide-check-circle' })
+  toast.add({ id: 'reset-link-resent', title: 'Reset link sent again', description: sentTo.value, color: 'success', icon: 'i-lucide-check-circle' })
 }
 </script>
 
