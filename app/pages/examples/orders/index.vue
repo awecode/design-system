@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { ContextMenuItem, DropdownMenuItem, TableColumn, TableRow, TabsItem } from '@nuxt/ui'
 import { refDebounced, useMagicKeys } from '@vueuse/core'
-import { getLocalTimeZone, parseDate, today, type CalendarDate } from '@internationalized/date'
+import { getLocalTimeZone, today } from '@internationalized/date'
 import { orderStatuses, orderStatusMeta, paymentMethods, paymentStatuses, paymentStatusColors, type Order, type OrderStatus, type PaymentStatus } from '~/composables/useExampleOrders'
 
 definePageMeta({ layout: 'dashboard' })
@@ -40,15 +40,6 @@ const viewTabs = computed<TabsItem[]>(() => views.map(v => ({
 // Search, filters and page start from the URL, so Back from an order brings them back.
 const { param, sync } = useListQuery()
 
-function paramDate(key: string) {
-  try {
-    const value = param(key)
-    return value ? parseDate(value) : undefined
-  } catch {
-    return undefined
-  }
-}
-
 // Filters. Search is debounced by 300ms as if each change queried the server.
 const search = ref(param('q') ?? '')
 const debouncedSearch = refDebounced(search, 300)
@@ -68,35 +59,36 @@ const paymentItems = [
   ...paymentStatuses.map(s => ({ label: s, value: s }))
 ]
 
-// Date range filter. An empty range means all dates.
-interface DateRange { start: CalendarDate | undefined, end: CalendarDate | undefined }
-const dateRange = shallowRef<DateRange>({ start: paramDate('from'), end: paramDate('to') })
+// Date range filter with the standard presets, per the "Date range filters" guideline.
+// All time by default, so a new order is never hidden. A custom range is kept as from/to.
+const todayIso = today(getLocalTimeZone()).toString()
+const earliestIso = computed(() => orders.value.reduce((min, o) => o.date < min ? o.date : min, todayIso))
+const datePreset = ref<DateRangePreset>(dateRangePresets.find(p => p.value === param('range'))?.value ?? 'all-time')
+const isIsoDate = (value: string | undefined): value is string => !!value && /^\d{4}-\d{2}-\d{2}$/.test(value) && !Number.isNaN(Date.parse(value))
+const fromParam = param('from')
+const toParam = param('to')
+const customRange = ref(isIsoDate(fromParam) && isIsoDate(toParam) ? { start: fromParam, end: toParam } : undefined)
 
-const now = today(getLocalTimeZone())
-const datePresets: { label: string, range: () => DateRange }[] = [
-  { label: 'Today', range: () => ({ start: now, end: now }) },
-  { label: 'Yesterday', range: () => ({ start: now.subtract({ days: 1 }), end: now.subtract({ days: 1 }) }) },
-  { label: 'Last 7 days', range: () => ({ start: now.subtract({ days: 6 }), end: now }) },
-  { label: 'Last 30 days', range: () => ({ start: now.subtract({ days: 29 }), end: now }) },
-  { label: 'This month', range: () => ({ start: now.set({ day: 1 }), end: now }) },
-  { label: 'This year', range: () => ({ start: now.set({ month: 1, day: 1 }), end: now }) },
-  { label: 'All time', range: () => ({ start: undefined, end: undefined }) }
-]
-
-function isPresetActive(preset: typeof datePresets[number]) {
-  const { start, end } = preset.range()
-  return dateRange.value.start?.toString() === start?.toString() && dateRange.value.end?.toString() === end?.toString()
-}
-
-const dateLabel = computed(() => {
-  const { start, end } = dateRange.value
-  if (!start) return 'All dates'
-  const preset = datePresets.find(isPresetActive)
-  if (preset) return preset.label
-  return end ? `${formatDate(start.toString())} – ${formatDate(end.toString())}` : formatDate(start.toString())
+// The dates the filter keeps, as YYYY-MM-DD, or undefined for all dates (also while Custom has no dates yet).
+const dateBounds = computed(() => {
+  if (datePreset.value === 'all-time' || (datePreset.value === 'custom' && !customRange.value)) return undefined
+  const { current } = resolveDateRange(datePreset.value, isoToDay(todayIso), {
+    earliest: isoToDay(earliestIso.value),
+    custom: customRange.value && { start: isoToDay(customRange.value.start), end: isoToDay(customRange.value.end) }
+  })
+  return { start: dayToIso(current.start), end: dayToIso(current.end) }
 })
 
-const hasFilters = computed(() => !!debouncedSearch.value || status.value !== 'all' || payment.value !== 'all' || !!dateRange.value.start)
+const dateLabel = computed(() => datePreset.value === 'custom' && customRange.value
+  ? formatDateRange(customRange.value.start, customRange.value.end)
+  : dateRangePresets.find(p => p.value === datePreset.value)?.label ?? '')
+
+function clearDate() {
+  datePreset.value = 'all-time'
+  customRange.value = undefined
+}
+
+const hasFilters = computed(() => !!debouncedSearch.value || status.value !== 'all' || payment.value !== 'all' || !!dateBounds.value)
 
 // Small screens: filters move into a drawer behind a "Filters" button showing the active count.
 // Each active filter also shows below the toolbar with a button to remove it, so the count
@@ -105,7 +97,7 @@ const filtersOpen = ref(false)
 const activeFilters = computed(() => [
   ...(status.value !== 'all' ? [{ label: status.value, icon: orderStatusMeta[status.value].icon, remove: () => { status.value = 'all' } }] : []),
   ...(payment.value !== 'all' ? [{ label: `Payment: ${payment.value}`, icon: 'i-lucide-credit-card', remove: () => { payment.value = 'all' } }] : []),
-  ...(dateRange.value.start ? [{ label: dateLabel.value, icon: 'i-lucide-calendar', remove: () => { dateRange.value = { start: undefined, end: undefined } } }] : [])
+  ...(dateBounds.value ? [{ label: dateLabel.value, icon: 'i-lucide-calendar', remove: clearDate }] : [])
 ])
 const activeFilterCount = computed(() => activeFilters.value.length)
 
@@ -123,7 +115,7 @@ async function removeFilter(index: number) {
 function clearDrawerFilters() {
   status.value = 'all'
   payment.value = 'all'
-  dateRange.value = { start: undefined, end: undefined }
+  clearDate()
 }
 
 function clearFilters() {
@@ -133,9 +125,9 @@ function clearFilters() {
 
 const filtered = computed(() => {
   const q = debouncedSearch.value.trim().toLowerCase()
-  // Order dates and CalendarDate.toString() are both YYYY-MM-DD, so string comparison works.
-  const from = dateRange.value.start?.toString()
-  const to = (dateRange.value.end ?? dateRange.value.start)?.toString()
+  // Order dates and the bounds are both YYYY-MM-DD, so string comparison works.
+  const from = dateBounds.value?.start
+  const to = dateBounds.value?.end
   return orders.value.filter(o =>
     viewStatuses.value.includes(o.status)
     && (status.value === 'all' || o.status === status.value)
@@ -162,14 +154,15 @@ const sorted = computed(() => {
 })
 const sortableHeader = useSortableHeader()
 
-watch([view, debouncedSearch, status, payment, dateRange, sorting], () => (page.value = 1))
+watch([view, debouncedSearch, status, payment, dateBounds, sorting], () => (page.value = 1))
 
 sync(() => ({
   q: debouncedSearch.value || undefined,
   status: status.value === 'all' ? undefined : status.value,
   payment: payment.value === 'all' ? undefined : payment.value,
-  from: dateRange.value.start?.toString(),
-  to: dateRange.value.end?.toString(),
+  range: datePreset.value === 'all-time' ? undefined : datePreset.value,
+  from: datePreset.value === 'custom' ? customRange.value?.start : undefined,
+  to: datePreset.value === 'custom' ? customRange.value?.end : undefined,
   page: page.value === 1 ? undefined : String(page.value),
   sort: sortValue(sorting.value[0])
 }))
@@ -494,23 +487,11 @@ defineShortcuts({
                   />
                 </UFormField>
                 <UFormField label="Date">
-                  <div class="flex flex-wrap gap-1 mb-2">
-                    <UButton
-                      v-for="preset in datePresets"
-                      :key="preset.label"
-                      :label="preset.label"
-                      :active="isPresetActive(preset)"
-                      color="neutral"
-                      variant="ghost"
-                      active-variant="soft"
-                      size="sm"
-                      @click="dateRange = preset.range()"
-                    />
-                  </div>
-                  <UCalendar
-                    v-model="dateRange"
-                    range
-                    :max-value="now"
+                  <DateRangeFilter
+                    v-model="datePreset"
+                    v-model:range="customRange"
+                    :min="earliestIso"
+                    :max="todayIso"
                   />
                 </UFormField>
               </div>
@@ -552,40 +533,12 @@ defineShortcuts({
               aria-label="Filter by payment status"
               class="w-40"
             />
-            <UPopover :content="{ align: 'start' }">
-              <UButton
-                :label="dateLabel"
-                icon="i-lucide-calendar"
-                trailing-icon="i-lucide-chevron-down"
-                color="neutral"
-                variant="outline"
-                aria-label="Filter by date"
-              />
-              <template #content>
-                <div class="flex divide-x divide-default">
-                  <div class="hidden sm:flex flex-col p-2">
-                    <UButton
-                      v-for="preset in datePresets"
-                      :key="preset.label"
-                      :label="preset.label"
-                      :active="isPresetActive(preset)"
-                      color="neutral"
-                      variant="ghost"
-                      active-variant="soft"
-                      @click="dateRange = preset.range()"
-                    />
-                  </div>
-                  <UCalendar
-                    v-model="dateRange"
-                    range
-                    :number-of-months="2"
-                    :max-value="now"
-                    :default-placeholder="now.subtract({ months: 1 })"
-                    class="p-2"
-                  />
-                </div>
-              </template>
-            </UPopover>
+            <DateRangeFilter
+              v-model="datePreset"
+              v-model:range="customRange"
+              :min="earliestIso"
+              :max="todayIso"
+            />
             <UButton
               v-if="hasFilters"
               label="Clear"
