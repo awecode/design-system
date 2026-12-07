@@ -17,10 +17,13 @@ if (!order.value) {
 
 useSeoMeta({ title: `${id} example` })
 
-// Previous and next follow the list order (newest first), for J and K.
-const index = computed(() => orders.value.findIndex(o => o.id === id))
-const previous = computed(() => orders.value[index.value - 1])
-const next = computed(() => orders.value[index.value + 1])
+// Previous and next (J and K) walk the list this order was opened from, with its search,
+// filters and sort. Opened any other way, they walk all orders, newest first.
+const listContext = useOrderListContext()
+const listIds = computed(() => listContext.value.ids.includes(id) ? listContext.value.ids : orders.value.map(o => o.id))
+const index = computed(() => listIds.value.indexOf(id))
+const previous = computed(() => orders.value.find(o => o.id === listIds.value[index.value - 1]))
+const next = computed(() => orders.value.find(o => o.id === listIds.value[index.value + 1]))
 
 // Properties change immediately and offer Undo, per the Bulk Actions guideline.
 function setProperty<K extends 'status' | 'paymentStatus'>(key: K, value: OrderStatus | PaymentStatus) {
@@ -80,7 +83,7 @@ async function copy(text: string, label: string) {
 function deleteOrder() {
   const undo = remove(id)
   undoToast.add({ title: `${id} deleted`, icon: 'i-lucide-trash-2' }, undo)
-  navigateTo('/examples/orders')
+  navigateTo(listContext.value.path)
 }
 
 const moreActions: DropdownMenuItem[][] = [
@@ -115,7 +118,7 @@ defineShortcuts({ meta_backspace: deleteOrder })
           <UDashboardSidebarCollapse />
         </template>
         <template #title>
-          <UBreadcrumb :items="[{ label: 'Orders', to: '/examples/orders' }, { label: id }]" />
+          <UBreadcrumb :items="[{ label: 'Orders', to: listContext.path }, { label: id }]" />
         </template>
         <template #right>
           <UTooltip

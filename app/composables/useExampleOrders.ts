@@ -120,3 +120,9 @@ export function useExampleOrders() {
 
   return { orders, save, remove }
 }
+
+// The orders list as last shown: its URL and its filtered rows in order. The order page uses
+// it so previous and next walk that list, and the breadcrumb returns to it with its filters.
+export function useOrderListContext() {
+  return useState<{ path: string, ids: string[] }>('order-list-context', () => ({ path: '/examples/orders', ids: [] }))
+}

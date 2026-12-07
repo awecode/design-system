@@ -37,8 +37,12 @@ const viewTabs = computed<TabsItem[]>(() => views.map(v => ({
   count: allRows.value.filter(r => inView(r, v)).length
 })))
 
+// Search and sort start from the URL, so Back from an invoice brings them back.
+// The sort is the column id, with a leading "-" for descending.
+const { param, sync } = useListQuery()
+
 // Search is debounced by 300ms as if each change queried the server.
-const search = ref('')
+const search = ref(param('q') ?? '')
 const debouncedSearch = refDebounced(search, 300)
 
 const filtered = computed(() => {
@@ -56,7 +60,14 @@ const resultStatus = computed(() => {
 })
 
 // Newest first by default. Date, Total and Due headers toggle sorting.
-const sorting = ref<{ id: string, desc: boolean }[]>([{ id: 'date', desc: true }])
+const sortParam = param('sort')?.match(/^(-?)(date|total|due)$/)
+const sorting = ref<{ id: string, desc: boolean }[]>([sortParam ? { id: sortParam[2]!, desc: !!sortParam[1] } : { id: 'date', desc: true }])
+
+sync(() => {
+  const sort = sorting.value[0]
+  const value = sort && `${sort.desc ? '-' : ''}${sort.id}`
+  return { q: debouncedSearch.value || undefined, sort: value === '-date' ? undefined : value }
+})
 
 const UButton = resolveComponent('UButton')
 function sortableHeader(label: string, align: 'left' | 'right' = 'left'): TableColumn<Row>['header'] {

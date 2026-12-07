@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { ContextMenuItem, DropdownMenuItem, TableColumn, TableRow, TabsItem } from '@nuxt/ui'
 import { refDebounced, useMagicKeys } from '@vueuse/core'
-import { getLocalTimeZone, today, type CalendarDate } from '@internationalized/date'
+import { getLocalTimeZone, parseDate, today, type CalendarDate } from '@internationalized/date'
 import { orderStatuses, orderStatusMeta, paymentMethods, paymentStatuses, paymentStatusColors, type Order, type OrderStatus, type PaymentStatus } from '~/composables/useExampleOrders'
 
 definePageMeta({ layout: 'dashboard' })
@@ -37,12 +37,24 @@ const viewTabs = computed<TabsItem[]>(() => views.map(v => ({
   count: loading.value ? undefined : orders.value.filter(o => (v.statuses as readonly OrderStatus[]).includes(o.status)).length
 })))
 
+// Search, filters and page start from the URL, so Back from an order brings them back.
+const { param, sync } = useListQuery()
+
+function paramDate(key: string) {
+  try {
+    const value = param(key)
+    return value ? parseDate(value) : undefined
+  } catch {
+    return undefined
+  }
+}
+
 // Filters. Search is debounced by 300ms as if each change queried the server.
-const search = ref('')
+const search = ref(param('q') ?? '')
 const debouncedSearch = refDebounced(search, 300)
 
 // The status filter only offers statuses in the current sub-list, and hides when there is just one.
-const status = ref<OrderStatus | 'all'>('all')
+const status = ref<OrderStatus | 'all'>(orderStatuses.find(s => s === param('status')) ?? 'all')
 const viewStatuses = computed<readonly OrderStatus[]>(() => currentView.value.statuses)
 const statusItems = computed(() => [
   { label: 'All order statuses', value: 'all', icon: 'i-lucide-list-filter' },
@@ -50,7 +62,7 @@ const statusItems = computed(() => [
 ])
 watch(view, () => (status.value = 'all'))
 
-const payment = ref<PaymentStatus | 'all'>('all')
+const payment = ref<PaymentStatus | 'all'>(paymentStatuses.find(s => s === param('payment')) ?? 'all')
 const paymentItems = [
   { label: 'All payments', value: 'all' },
   ...paymentStatuses.map(s => ({ label: s, value: s }))
@@ -58,7 +70,7 @@ const paymentItems = [
 
 // Date range filter. An empty range means all dates.
 interface DateRange { start: CalendarDate | undefined, end: CalendarDate | undefined }
-const dateRange = shallowRef<DateRange>({ start: undefined, end: undefined })
+const dateRange = shallowRef<DateRange>({ start: paramDate('from'), end: paramDate('to') })
 
 const now = today(getLocalTimeZone())
 const datePresets: { label: string, range: () => DateRange }[] = [
@@ -118,8 +130,24 @@ const filtered = computed(() => {
 
 // Traditional pagination, per the Pagination guideline for data tables.
 const pageSize = 10
-const page = ref(1)
+const page = ref(Math.max(1, Number.parseInt(param('page') ?? '') || 1))
 watch([view, debouncedSearch, status, payment, dateRange], () => (page.value = 1))
+
+sync(() => ({
+  q: debouncedSearch.value || undefined,
+  status: status.value === 'all' ? undefined : status.value,
+  payment: payment.value === 'all' ? undefined : payment.value,
+  from: dateRange.value.start?.toString(),
+  to: dateRange.value.end?.toString(),
+  page: page.value === 1 ? undefined : String(page.value)
+}))
+
+// Tell the order page which list it was opened from, for its previous and next.
+const listContext = useOrderListContext()
+watchEffect(() => {
+  if (route.path !== '/examples/orders') return
+  listContext.value = { path: route.fullPath, ids: filtered.value.map(o => o.id) }
+})
 
 // Announced to screen readers when filters, search or the page change (WCAG 4.1.3).
 // The region is always on the page, since screen readers only read changes to one that exists.
