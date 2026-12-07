@@ -108,10 +108,11 @@ async function finish(event: FormSubmitEvent<z.output<typeof nameSchema>>) {
   toast.add({ title: `Welcome, ${event.data.name.split(' ')[0]}`, color: 'success', icon: 'i-lucide-check-circle' })
   await navigateTo('/examples/overview')
 }
+
+// The form validates on input, not on blur: an error appearing as focus leaves would shift the link below mid-click.
 </script>
 
 <template>
-  <!-- No validation on blur: an error appearing as focus leaves would shift the link below mid-click. -->
   <UAuthForm
     v-if="step === 'email' || step === 'password'"
     title="Sign in to Acme Store"
