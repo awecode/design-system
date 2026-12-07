@@ -183,10 +183,10 @@ const handleSignUp = () => {
               name="i-lucide-panel-right-open"
               class="text-muted size-5"
             />
-            Modals vs. Slide-overs
+            Modals vs. slideovers
           </h4>
           <p class="text-sm text-muted mb-4">
-            Use modals exclusively for quick confirmations or simple inputs that block the immediate flow. Use slide-overs (drawers) for complex forms, deep detail views, or tasks that require referencing data from the underlying background page.
+            Use a modal for a quick confirmation or a simple input, such as renaming something. Use a slideover for a longer task tied to the page, such as viewing or editing one record, when keeping the list in view helps people keep their place. Both block the page behind them, so the task must make sense on its own.
           </p>
           <div class="flex flex-wrap gap-2">
             <UModal
@@ -216,7 +216,7 @@ const handleSignUp = () => {
               />
               <template #body>
                 <p class="text-sm text-muted">
-                  Slideover content goes here. Use it for deep detail views or complex forms.
+                  Slideover content goes here. Use it for a record's details or a longer form.
                 </p>
               </template>
             </USlideover>
