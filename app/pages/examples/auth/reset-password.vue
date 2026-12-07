@@ -5,22 +5,27 @@ import { z } from 'zod'
 definePageMeta({ layout: 'auth' })
 useSeoMeta({ title: 'Reset password example' })
 
+// One field with a show button, no confirm field: a typo can be fixed through "Forgot password".
 const fields: AuthFormField[] = [
-  { name: 'password', type: 'password', label: 'New password', autocomplete: 'new-password', autofocus: true, required: true },
-  { name: 'confirm', type: 'password', label: 'Confirm new password', autocomplete: 'new-password', required: true }
+  { name: 'password', type: 'password', label: 'New password', autocomplete: 'new-password', autofocus: true, required: true }
 ]
 
+// NIST SP 800-63B: a password that signs in on its own needs at least 15 characters and no
+// rules about letters, numbers or symbols. Long passphrases are fine, so there is no upper limit.
 // The same rules drive the live checklist and the validation.
 const rules = [
-  { label: 'At least 8 characters', test: (v: string) => v.length >= 8 },
-  { label: 'A letter', test: (v: string) => /[a-z]/i.test(v) },
-  { label: 'A number', test: (v: string) => /\d/.test(v) }
+  { label: 'At least 15 characters', test: (v: string) => v.length >= 15 }
 ]
 
+// A real app checks new passwords against known breaches on the server, for example with the
+// Have I Been Pwned range API, which never receives the full password. This demo rejects one.
+const BREACHED_DEMO_PASSWORD = 'password123456789'
+
 const schema = z.object({
-  password: z.string().refine(v => rules.every(r => r.test(v)), 'Meet all the requirements above'),
-  confirm: z.string()
-}).refine(data => data.password === data.confirm, { path: ['confirm'], message: 'Passwords don\'t match' })
+  password: z.string()
+    .refine(v => rules.every(r => r.test(v)), 'Enter at least 15 characters')
+    .refine(v => v.toLowerCase() !== BREACHED_DEMO_PASSWORD, 'This password has appeared in a data breach. Choose a different one.')
+})
 type Schema = z.output<typeof schema>
 
 const showPassword = ref(false)
@@ -39,7 +44,7 @@ async function onSubmit(_event: FormSubmitEvent<Schema>) {
 <template>
   <UAuthForm
     title="Set a new password"
-    description="Choose a password you don't use anywhere else."
+    description="Choose a password you don't use anywhere else. A few unrelated words work well."
     :fields="fields"
     :schema="schema"
     :submit="{ label: loading ? 'Saving...' : 'Reset password', block: true }"
