@@ -9,46 +9,6 @@
       Accessibility (a11y)
     </h2>
     <div class="grid md:grid-cols-2 gap-6">
-      <!-- Alt Text -->
-      <UCard
-        class="flex flex-col"
-      >
-        <h3 class="font-bold mb-2 flex items-center gap-2">
-          <UIcon
-            name="i-lucide-image"
-            class="text-muted size-5"
-          />
-          Image Alt Text
-        </h3>
-        <p class="text-sm text-muted mb-4 flex-grow">
-          Provide descriptive <code class="bg-muted/20 px-1 py-0.5 rounded font-mono text-xs">alt</code> text for all meaningful images to support screen readers. For purely decorative images that do not convey essential information, strictly use an empty <code class="bg-muted/20 px-1 py-0.5 rounded font-mono text-xs">alt=""</code> attribute so assistive technologies can safely skip them.
-        </p>
-        <div class="border-t border-default pt-4 flex flex-col gap-3">
-          <div class="space-y-1">
-            <span class="text-xs font-semibold flex items-center gap-1">
-              <UIcon
-                name="i-lucide-check-circle-2"
-                class="text-success"
-              /> Meaningful Image
-            </span>
-            <code class="block text-xs bg-muted/20 p-2 rounded font-mono text-muted overflow-x-auto whitespace-nowrap">
-              &lt;img src="revenue-chart.png" alt="Q3 Revenue Growth Chart" /&gt;
-            </code>
-          </div>
-          <div class="space-y-1">
-            <span class="text-xs font-semibold flex items-center gap-1">
-              <UIcon
-                name="i-lucide-check-circle-2"
-                class="text-success"
-              /> Decorative Image
-            </span>
-            <code class="block text-xs bg-muted/20 p-2 rounded font-mono text-muted overflow-x-auto whitespace-nowrap">
-              &lt;img src="background-blob.svg" alt="" /&gt;
-            </code>
-          </div>
-        </div>
-      </UCard>
-
       <UCard
         class="flex flex-col"
       >
@@ -87,6 +47,46 @@
             variant="ghost"
           />
         </UTooltip>
+      </UCard>
+
+      <!-- Alt Text -->
+      <UCard
+        class="flex flex-col"
+      >
+        <h3 class="font-bold mb-2 flex items-center gap-2">
+          <UIcon
+            name="i-lucide-image"
+            class="text-muted size-5"
+          />
+          Image Alt Text
+        </h3>
+        <p class="text-sm text-muted mb-4 flex-grow">
+          Provide descriptive <code class="bg-muted/20 px-1 py-0.5 rounded font-mono text-xs">alt</code> text for all meaningful images to support screen readers. For purely decorative images that do not convey essential information, strictly use an empty <code class="bg-muted/20 px-1 py-0.5 rounded font-mono text-xs">alt=""</code> attribute so assistive technologies can safely skip them.
+        </p>
+        <div class="border-t border-default pt-4 flex flex-col gap-3">
+          <div class="space-y-1">
+            <span class="text-xs font-semibold flex items-center gap-1">
+              <UIcon
+                name="i-lucide-check-circle-2"
+                class="text-success"
+              /> Meaningful Image
+            </span>
+            <code class="block text-xs bg-muted/20 p-2 rounded font-mono text-muted overflow-x-auto whitespace-nowrap">
+              &lt;img src="revenue-chart.png" alt="Q3 Revenue Growth Chart" /&gt;
+            </code>
+          </div>
+          <div class="space-y-1">
+            <span class="text-xs font-semibold flex items-center gap-1">
+              <UIcon
+                name="i-lucide-check-circle-2"
+                class="text-success"
+              /> Decorative Image
+            </span>
+            <code class="block text-xs bg-muted/20 p-2 rounded font-mono text-muted overflow-x-auto whitespace-nowrap">
+              &lt;img src="background-blob.svg" alt="" /&gt;
+            </code>
+          </div>
+        </div>
       </UCard>
 
       <UCard>
