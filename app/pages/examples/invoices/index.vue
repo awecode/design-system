@@ -49,6 +49,12 @@ const filtered = computed(() => {
   )
 })
 
+// Announced to screen readers when the search or view changes (WCAG 4.1.3).
+const resultStatus = computed(() => {
+  if (filtered.value.length) return pluralize(filtered.value.length, 'invoice', 'invoices')
+  return debouncedSearch.value ? 'No invoices match your search' : currentView.value.emptyTitle
+})
+
 // Newest first by default. Date, Total and Due headers toggle sorting.
 const sorting = ref<{ id: string, desc: boolean }[]>([{ id: 'date', desc: true }])
 
@@ -281,7 +287,14 @@ definePageCommands('Invoices', () => [{
       </UTable>
 
       <p
+        role="status"
+        class="sr-only"
+      >
+        {{ resultStatus }}
+      </p>
+      <p
         v-if="filtered.length"
+        aria-hidden="true"
         class="text-sm text-muted"
       >
         {{ pluralize(filtered.length, 'invoice', 'invoices') }}

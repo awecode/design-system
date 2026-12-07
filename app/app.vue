@@ -26,6 +26,8 @@ defineShortcuts({ meta_z: undo })
 
 <template>
   <UApp :toaster="{ position: 'top-right' }">
+    <!-- Tells screen reader users the new page title after each client-side navigation. -->
+    <NuxtRouteAnnouncer />
     <NuxtLayout>
       <NuxtPage />
     </NuxtLayout>

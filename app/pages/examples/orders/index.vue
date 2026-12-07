@@ -120,6 +120,14 @@ const filtered = computed(() => {
 const pageSize = 10
 const page = ref(1)
 watch([view, debouncedSearch, status, payment, dateRange], () => (page.value = 1))
+
+// Announced to screen readers when filters, search or the page change (WCAG 4.1.3).
+// The region is always on the page, since screen readers only read changes to one that exists.
+const resultStatus = computed(() => {
+  if (loading.value) return ''
+  if (filtered.value.length) return `Showing ${rangeStart.value}–${rangeEnd.value} of ${pluralize(filtered.value.length, 'order', 'orders')}`
+  return hasFilters.value ? 'No orders match your filters' : currentView.value.emptyTitle
+})
 const rows = computed(() => filtered.value.slice((page.value - 1) * pageSize, page.value * pageSize))
 const rangeStart = computed(() => filtered.value.length ? (page.value - 1) * pageSize + 1 : 0)
 const rangeEnd = computed(() => Math.min(page.value * pageSize, filtered.value.length))
@@ -653,11 +661,20 @@ defineShortcuts({
         </UTable>
       </UContextMenu>
 
+      <p
+        role="status"
+        class="sr-only"
+      >
+        {{ resultStatus }}
+      </p>
       <div
         v-if="!loading && filtered.length"
         class="flex flex-wrap items-center justify-between gap-4"
       >
-        <p class="text-sm text-muted">
+        <p
+          aria-hidden="true"
+          class="text-sm text-muted"
+        >
           Showing {{ rangeStart }}–{{ rangeEnd }} of {{ pluralize(filtered.length, 'order', 'orders') }}
         </p>
         <UPagination

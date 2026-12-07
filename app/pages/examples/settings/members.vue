@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { DropdownMenuItem, FormSubmitEvent } from '@nuxt/ui'
+import { refDebounced } from '@vueuse/core'
 import { z } from 'zod'
 import { memberRoleDescriptions, type Member, type MemberRole } from '~/composables/useExampleSettings'
 
@@ -14,6 +15,12 @@ const filtered = computed(() => {
   const query = search.value.trim().toLowerCase()
   return members.value.filter(m => !query || m.name.toLowerCase().includes(query) || m.email.toLowerCase().includes(query))
 })
+
+// Announced to screen readers once typing pauses, so each keystroke isn't read out (WCAG 4.1.3).
+const resultStatus = refDebounced(computed(() => {
+  if (!search.value.trim()) return ''
+  return filtered.value.length ? `${pluralize(filtered.value.length, 'member', 'members')} found` : 'No members found'
+}), 500)
 
 // There is one owner. Ownership moves through a separate transfer flow, so the owner's role is fixed here.
 const roleItems = (['Admin', 'Member'] as const).map(r => ({ value: r, label: r, description: memberRoleDescriptions[r] }))
@@ -107,6 +114,12 @@ async function sendInvite(event: FormSubmitEvent<InviteSchema>) {
         />
       </template>
 
+      <p
+        role="status"
+        class="sr-only"
+      >
+        {{ resultStatus }}
+      </p>
       <ul
         v-if="filtered.length"
         role="list"

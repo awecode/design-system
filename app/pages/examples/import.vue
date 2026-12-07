@@ -127,6 +127,14 @@ function startOver() {
   step.value = 0
 }
 
+// Each step replaces the last, so move focus to the new step's heading. Otherwise focus
+// falls back to the top of the page and screen reader users lose their place.
+const stepHeadingIds = ['upload-title', 'match-title', 'review-title', 'done-title']
+watch(step, async (value) => {
+  await nextTick()
+  document.getElementById(stepHeadingIds[value]!)?.focus()
+})
+
 // Leaving after a file is loaded but before importing asks first.
 const inProgress = computed(() => step.value === 1 || step.value === 2)
 
@@ -180,7 +188,8 @@ function preview(field: ProductField, value: string) {
           <div>
             <h2
               id="upload-title"
-              class="font-semibold text-highlighted"
+              tabindex="-1"
+              class="font-semibold text-highlighted outline-none"
             >
               Upload a file
             </h2>
@@ -226,7 +235,8 @@ function preview(field: ProductField, value: string) {
           <div>
             <h2
               id="match-title"
-              class="font-semibold text-highlighted"
+              tabindex="-1"
+              class="font-semibold text-highlighted outline-none"
             >
               Match columns
             </h2>
@@ -305,7 +315,8 @@ function preview(field: ProductField, value: string) {
           <div>
             <h2
               id="review-title"
-              class="font-semibold text-highlighted"
+              tabindex="-1"
+              class="font-semibold text-highlighted outline-none"
             >
               Review
             </h2>
@@ -353,10 +364,12 @@ function preview(field: ProductField, value: string) {
                   :highlight="!!errors.get(row.original.line)?.[field.key]"
                   :aria-label="`${field.label}, row ${row.original.line}`"
                   :aria-invalid="!!errors.get(row.original.line)?.[field.key]"
+                  :aria-describedby="errors.get(row.original.line)?.[field.key] ? `error-${row.original.line}-${field.key}` : undefined"
                   class="w-full"
                 />
                 <p
                   v-if="errors.get(row.original.line)?.[field.key]"
+                  :id="`error-${row.original.line}-${field.key}`"
                   class="text-xs text-error mt-1"
                 >
                   {{ errors.get(row.original.line)?.[field.key] }}
@@ -403,6 +416,13 @@ function preview(field: ProductField, value: string) {
 
         <!-- 4. Done -->
         <section v-else>
+          <h2
+            id="done-title"
+            tabindex="-1"
+            class="sr-only"
+          >
+            Import complete
+          </h2>
           <UEmpty
             icon="i-lucide-circle-check"
             :title="`${pluralize(rows.length - skipped.length, 'product', 'products')} imported`"
