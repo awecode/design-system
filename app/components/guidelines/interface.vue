@@ -81,7 +81,7 @@ const handleSignUp = () => {
               <code class="bg-muted/20 px-1.5 py-0.5 rounded text-xs font-mono">z-40</code> Dropdowns
             </li>
             <li class="flex items-center gap-2">
-              <code class="bg-muted/20 px-1.5 py-0.5 rounded text-xs font-mono">z-50</code> Sticky Headers
+              <code class="bg-muted/20 px-1.5 py-0.5 rounded text-xs font-mono">z-50</code> Sticky headers
             </li>
             <li class="flex items-center gap-2">
               <code class="bg-muted/20 px-1.5 py-0.5 rounded text-xs font-mono">z-[100]</code> Modals
@@ -106,7 +106,7 @@ const handleSignUp = () => {
           </p>
           <ul class="text-sm text-muted space-y-3 list-none">
             <li>
-              <strong class="block mb-1">Prose/Reading</strong>
+              <strong class="block mb-1">Prose/reading</strong>
               Use <code class="bg-muted/20 px-1 py-0.5 rounded">max-w-3xl</code> to maintain an optimal reading line length.
             </li>
             <li>
@@ -117,6 +117,26 @@ const handleSignUp = () => {
               <strong class="block mb-1">Forms</strong>
               Use <code class="bg-muted/20 px-1 py-0.5 rounded">max-w-3xl</code>, aligned to the start of the content area rather than centered, so the form shares its left edge with the list it came from. Use <code class="bg-muted/20 px-1 py-0.5 rounded">max-w-5xl</code> only when the form contains a line-items table, which needs the extra room for its columns.
             </li>
+          </ul>
+        </UCard>
+
+        <!-- App Shell -->
+        <UCard>
+          <h4 class="font-bold mb-2 flex items-center gap-2">
+            <UIcon
+              name="i-lucide-panel-left"
+              class="text-muted size-5"
+            />
+            App shell
+          </h4>
+          <p class="text-sm text-muted mb-3">
+            Apps use <code class="bg-muted/20 px-1 py-0.5 rounded">UDashboardGroup</code> with a sidebar on the left and one <code class="bg-muted/20 px-1 py-0.5 rounded">UDashboardPanel</code> per page.
+          </p>
+          <ul class="text-sm text-muted space-y-2 list-disc pl-5">
+            <li>The sidebar holds the app name, the search button for the command menu, the main pages in groups, settings at the bottom, and the user menu in the footer.</li>
+            <li>It is <code class="bg-muted/20 px-1 py-0.5 rounded">collapsible</code> to icons, with tooltips that show each page's name and shortcut. The collapse button sits at the start of each page's top bar.</li>
+            <li>It is <code class="bg-muted/20 px-1 py-0.5 rounded">resizable</code> by dragging its edge. Because the collapse button changes it without dragging, this meets the accessibility rule on dragging.</li>
+            <li>Each page's top bar shows its title or breadcrumb. On small screens the sidebar opens as a menu.</li>
           </ul>
         </UCard>
 

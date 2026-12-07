@@ -37,6 +37,8 @@ singleKeys.define({
 
 <template>
   <UDashboardGroup>
+    <!-- Drag-to-resize is fine for WCAG 2.5.7 (dragging movements): the collapse button
+         in each page's top bar changes the sidebar without dragging. -->
     <UDashboardSidebar
       collapsible
       role="navigation"
