@@ -19,7 +19,7 @@
           name="i-lucide-ruler"
           class="size-6 text-muted"
         />
-        Design System & Best Practices
+        Design system & best practices
       </h2>
 
       <p class="text-sm text-muted max-w-4xl mb-4">

@@ -6,14 +6,14 @@
         name="i-lucide-type"
         class="size-6 text-muted"
       />
-      Brand Naming & Terminology
+      Brand naming & terminology
     </h2>
 
     <div class="grid md:grid-cols-2 gap-8">
       <!-- Dos & Donts block -->
       <div class="space-y-4">
         <h3 class="text-lg font-semibold">
-          Writing the Brand Name
+          Writing the brand name
         </h3>
         <p class="text-muted text-sm">
           The brand name is a proper noun and should always be written with a single upper-case 'A', accompanied by lower-case letters.
@@ -52,7 +52,7 @@
               name="i-lucide-info"
               class="size-5 text-muted"
             />
-            Casing Exceptions
+            Casing exceptions
           </h3>
           <div class="grid grid-cols-2 gap-4 text-sm mt-3">
             <div class="border border-default p-3 rounded-md shadow-sm">
@@ -87,7 +87,7 @@
                 class="size-5 text-muted"
               />
               <h3 class="font-bold">
-                Legal Entities
+                Legal entities
               </h3>
             </div>
           </template>

@@ -51,7 +51,7 @@ const openAsyncModal = () => {
   <section class="space-y-6">
     <div>
       <h3 class="text-xl font-bold mb-4 pb-2">
-        Data Loading & Processing
+        Data loading & processing
       </h3>
       <p class="text-sm text-muted max-w-4xl">
         Always provide immediate visual feedback for all user interactions. Utilize skeletons, loading icons, and progress indicators to clearly communicate system status and assure users that their action has been registered while work completes in the background.
@@ -68,7 +68,7 @@ const openAsyncModal = () => {
             name="i-lucide-database-zap"
             class="text-muted size-5"
           />
-          Optimistic Loading & SWR
+          Optimistic loading & SWR
         </h4>
         <p class="text-sm text-muted mb-0 flex-grow">
           Implement Stale-While-Revalidate (SWR) patterns for frequently accessed entities. Save repetitive data (e.g., task assignees, tags) locally. Render the UI immediately from the local cache while silently fetching updates in the background using Nuxt's <code class="bg-muted/20 px-1 py-0.5 rounded font-mono text-xs">useAsyncData</code> or <code class="bg-muted/20 px-1 py-0.5 rounded font-mono text-xs">useFetch</code>.
@@ -84,7 +84,7 @@ const openAsyncModal = () => {
             name="i-lucide-loader"
             class="text-muted size-5"
           />
-          Skeletons & Initial Load States
+          Skeletons & initial load states
         </h4>
         <p class="text-sm text-muted mb-4 flex-grow">
           Always provide structural visual feedback during initial data fetches using Skeletons or loading indicators. <strong>Never display an empty "No Data" state while a request is still pending</strong>, as this confuses users and creates visual jarring when data finally populates.
@@ -109,14 +109,14 @@ const openAsyncModal = () => {
             name="i-lucide-mouse-pointer-click"
             class="text-muted size-5"
           />
-          Action Feedback
+          Action feedback
         </h4>
         <p class="text-sm text-muted mb-4 flex-grow">
           Consistently communicate processing status for user interactions. Apply the <code class="bg-muted/20 px-1 py-0.5 rounded font-mono text-xs">loading</code> prop to buttons triggering asynchronous operations. During this state, disable alternative actions (like cancel buttons) to prevent interrupted or orphaned requests.
         </p>
         <div class="border-t border-default pt-4 flex gap-3">
           <UButton
-            label="Save Changes"
+            label="Save changes"
             :loading="isActionLoading"
             @click="simulateAction"
           />
@@ -138,7 +138,7 @@ const openAsyncModal = () => {
             name="i-lucide-app-window"
             class="text-muted size-5"
           />
-          Asynchronous Modals
+          Asynchronous modals
         </h4>
         <p class="text-sm text-muted mb-4 flex-grow">
           Always render modals and slide-overs immediately upon user interaction. If the component requires remote data, display internal loading states (such as skeletons) within the modal instead of delaying its appearance. Delaying the render causes unresponsive UI feedback and confuses users.
@@ -147,7 +147,7 @@ const openAsyncModal = () => {
           <UModal v-model:open="isAsyncModalOpen">
             <!-- The trigger button goes in the default slot -->
             <UButton
-              label="View Details"
+              label="View details"
               color="neutral"
               variant="outline"
               @click="openAsyncModal"
@@ -159,7 +159,7 @@ const openAsyncModal = () => {
                 <template #header>
                   <div class="flex items-center justify-between">
                     <h3 class="font-bold">
-                      Record Details
+                      Record details
                     </h3>
                     <UButton
                       color="neutral"
@@ -204,7 +204,7 @@ const openAsyncModal = () => {
             name="i-lucide-keyboard"
             class="text-muted size-5"
           />
-          Search & Input Debouncing
+          Search & input debouncing
         </h4>
         <p class="text-sm text-muted mb-4 flex-grow">
           Enforce a <strong>300ms debounce</strong> delay on all text inputs that trigger server-side queries. This standardizes API performance across the application, prevents race conditions, and ensures the UI remains responsive while the user is actively typing.
@@ -230,7 +230,7 @@ const openAsyncModal = () => {
             name="i-lucide-list-checks"
             class="text-muted size-5"
           />
-          Bulk Actions
+          Bulk actions
         </h4>
         <p class="text-sm text-muted mb-4">
           Lists that support actions on many records show a checkbox on every row, using the table's built-in row selection. When anything is selected, a floating bar appears at the bottom of the list with the count and the available actions.

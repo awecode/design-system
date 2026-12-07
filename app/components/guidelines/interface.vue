@@ -47,7 +47,7 @@ const handleSignUp = () => {
     <!-- 1. Layout & Structural Foundations -->
     <section>
       <h3 class="text-xl font-bold mb-4 pb-2">
-        Layout & Structural Foundations
+        Layout & structural foundations
       </h3>
       <div class="grid md:grid-cols-3 gap-6">
         <!-- Spacing Scale -->
@@ -57,7 +57,7 @@ const handleSignUp = () => {
               name="i-lucide-ruler"
               class="text-muted size-5"
             />
-            Spacing Scale
+            Spacing scale
           </h4>
           <p class="text-sm text-muted">
             All layouts use the <strong>4px/8px</strong> grid system (Tailwind's default). Maintain visual rhythm by using consistent even-numbered gaps like <code class="bg-muted/20 px-1 py-0.5 rounded">gap-4</code> (16px) or <code class="bg-muted/20 px-1 py-0.5 rounded">gap-6</code> (24px) for component spacing. This 4px multiplier strictly applies to internal padding (<code class="bg-muted/20 px-1 py-0.5 rounded">p-*</code>) and external margins (<code class="bg-muted/20 px-1 py-0.5 rounded">m-*</code>) as well. Avoid odd numbers.
@@ -71,7 +71,7 @@ const handleSignUp = () => {
               name="i-lucide-layers"
               class="text-muted size-5"
             />
-            Z-Index Hierarchy
+            Z-index hierarchy
           </h4>
           <p class="text-sm text-muted mb-3">
             The following standardized z-index scale is strictly enforced to prevent overlapping components and visual bugs:
@@ -99,7 +99,7 @@ const handleSignUp = () => {
               name="i-lucide-monitor"
               class="text-muted size-5"
             />
-            Max Widths
+            Max widths
           </h4>
           <p class="text-sm text-muted mb-3">
             Use the following standardized container widths based on the content context:
@@ -126,7 +126,7 @@ const handleSignUp = () => {
               name="i-lucide-scaling"
               class="text-muted size-5"
             />
-            Border Radii
+            Border radii
           </h3>
           <p class="text-sm text-muted">
             Utilize a constrained border-radius scale to maintain a professional yet approachable aesthetic. With Nuxt UI configuration, the global default is <code class="bg-muted/20 px-1 py-0.5 rounded">0.2rem</code> via the <code class="bg-muted/20 px-1 py-0.5 rounded">--ui-radius</code> variable. Ensure consistency across cards, inputs, and modals.
@@ -140,7 +140,7 @@ const handleSignUp = () => {
               name="i-lucide-layers"
               class="text-muted size-5"
             />
-            Surfaces & Elevation
+            Surfaces & elevation
           </h3>
           <p class="text-sm text-muted">
             Keep page surfaces flat. Separate regions with borders (<code class="bg-muted/20 px-1 py-0.5 rounded">border-default</code>) and background shifts (<code class="bg-muted/20 px-1 py-0.5 rounded">bg-elevated</code>) rather than adding shadows or nesting cards. Menus, popovers, modals, and toasts already carry their own elevation in Nuxt UI, so leave those as they are.
@@ -154,7 +154,7 @@ const handleSignUp = () => {
     <!-- 2. Display & Navigation Patterns -->
     <section>
       <h3 class="text-xl font-bold mb-4 pb-2">
-        Display & Navigation Patterns
+        Display & navigation patterns
       </h3>
       <div class="grid md:grid-cols-2 gap-6">
         <UCard>
@@ -170,11 +170,11 @@ const handleSignUp = () => {
           </p>
           <div class="flex flex-wrap gap-2">
             <UModal
-              title="Modal Example"
-              description="This is a simple modal dialog."
+              title="Rename project"
+              description="A quick input that blocks the page until it is done."
             >
               <UButton
-                label="Open Modal"
+                label="Rename project"
                 color="neutral"
                 variant="outline"
               />
@@ -186,11 +186,11 @@ const handleSignUp = () => {
             </UModal>
 
             <USlideover
-              title="Slideover Example"
-              description="This is a side drawer."
+              title="Order details"
+              description="A detail view that keeps the list visible behind it."
             >
               <UButton
-                label="Open Slideover"
+                label="View order details"
                 color="neutral"
                 variant="outline"
               />
@@ -209,7 +209,7 @@ const handleSignUp = () => {
               name="i-lucide-list-ordered"
               class="text-muted size-5"
             />
-            Pagination vs. Infinite Scroll
+            Pagination vs. infinite scroll
           </h4>
           <p class="text-sm text-muted">
             Implement traditional pagination for data tables where users need to skip to specific pages or reference exact locations. Reserve infinite scroll for feed-like interfaces or continuous discovery streams where exact positioning is irrelevant.
@@ -223,13 +223,13 @@ const handleSignUp = () => {
             <UIcon
               name="i-lucide-folder-tree"
               class="text-muted"
-            /> Expand / Collapse Components
+            /> Expand / collapse components
           </h4>
           <p class="text-sm text-muted mb-3">
             For elements that toggle states, use the down chevron when it is collapsed, and the up chevron when it is expanded.
           </p>
           <UAccordion
-            :items="[{ label: 'Toggle Details', content: 'Here is the expanded content demonstrating the automatic chevron toggle.' }]"
+            :items="[{ label: 'Toggle details', content: 'Here is the expanded content demonstrating the automatic chevron toggle.' }]"
             size="sm"
             color="neutral"
             variant="outline"
@@ -242,7 +242,7 @@ const handleSignUp = () => {
               name="i-lucide-more-horizontal"
               class="text-muted size-5"
             />
-            Text Truncation
+            Text truncation
           </h4>
           <p class="text-sm text-muted">
             When long text has to fit a small space, such as a table cell or a small card, cut it to one line with an ellipsis. The full text must still be reachable without hovering: on the record's own page, in its preview, or by wrapping where there is room. A tooltip with the full text is a convenience for mouse users, never the only way to read it, because keyboard and touch users can't open a tooltip on plain text. Wrap text to the next line in detail views and longer prose.
@@ -255,7 +255,7 @@ const handleSignUp = () => {
               name="i-lucide-mouse-pointer-click"
               class="text-muted size-5"
             />
-            First Column Links to the Record
+            First column links to the record
           </h4>
           <div class="text-sm text-muted space-y-3 mb-4">
             <p>
@@ -311,7 +311,7 @@ const handleSignUp = () => {
               name="i-lucide-calendar-range"
               class="text-muted size-5"
             />
-            Date Range Filters
+            Date range filters
           </h4>
           <div class="text-sm text-muted space-y-3 mb-4">
             <p>
@@ -340,7 +340,7 @@ const handleSignUp = () => {
     <!-- 3. Forms & Actions -->
     <section>
       <h3 class="text-xl font-bold mb-4 pb-2">
-        Forms & Actions
+        Forms & actions
       </h3>
       <div class="grid md:grid-cols-2 gap-6">
         <div>
@@ -364,7 +364,7 @@ const handleSignUp = () => {
                 name="i-lucide-trash-2"
                 class="text-muted size-5"
               />
-              Destructive Actions
+              Destructive actions
             </h4>
             <p class="text-sm text-muted mb-4">
               Do not interrupt people for actions they can take back. When a delete or archive is recoverable, apply it immediately and show a toast with an <strong>Undo</strong> action, however many items it affects. Ask for confirmation in a dialog only when the action is permanent, even for a single item. Destructive buttons use the <code class="bg-muted/20 px-1 py-0.5 rounded">error</code> color and must never be the default focused element.
@@ -414,7 +414,7 @@ const handleSignUp = () => {
             <UIcon
               name="i-lucide-check-square"
               class="text-muted"
-            /> Form Submissions
+            /> Form submissions
           </h4>
           <ul class="text-sm text-muted space-y-2 list-disc list-inside mb-4">
             <li>Keep submit buttons enabled. On submit, show every error next to its field and move focus to the first one with <code class="bg-muted/20 px-1 py-0.5 rounded">@error="focusFirstError"</code>. A disabled button cannot say why it is disabled, and fields not touched yet show no error.</li>
@@ -449,7 +449,7 @@ const handleSignUp = () => {
             <UIcon
               name="i-lucide-save"
               class="text-muted"
-            /> Saving Settings
+            /> Saving settings
           </h4>
           <ul class="text-sm text-muted space-y-2 list-disc list-inside">
             <li><strong>Fields that belong together save together.</strong> A group such as the business details is one form with one <strong>Save changes</strong> button at the top right of the group, including any selects inside it. The button stays disabled until something changes. Leaving with unsaved changes asks first.</li>
@@ -472,7 +472,7 @@ const handleSignUp = () => {
     <!-- 4. System Feedback & Error States -->
     <section>
       <h3 class="text-xl font-bold mb-4 pb-2">
-        System Feedback & Error States
+        System feedback & error states
       </h3>
       <div class="grid md:grid-cols-2 gap-6">
         <UCard
@@ -482,7 +482,7 @@ const handleSignUp = () => {
             <UIcon
               name="i-lucide-bell-ring"
               class="text-muted"
-            /> Alerts & Notifications
+            /> Alerts & notifications
           </h4>
           <p class="text-sm text-muted mb-4">
             Use top-right <strong>Toast Notifications</strong> exclusively for temporary success states or transient feedback. Keep them to a short title. When the action can be reversed, show the toast with <code class="bg-muted/20 px-1 py-0.5 rounded">useUndoToast</code>: it stays until dismissed instead of closing after 5 seconds, and <kbd class="font-mono text-xs">⌘Z</kbd> runs the latest Undo from anywhere outside a text field. Use inline <strong>Alerts</strong> (using the <code>outline</code> variant) for persistent, page-level issues or warnings that require user resolution.
@@ -502,7 +502,7 @@ const handleSignUp = () => {
               name="i-lucide-layout-list"
               class="text-muted size-5"
             />
-            Empty States
+            Empty states
           </h4>
           <p class="text-sm text-muted mb-4">
             When a table or list has no data, never leave it completely blank. Always include a relevant icon or illustration, a concise helpful message explaining the empty state, and a clear call-to-action (CTA) to help the user create their first item. Use <code class="bg-muted/20 px-1 py-0.5 rounded">UEmpty</code>, and show the CTA's keyboard shortcut next to it.
@@ -530,7 +530,7 @@ const handleSignUp = () => {
               name="i-lucide-server-crash"
               class="text-muted size-5"
             />
-            404 & 500 Pages
+            404 & 500 pages
           </h4>
           <p class="text-sm text-muted">
             Dead ends and server errors should stay friendly and helpful. Clearly explain what went wrong without exposing technical details, and always include a prominent action that takes users back to the Dashboard or Homepage. For example, 404 pages can intelligently extract segments or slugs from the broken URL and enable searching for it.

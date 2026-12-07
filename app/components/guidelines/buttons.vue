@@ -14,7 +14,7 @@ const saveOptions = [
   <!-- Buttons & CTAs -->
   <section class="space-y-6">
     <h3 class="text-xl font-bold mb-4 pb-2">
-      Buttons & Call to Actions (CTAs)
+      Buttons & calls to action (CTAs)
     </h3>
     <div class="grid md:grid-cols-2 gap-6">
       <!-- Primary vs Secondary -->
@@ -26,17 +26,17 @@ const saveOptions = [
             name="i-lucide-mouse-pointer-click"
             class="text-muted size-5"
           />
-          Primary vs. Secondary Actions
+          Primary vs. secondary actions
         </h4>
         <p class="text-sm text-muted mb-4 flex-grow">
           Establish a clear visual hierarchy by restricting interfaces to a single primary action per view or form. Use the <code class="bg-muted/20 px-1 py-0.5 rounded font-mono text-xs">solid</code> primary variant to draw focus to the main objective, and relegate all alternative actions to <code class="bg-muted/20 px-1 py-0.5 rounded font-mono text-xs">outline</code> or <code class="bg-muted/20 px-1 py-0.5 rounded font-mono text-xs">soft</code> secondary variants.
         </p>
         <div class="border-t border-default pt-4 flex gap-3">
           <UButton
-            label="Save Changes"
+            label="Save changes"
           />
           <UButton
-            label="Export Data"
+            label="Export data"
             color="neutral"
             variant="outline"
           />
@@ -52,14 +52,14 @@ const saveOptions = [
             name="i-lucide-ghost"
             class="text-muted size-5"
           />
-          The Ghost Variant
+          The ghost variant
         </h4>
         <p class="text-sm text-muted mb-4 flex-grow">
           Utilize the <code class="bg-muted/20 px-1 py-0.5 rounded font-mono text-xs">ghost</code> variant for actions of low importance, such as "Cancel", "Back", or "Skip". This reduces visual clutter while ensuring the action remains accessible without competing with primary or secondary objectives.
         </p>
         <div class="border-t border-default pt-4 flex items-center gap-3">
           <UButton
-            label="Submit Form"
+            label="Send request"
           />
           <UButton
             label="Cancel"
@@ -78,7 +78,7 @@ const saveOptions = [
             name="i-lucide-chevron-down-square"
             class="text-muted size-5"
           />
-          Split Buttons & Dropdowns
+          Split buttons & dropdowns
         </h4>
         <p class="text-sm text-muted mb-4 flex-grow">
           Use split buttons when you have more than two related tasks. They keep the primary action instantly accessible, while grouping alternatives in a dropdown. The main button triggers the default action (e.g., “Save”), and the chevron opens less common options.
@@ -86,7 +86,7 @@ const saveOptions = [
         <div class="border-t border-default pt-4 flex gap-3">
           <div class="inline-flex">
             <UButton
-              label="Save Changes"
+              label="Save changes"
               class="rounded-r-none"
             />
 
@@ -112,7 +112,7 @@ const saveOptions = [
             name="i-lucide-sparkles"
             class="text-muted size-5"
           />
-          Icons within Buttons
+          Icons within buttons
         </h4>
         <p class="text-sm text-muted mb-4 flex-grow">
           Enhance button scannability by including a leading or trailing icon, but avoid overusing them. When using a standalone icon button without a label, always pair it with a tooltip and an <code class="bg-muted/20 px-1 py-0.5 rounded font-mono text-xs">aria-label</code> for accessibility.
@@ -123,7 +123,7 @@ const saveOptions = [
             icon="i-lucide-download"
           />
           <UButton
-            label="Next Step"
+            label="Next step"
             trailing-icon="i-lucide-arrow-right"
             color="neutral"
             variant="outline"

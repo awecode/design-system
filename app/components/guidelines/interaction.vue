@@ -47,7 +47,7 @@ function onCommand(item: { label?: string }) {
     <!-- Density & restraint -->
     <section>
       <h3 class="text-xl font-bold mb-4 pb-2">
-        Density & Restraint
+        Density & restraint
       </h3>
       <div class="grid md:grid-cols-2 gap-6">
         <UCard>
@@ -56,7 +56,7 @@ function onCommand(item: { label?: string }) {
               name="i-lucide-rows-3"
               class="text-muted size-5"
             />
-            Information Density
+            Information density
           </h4>
           <p class="text-sm text-muted">
             Keep screens compact by how you lay them out, not by resizing components. Use Nuxt UI's default component sizes (tables use the compact row padding from the shared <code class="bg-muted/20 px-1 py-0.5 rounded">app.config.ts</code>), and get density from layout choices: single-line table rows, secondary details in <code class="bg-muted/20 px-1 py-0.5 rounded">text-muted</code> next to the main value instead of on a new line, no cards nested inside cards, and no large heading above app content when the top bar already shows the page title.
@@ -69,7 +69,7 @@ function onCommand(item: { label?: string }) {
               name="i-lucide-palette"
               class="text-muted size-5"
             />
-            Color Restraint
+            Color restraint
           </h4>
           <p class="text-sm text-muted mb-4">
             Interface chrome is neutral: backgrounds, borders, navigation, and icons use the neutral scale. Color is reserved for meaning: the one primary action in a view, status, priority, and errors. Do not tint whole sections, and do not use the primary color for decoration such as heading icons or borders.
@@ -96,7 +96,7 @@ function onCommand(item: { label?: string }) {
               name="i-lucide-circle-dot"
               class="text-muted size-5"
             />
-            Status Indicators
+            Status indicators
           </h4>
           <p class="text-sm text-muted mb-4">
             Show a status with an <code class="bg-muted/20 px-1 py-0.5 rounded">outline</code> <code class="bg-muted/20 px-1 py-0.5 rounded">UBadge</code> that has a leading icon, so it reads without relying on color. Use the same icon for the same stage across every workflow: dashed circle for not started, empty circle for to do, dotted circle for in progress, check for done, and cross for cancelled.
@@ -131,7 +131,7 @@ function onCommand(item: { label?: string }) {
     <!-- Keyboard -->
     <section>
       <h3 class="text-xl font-bold mb-4 pb-2">
-        Keyboard First
+        Keyboard first
       </h3>
       <div class="grid md:grid-cols-2 gap-6">
         <UCard>
@@ -140,7 +140,7 @@ function onCommand(item: { label?: string }) {
               name="i-lucide-keyboard"
               class="text-muted size-5"
             />
-            Shortcuts for Frequent Actions
+            Shortcuts for frequent actions
           </h4>
           <p class="text-sm text-muted mb-4">
             Every frequent action gets a shortcut. Use single keys for global actions and a <UKbd value="G" />-then-key sequence for navigation. Shortcuts never fire while the user is typing in a field. People can turn single-key shortcuts off in the user menu, because speech input users dictate words that would trigger them (WCAG 2.1.4). Register single-key shortcuts with <code class="bg-muted/20 px-1 py-0.5 rounded">useSingleKeyShortcuts().define</code> and hide their hints with its <code class="bg-muted/20 px-1 py-0.5 rounded">kbds</code>. Shortcuts with <UKbd value="meta" /> use <code class="bg-muted/20 px-1 py-0.5 rounded">defineShortcuts</code> and always work. Give every single-key shortcut a matching command with <code class="bg-muted/20 px-1 py-0.5 rounded">definePageCommands</code>, so the command menu still reaches it when they are off. In a real app, save the on/off choice with the user's preferences so it follows them to every device.
@@ -173,7 +173,7 @@ function onCommand(item: { label?: string }) {
               name="i-lucide-eye"
               class="text-muted size-5"
             />
-            Discoverable Shortcuts
+            Discoverable shortcuts
           </h4>
           <p class="text-sm text-muted mb-4">
             Show the shortcut wherever the action appears: in button tooltips (<code class="bg-muted/20 px-1 py-0.5 rounded">UTooltip</code> <code class="bg-muted/20 px-1 py-0.5 rounded">kbds</code>), in menu items, and in the command menu. People learn shortcuts by seeing them next to the action they already use.
@@ -205,7 +205,7 @@ function onCommand(item: { label?: string }) {
               name="i-lucide-command"
               class="text-muted size-5"
             />
-            Command Menu
+            Command menu
           </h4>
           <p class="text-sm text-muted mb-4">
             Every app has a command menu on <UKbd value="meta" /> <UKbd value="K" /> that searches pages and actions. List actions for the current page and selection first, then navigation. Use <code class="bg-muted/20 px-1 py-0.5 rounded">UDashboardSearch</code> in dashboards or <code class="bg-muted/20 px-1 py-0.5 rounded">UCommandPalette</code> elsewhere.
@@ -226,7 +226,7 @@ function onCommand(item: { label?: string }) {
               name="i-lucide-mouse-pointer-2"
               class="text-muted size-5"
             />
-            Context Menus
+            Context menus
           </h4>
           <p class="text-sm text-muted mb-4">
             Right-clicking a row or card opens the same actions as its <UIcon

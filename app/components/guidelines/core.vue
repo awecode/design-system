@@ -40,7 +40,7 @@ function copyToClipboard(text: string, id: string) {
         name="i-lucide-palette"
         class="size-6 text-muted"
       />
-      Core Visual Identity
+      Core visual identity
     </h2>
 
     <div class="grid md:grid-cols-2 gap-6">
@@ -50,7 +50,7 @@ function copyToClipboard(text: string, id: string) {
             name="i-lucide-swatch-book"
             class="text-muted size-5"
           />
-          Color Palette
+          Color palette
         </h3>
         <p class="text-sm text-muted mb-4">
           Our primary UI color is a warm terracotta/copper (hue ~39). Neutral colors map exclusively to warm stone grays. Semantic colors (success, warning, error, info) communicate system state.
@@ -63,7 +63,7 @@ function copyToClipboard(text: string, id: string) {
               <UIcon
                 name="i-lucide-sun"
                 class="size-3.5"
-              /> Light Mode
+              /> Light mode
             </h4>
 
             <div class="space-y-4">
@@ -105,7 +105,7 @@ function copyToClipboard(text: string, id: string) {
               <UIcon
                 name="i-lucide-moon"
                 class="size-3.5"
-              /> Dark Mode
+              /> Dark mode
             </h4>
 
             <div class="space-y-4">
@@ -188,7 +188,7 @@ function copyToClipboard(text: string, id: string) {
     <div class="mt-10 p-6 rounded-xl border border-default bg-muted/20 flex flex-col sm:flex-row items-center justify-between gap-6">
       <div class="space-y-1 text-center sm:text-left">
         <h4 class="font-bold text-default">
-          Implementation Ready
+          Implementation ready
         </h4>
         <p class="text-sm text-muted">
           Need to apply these brand colors and fonts to your Nuxt or Tailwind project?
@@ -197,7 +197,7 @@ function copyToClipboard(text: string, id: string) {
       </div>
       <UButton
         to="/config"
-        label="View Configuration"
+        label="View configuration"
         icon="i-lucide-settings"
         size="lg"
         variant="subtle"

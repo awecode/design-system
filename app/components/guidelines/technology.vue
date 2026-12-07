@@ -6,7 +6,7 @@
         name="i-lucide-blocks"
         class="size-6 text-muted"
       />
-      Preferred Libraries
+      Preferred libraries
     </h2>
     <div class="grid md:grid-cols-3 gap-6">
       <UCard
@@ -34,7 +34,7 @@
           class="size-8 text-muted mb-4"
         />
         <h3 class="text-lg font-bold mb-2">
-          Lucide Icons
+          Lucide icons
         </h3>
         <p class="text-muted text-sm relative z-10">
           Standard UI actions use
@@ -60,7 +60,7 @@
           class="size-8 text-muted mb-4"
         />
         <h3 class="text-lg font-bold mb-2">
-          Quasar Framework
+          Quasar framework
         </h3>
         <p class="text-muted text-sm relative z-10">
           Reserved for a few enterprise software where its comprehensive components accelerate development.

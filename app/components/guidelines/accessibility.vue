@@ -16,7 +16,7 @@
           <UIcon
             name="i-lucide-contrast"
             class="text-muted"
-          /> Contrast Ratio
+          /> Contrast ratio
         </h3>
         <p class="text-sm text-muted">
           Ensure all UI elements meet <NuxtLink
@@ -34,7 +34,7 @@
           <UIcon
             name="i-lucide-message-square"
             class="text-muted"
-          /> Icons & Tooltips
+          /> Icons & tooltips
         </h3>
         <p class="text-sm text-muted mb-3">
           Use a tooltip for icons without text. Include an `aria-label` to suggest screen readers what the icon does.
@@ -58,7 +58,7 @@
             name="i-lucide-image"
             class="text-muted size-5"
           />
-          Image Alt Text
+          Image alt text
         </h3>
         <p class="text-sm text-muted mb-4 flex-grow">
           Provide descriptive <code class="bg-muted/20 px-1 py-0.5 rounded font-mono text-xs">alt</code> text for all meaningful images to support screen readers. For purely decorative images that do not convey essential information, strictly use an empty <code class="bg-muted/20 px-1 py-0.5 rounded font-mono text-xs">alt=""</code> attribute so assistive technologies can safely skip them.
@@ -69,7 +69,7 @@
               <UIcon
                 name="i-lucide-check-circle-2"
                 class="text-success"
-              /> Meaningful Image
+              /> Meaningful image
             </span>
             <code class="block text-xs bg-muted/20 p-2 rounded font-mono text-muted overflow-x-auto whitespace-nowrap">
               &lt;img src="revenue-chart.png" alt="Q3 Revenue Growth Chart" /&gt;
@@ -80,7 +80,7 @@
               <UIcon
                 name="i-lucide-check-circle-2"
                 class="text-success"
-              /> Decorative Image
+              /> Decorative image
             </span>
             <code class="block text-xs bg-muted/20 p-2 rounded font-mono text-muted overflow-x-auto whitespace-nowrap">
               &lt;img src="background-blob.svg" alt="" /&gt;
@@ -94,7 +94,7 @@
           <UIcon
             name="i-lucide-list-checks"
             class="text-muted"
-          /> More Checks
+          /> More checks
         </h3>
         <p class="text-sm text-muted mb-3">
           Nuxt UI components handle keyboard use, focus, and names for their own parts. These depend on how you build the page.
