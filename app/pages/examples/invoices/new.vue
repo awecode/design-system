@@ -408,7 +408,7 @@ defineShortcuts({
                       </UTooltip>
                     </td>
                   </tr>
-                  <tr :class="{ 'border-b border-default': index < state.rows.length - 1 }">
+                  <tr :class="{ 'border-b border-muted': index < state.rows.length - 1 }">
                     <td
                       colspan="6"
                       class="pb-3 pe-2"
