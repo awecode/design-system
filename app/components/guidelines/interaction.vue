@@ -143,7 +143,7 @@ function onCommand(item: { label?: string }) {
             Shortcuts for Frequent Actions
           </h4>
           <p class="text-sm text-muted mb-4">
-            Every frequent action gets a shortcut. Use single keys for global actions and a <UKbd value="G" />-then-key sequence for navigation. Shortcuts never fire while the user is typing in a field. Register them with <code class="bg-muted/20 px-1 py-0.5 rounded">defineShortcuts</code>.
+            Every frequent action gets a shortcut. Use single keys for global actions and a <UKbd value="G" />-then-key sequence for navigation. Shortcuts never fire while the user is typing in a field. People can turn single-key shortcuts off in the user menu, because speech input users dictate words that would trigger them (WCAG 2.1.4). Register single-key shortcuts with <code class="bg-muted/20 px-1 py-0.5 rounded">useSingleKeyShortcuts().define</code> and hide their hints with its <code class="bg-muted/20 px-1 py-0.5 rounded">kbds</code>. Shortcuts with <UKbd value="meta" /> use <code class="bg-muted/20 px-1 py-0.5 rounded">defineShortcuts</code> and always work.
           </p>
           <ul class="border-t border-default pt-4 text-sm space-y-2">
             <li class="flex items-center justify-between">

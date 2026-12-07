@@ -7,12 +7,13 @@ import { invoiceAmounts } from '~/composables/useExampleInvoices'
 export function useExampleSearch() {
   const { orders } = useExampleOrders()
   const { invoices } = useExampleInvoices()
+  const singleKeys = useSingleKeyShortcuts()
 
   const groups = computed<CommandPaletteGroup<CommandPaletteItem>[]>(() => [{
     id: 'actions',
     label: 'Actions',
     items: [
-      { label: 'Create order', icon: 'i-lucide-plus', kbds: ['C'], to: '/examples/orders/new' },
+      { label: 'Create order', icon: 'i-lucide-plus', kbds: singleKeys.kbds(['C']), to: '/examples/orders/new' },
       { label: 'Create invoice', icon: 'i-lucide-plus', to: '/examples/invoices/new' },
       { label: 'Import products', icon: 'i-lucide-file-up', to: '/examples/import' }
     ]
@@ -20,10 +21,10 @@ export function useExampleSearch() {
     id: 'navigation',
     label: 'Go to',
     items: [
-      { label: 'Dashboard', icon: 'i-lucide-layout-dashboard', kbds: ['G', 'D'], to: '/examples/overview' },
-      { label: 'Orders', icon: 'i-lucide-shopping-cart', kbds: ['G', 'O'], to: '/examples/orders' },
-      { label: 'Invoices', icon: 'i-lucide-file-text', kbds: ['G', 'I'], to: '/examples/invoices' },
-      { label: 'Settings', icon: 'i-lucide-settings', kbds: ['G', 'S'], to: '/examples/settings' },
+      { label: 'Dashboard', icon: 'i-lucide-layout-dashboard', kbds: singleKeys.kbds(['G', 'D']), to: '/examples/overview' },
+      { label: 'Orders', icon: 'i-lucide-shopping-cart', kbds: singleKeys.kbds(['G', 'O']), to: '/examples/orders' },
+      { label: 'Invoices', icon: 'i-lucide-file-text', kbds: singleKeys.kbds(['G', 'I']), to: '/examples/invoices' },
+      { label: 'Settings', icon: 'i-lucide-settings', kbds: singleKeys.kbds(['G', 'S']), to: '/examples/settings' },
       { label: 'All examples', icon: 'i-lucide-arrow-left', to: '/examples' }
     ]
   }, {

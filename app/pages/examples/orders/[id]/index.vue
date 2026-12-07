@@ -88,12 +88,13 @@ const moreActions: DropdownMenuItem[][] = [
   [{ label: 'Delete', icon: 'i-lucide-trash-2', color: 'error', kbds: ['meta', 'backspace'], onSelect: deleteOrder }]
 ]
 
-defineShortcuts({
+const singleKeys = useSingleKeyShortcuts()
+singleKeys.define({
   e: () => navigateTo(`/examples/orders/${id}/edit`),
   j: () => next.value && navigateTo(`/examples/orders/${next.value.id}`),
-  k: () => previous.value && navigateTo(`/examples/orders/${previous.value.id}`),
-  meta_backspace: deleteOrder
+  k: () => previous.value && navigateTo(`/examples/orders/${previous.value.id}`)
 })
+defineShortcuts({ meta_backspace: deleteOrder })
 </script>
 
 <template>
@@ -112,7 +113,7 @@ defineShortcuts({
         <template #right>
           <UTooltip
             text="Previous order"
-            :kbds="['K']"
+            :kbds="singleKeys.kbds(['K'])"
           >
             <UButton
               icon="i-lucide-chevron-up"
@@ -125,7 +126,7 @@ defineShortcuts({
           </UTooltip>
           <UTooltip
             text="Next order"
-            :kbds="['J']"
+            :kbds="singleKeys.kbds(['J'])"
           >
             <UButton
               icon="i-lucide-chevron-down"
@@ -138,7 +139,7 @@ defineShortcuts({
           </UTooltip>
           <UTooltip
             text="Edit order"
-            :kbds="['E']"
+            :kbds="singleKeys.kbds(['E'])"
           >
             <UButton
               :to="`/examples/orders/${id}/edit`"

@@ -1,10 +1,11 @@
 <script setup lang="ts">
 import type { DropdownMenuItem } from '@nuxt/ui'
 
-// Signed-in user at the bottom of the sidebar: account email, appearance, and sign out.
+// Signed-in user at the bottom of the sidebar: account email, appearance, shortcuts, and sign out.
 defineProps<{ collapsed?: boolean }>()
 
 const colorMode = useColorMode()
+const singleKeys = useSingleKeyShortcuts()
 
 const user = { name: 'Sita Sharma', email: 'sita@acme.com.np' }
 
@@ -30,6 +31,16 @@ const items = computed<DropdownMenuItem[][]>(() => [[
       colorMode.preference = mode.value
     }
   }))
+}, {
+  // Speech input users can turn off shortcuts that a dictated word would trigger (WCAG 2.1.4).
+  label: 'Single-key shortcuts',
+  icon: 'i-lucide-keyboard',
+  type: 'checkbox' as const,
+  checked: singleKeys.enabled.value,
+  onSelect(event: Event) {
+    event.preventDefault()
+    singleKeys.enabled.value = !singleKeys.enabled.value
+  }
 }], [
   { label: 'Sign out', icon: 'i-lucide-log-out', to: '/examples/auth/sign-in' }
 ]])
@@ -39,7 +50,7 @@ const items = computed<DropdownMenuItem[][]>(() => [[
   <UDropdownMenu
     :items="items"
     :content="{ align: 'center', collisionPadding: 12 }"
-    :ui="{ content: collapsed ? 'w-48' : 'w-(--reka-dropdown-menu-trigger-width)' }"
+    :ui="{ content: collapsed ? 'w-48' : 'min-w-(--reka-dropdown-menu-trigger-width)' }"
   >
     <UButton
       :avatar="{ alt: user.name }"

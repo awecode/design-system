@@ -104,7 +104,8 @@ function rowActions(row: Row): DropdownMenuItem[][] {
 
 const searchInput = useTemplateRef('searchInput')
 
-defineShortcuts({
+const singleKeys = useSingleKeyShortcuts()
+singleKeys.define({
   'c': () => navigateTo('/examples/invoices/new'),
   '/': () => searchInput.value?.inputRef?.focus()
 })
@@ -154,7 +155,7 @@ defineShortcuts({
         <template #right>
           <UTooltip
             text="Create invoice"
-            :kbds="['C']"
+            :kbds="singleKeys.kbds(['C'])"
           >
             <!-- Small screens: icon only -->
             <UButton
@@ -181,7 +182,7 @@ defineShortcuts({
             @keydown.esc="($event.target as HTMLInputElement).blur()"
           >
             <template
-              v-if="!search"
+              v-if="!search && singleKeys.enabled.value"
               #trailing
             >
               <UKbd value="/" />
@@ -261,7 +262,10 @@ defineShortcuts({
                 color="neutral"
                 variant="outline"
               />
-              <span class="text-xs text-dimmed">or press <UKbd value="C" /></span>
+              <span
+                v-if="singleKeys.enabled.value"
+                class="text-xs text-dimmed"
+              >or press <UKbd value="C" /></span>
             </template>
           </UEmpty>
         </template>

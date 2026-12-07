@@ -233,11 +233,13 @@ function deleteOrder(order: Order) {
 }
 
 // The ⋯ menu and the right-click menu share the same actions, order, and shortcuts.
+const singleKeys = useSingleKeyShortcuts()
+
 function rowActions(order: Order): DropdownMenuItem[][] {
   return [
     [
       { label: 'Preview', icon: 'i-lucide-eye', onSelect: () => openPreview(order) },
-      { label: 'Edit', icon: 'i-lucide-pencil', kbds: ['E'], to: `/examples/orders/${order.id}/edit` }
+      { label: 'Edit', icon: 'i-lucide-pencil', kbds: singleKeys.kbds(['E']), to: `/examples/orders/${order.id}/edit` }
     ],
     [{ label: 'Delete', icon: 'i-lucide-trash-2', color: 'error', kbds: ['meta', 'backspace'], onSelect: () => deleteOrder(order) }]
   ]
@@ -264,13 +266,15 @@ function onHover(_e: Event, row: TableRow<Order> | null) {
 
 const searchInput = useTemplateRef('searchInput')
 
-defineShortcuts({
+singleKeys.define({
   'c': () => navigateTo('/examples/orders/new'),
-  '/': () => searchInput.value?.inputRef?.focus(),
   'e': () => hovered.value && navigateTo(`/examples/orders/${hovered.value.id}/edit`),
   'x': () => hovered.value && (rowSelection.value = { ...rowSelection.value, [hovered.value.id]: !rowSelection.value[hovered.value.id] }),
-  'escape': () => selectedIds.value.length && !previewOpen.value && clearSelection(),
-  'meta_backspace': () => {
+  '/': () => searchInput.value?.inputRef?.focus()
+})
+defineShortcuts({
+  escape: () => selectedIds.value.length && !previewOpen.value && clearSelection(),
+  meta_backspace: () => {
     if (selectedIds.value.length) deleteSelected()
     else if (hovered.value) deleteOrder(hovered.value)
   }
@@ -327,7 +331,7 @@ defineShortcuts({
         <template #right>
           <UTooltip
             text="Create order"
-            :kbds="['C']"
+            :kbds="singleKeys.kbds(['C'])"
           >
             <!-- Small screens: icon only -->
             <UButton
@@ -354,7 +358,7 @@ defineShortcuts({
             @keydown.esc="($event.target as HTMLInputElement).blur()"
           >
             <template
-              v-if="!search"
+              v-if="!search && singleKeys.enabled.value"
               #trailing
             >
               <UKbd value="/" />
@@ -630,7 +634,10 @@ defineShortcuts({
                   color="neutral"
                   variant="outline"
                 />
-                <span class="text-xs text-dimmed">or press <UKbd value="C" /></span>
+                <span
+                  v-if="singleKeys.enabled.value"
+                  class="text-xs text-dimmed"
+                >or press <UKbd value="C" /></span>
               </template>
             </UEmpty>
           </template>

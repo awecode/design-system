@@ -1,12 +1,14 @@
 <script setup lang="ts">
 import type { NavigationMenuItem } from '@nuxt/ui'
 
+const singleKeys = useSingleKeyShortcuts()
+
 // Only Dashboard, Orders, Invoices, Settings, the Import wizard, Sign-in and Error pages are built. The rest show what a full app sidebar looks like.
 // Main menu: the app's pages, then other examples. Groups get a separator.
-const mainItems: NavigationMenuItem[][] = [[
-  { label: 'Dashboard', icon: 'i-lucide-layout-dashboard', to: '/examples/overview', tooltip: { text: 'Dashboard', kbds: ['G', 'D'] } },
-  { label: 'Orders', icon: 'i-lucide-shopping-cart', to: '/examples/orders', tooltip: { text: 'Orders', kbds: ['G', 'O'] } },
-  { label: 'Invoices', icon: 'i-lucide-file-text', to: '/examples/invoices', tooltip: { text: 'Invoices', kbds: ['G', 'I'] } },
+const mainItems = computed<NavigationMenuItem[][]>(() => [[
+  { label: 'Dashboard', icon: 'i-lucide-layout-dashboard', to: '/examples/overview', tooltip: { text: 'Dashboard', kbds: singleKeys.kbds(['G', 'D']) } },
+  { label: 'Orders', icon: 'i-lucide-shopping-cart', to: '/examples/orders', tooltip: { text: 'Orders', kbds: singleKeys.kbds(['G', 'O']) } },
+  { label: 'Invoices', icon: 'i-lucide-file-text', to: '/examples/invoices', tooltip: { text: 'Invoices', kbds: singleKeys.kbds(['G', 'I']) } },
   { label: 'Customers', icon: 'i-lucide-users', disabled: true },
   { label: 'Products', icon: 'i-lucide-package', disabled: true }
 ], [
@@ -16,16 +18,16 @@ const mainItems: NavigationMenuItem[][] = [[
   { label: 'Sign-in', icon: 'i-lucide-log-in', to: '/examples/auth/sign-in' },
   { label: 'Error pages', icon: 'i-lucide-triangle-alert', to: '/examples/errors/404' },
   { label: 'All examples', icon: 'i-lucide-arrow-left', to: '/examples' }
-]]
+]])
 
-const settingsItems: NavigationMenuItem[] = [
-  { label: 'Settings', icon: 'i-lucide-settings', to: '/examples/settings', tooltip: { text: 'Settings', kbds: ['G', 'S'] } }
-]
+const settingsItems = computed<NavigationMenuItem[]>(() => [
+  { label: 'Settings', icon: 'i-lucide-settings', to: '/examples/settings', tooltip: { text: 'Settings', kbds: singleKeys.kbds(['G', 'S']) } }
+])
 
 // Command menu (⌘K).
 const { groups: searchGroups } = useExampleSearch()
 
-defineShortcuts({
+singleKeys.define({
   'g-d': () => navigateTo('/examples/overview'),
   'g-o': () => navigateTo('/examples/orders'),
   'g-i': () => navigateTo('/examples/invoices'),
