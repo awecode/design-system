@@ -31,7 +31,7 @@
           Currency formatting
         </h3>
         <p class="text-sm text-muted">
-          Standardize currency displays with the symbol immediately preceding the amount and comma separators for thousands. Include exactly two decimal places for exact financial values (e.g., <code class="bg-muted/20 px-1 py-0.5 rounded">$1,000.00</code>), and drop the decimals only in high-level, whole-number summaries (e.g., <code class="bg-muted/20 px-1 py-0.5 rounded">$1,000</code>). NPR and INR may use lakh and crore grouping, as in <code class="bg-muted/20 px-1 py-0.5 rounded">Rs 1,23,456.00</code>. <code class="bg-muted/20 px-1 py-0.5 rounded">formatCurrency</code> handles this.
+          Standardize currency displays with the symbol immediately preceding the amount and comma separators for thousands. Include exactly two decimal places for exact financial values (e.g., <code class="bg-muted/20 px-1 py-0.5 rounded">$1,000.00</code>), and drop the decimals only in high-level, whole-number summaries (e.g., <code class="bg-muted/20 px-1 py-0.5 rounded">$1,000</code>). NPR and INR may use lakh and crore grouping, as in <code class="bg-muted/20 px-1 py-0.5 rounded">Rs 1,23,456.00</code>.
         </p>
       </UCard>
 
