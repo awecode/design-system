@@ -73,7 +73,7 @@ async function onSubmit(event: FormSubmitEvent<{ email: string, password?: strin
 const codeFields: AuthFormField[] = [
   { name: 'code', type: 'otp', label: 'Code', length: 6, required: true }
 ]
-const codeSchema = z.object({ code: z.array(z.number()).refine(v => v.length === 6, 'Enter all 6 digits') })
+const codeSchema = z.object({ code: z.array(z.number(), { error: 'Enter all 6 digits' }).refine(v => v.length === 6, 'Enter all 6 digits') })
 
 // Demo: any code works, except 000000. The fifth wrong code in a row locks codes.
 async function verify(event: FormSubmitEvent<z.output<typeof codeSchema>>) {
