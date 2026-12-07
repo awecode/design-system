@@ -9,6 +9,7 @@ useSeoMeta({ title: 'Orders example' })
 
 const { orders, remove } = useExampleOrders()
 const toast = useToast()
+const undoToast = useUndoToast()
 
 // Simulated initial fetch: show the table loading state, never an empty state, while pending.
 const loading = ref(true)
@@ -186,11 +187,10 @@ function bulkUpdate<K extends 'status' | 'paymentStatus'>(key: K, value: Order[K
   if (!changed.length) return
   const previous = changed.map(o => [o, o[key]] as const)
   changed.forEach(o => (o[key] = value))
-  toast.add({
+  undoToast.add({
     title: `${pluralOrders(changed.length)} marked ${value}`,
-    icon: key === 'status' ? orderStatusMeta[value as OrderStatus].icon : 'i-lucide-credit-card',
-    actions: [{ label: 'Undo', onClick: () => previous.forEach(([o, v]) => (o[key] = v)) }]
-  })
+    icon: key === 'status' ? orderStatusMeta[value as OrderStatus].icon : 'i-lucide-credit-card'
+  }, () => previous.forEach(([o, v]) => (o[key] = v)))
 }
 
 const bulkStatusItems = computed<DropdownMenuItem[]>(() => orderStatuses.map(s => ({
@@ -209,11 +209,7 @@ function deleteSelected() {
   // Undo in reverse so each order goes back to its original position.
   const undos = list.map(o => remove(o.id)).reverse()
   if (hovered.value && rowSelection.value[hovered.value.id]) hovered.value = undefined
-  toast.add({
-    title: `${pluralOrders(list.length)} deleted`,
-    icon: 'i-lucide-trash-2',
-    actions: [{ label: 'Undo', onClick: () => undos.forEach(undo => undo()) }]
-  })
+  undoToast.add({ title: `${pluralOrders(list.length)} deleted`, icon: 'i-lucide-trash-2' }, () => undos.forEach(undo => undo()))
 }
 
 function exportSelected() {
@@ -233,11 +229,7 @@ function exportSelected() {
 function deleteOrder(order: Order) {
   if (hovered.value?.id === order.id) hovered.value = undefined
   const undo = remove(order.id)
-  toast.add({
-    title: `${order.id} deleted`,
-    icon: 'i-lucide-trash-2',
-    actions: [{ label: 'Undo', onClick: undo }]
-  })
+  undoToast.add({ title: `${order.id} deleted`, icon: 'i-lucide-trash-2' }, undo)
 }
 
 // The ⋯ menu and the right-click menu share the same actions, order, and shortcuts.

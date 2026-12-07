@@ -4,6 +4,7 @@ const isArchived = ref(false)
 const isAgreed = ref(false)
 const isSigningUp = ref(false)
 const toast = useToast()
+const undoToast = useUndoToast()
 const demoRangePreset = ref<DateRangePreset>('last-30-days')
 const demoRange = ref<{ start: string, end: string }>()
 const demoToday = new Date().toISOString().slice(0, 10)
@@ -14,10 +15,8 @@ const demoPeople = [
 
 function archiveProject() {
   isArchived.value = true
-  toast.add({
-    title: 'Project archived',
-    icon: 'i-lucide-archive',
-    actions: [{ label: 'Undo', color: 'neutral', variant: 'outline', onClick: () => { isArchived.value = false } }]
+  undoToast.add({ title: 'Project archived', icon: 'i-lucide-archive' }, () => {
+    isArchived.value = false
   })
 }
 
@@ -362,7 +361,7 @@ const handleSignUp = () => {
               Destructive Actions
             </h4>
             <p class="text-sm text-muted mb-4">
-              Do not interrupt people for actions they can take back. When a delete or archive is recoverable, apply it immediately and show a toast with an <strong>Undo</strong> action. Ask for confirmation in a dialog only when the action is permanent or affects many items at once. Destructive buttons use the <code class="bg-muted/20 px-1 py-0.5 rounded">error</code> color and must never be the default focused element.
+              Do not interrupt people for actions they can take back. When a delete or archive is recoverable, apply it immediately and show a toast with an <strong>Undo</strong> action, however many items it affects. Ask for confirmation in a dialog only when the action is permanent, even for a single item. Destructive buttons use the <code class="bg-muted/20 px-1 py-0.5 rounded">error</code> color and must never be the default focused element.
             </p>
             <div class="flex flex-wrap gap-2">
               <UButton
@@ -489,7 +488,7 @@ const handleSignUp = () => {
             /> Alerts & Notifications
           </h4>
           <p class="text-sm text-muted mb-4">
-            Use top-right <strong>Toast Notifications</strong> exclusively for temporary success states or transient feedback. Keep them to a short title, and when the action can be reversed, include an <strong>Undo</strong> action in the toast. Use inline <strong>Alerts</strong> (using the <code>outline</code> variant) for persistent, page-level issues or warnings that require user resolution.
+            Use top-right <strong>Toast Notifications</strong> exclusively for temporary success states or transient feedback. Keep them to a short title. When the action can be reversed, show the toast with <code class="bg-muted/20 px-1 py-0.5 rounded">useUndoToast</code>: it stays until dismissed instead of closing after 5 seconds, and <kbd class="font-mono text-xs">⌘Z</kbd> runs the latest Undo from anywhere outside a text field. Use inline <strong>Alerts</strong> (using the <code>outline</code> variant) for persistent, page-level issues or warnings that require user resolution.
           </p>
           <UAlert
             title="Some information"

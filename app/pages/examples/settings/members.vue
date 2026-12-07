@@ -6,6 +6,7 @@ import { memberRoleDescriptions, type Member, type MemberRole } from '~/composab
 useSeoMeta({ title: 'Members settings example' })
 
 const toast = useToast()
+const undoToast = useUndoToast()
 const { members } = useExampleSettings()
 
 const search = ref('')
@@ -22,23 +23,21 @@ function changeRole(member: Member, role: MemberRole) {
   const previous = member.role
   if (role === previous) return
   member.role = role
-  toast.add({
+  undoToast.add({
     title: `${member.name || member.email} is now ${role === 'Admin' ? 'an' : 'a'} ${role}`,
     color: 'success',
-    icon: 'i-lucide-check-circle',
-    actions: [{ label: 'Undo', color: 'neutral', variant: 'outline', onClick: () => { member.role = previous } }]
-  })
+    icon: 'i-lucide-check-circle'
+  }, () => { member.role = previous })
 }
 
 function remove(member: Member) {
   const index = members.value.indexOf(member)
   members.value.splice(index, 1)
-  toast.add({
+  undoToast.add({
     title: member.pending ? 'Invitation cancelled' : `${member.name} removed`,
     color: 'success',
-    icon: 'i-lucide-check-circle',
-    actions: [{ label: 'Undo', color: 'neutral', variant: 'outline', onClick: () => { members.value.splice(index, 0, member) } }]
-  })
+    icon: 'i-lucide-check-circle'
+  }, () => { members.value.splice(index, 0, member) })
 }
 
 function rowActions(member: Member): DropdownMenuItem[][] {

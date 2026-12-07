@@ -18,6 +18,10 @@ useSeoMeta({
   ogDescription: description,
   twitterCard: 'summary_large_image'
 })
+
+// Meta+Z runs the latest Undo on any page, outside text fields.
+const { undo } = useUndoToast()
+defineShortcuts({ meta_z: undo })
 </script>
 
 <template>

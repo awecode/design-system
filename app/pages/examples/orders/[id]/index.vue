@@ -6,6 +6,7 @@ definePageMeta({ layout: 'dashboard' })
 
 const route = useRoute()
 const toast = useToast()
+const undoToast = useUndoToast()
 const { orders, remove } = useExampleOrders()
 
 const id = route.params.id as string
@@ -27,11 +28,10 @@ function setProperty<K extends 'status' | 'paymentStatus'>(key: K, value: OrderS
   if (!current || current[key] === value) return
   const before = current[key]
   current[key] = value as typeof current[K]
-  toast.add({
+  undoToast.add({
     title: `${key === 'status' ? 'Status' : 'Payment'} changed to ${value}`,
-    icon: 'i-lucide-check',
-    actions: [{ label: 'Undo', onClick: () => { current[key] = before } }]
-  })
+    icon: 'i-lucide-check'
+  }, () => { current[key] = before })
 }
 
 const status = computed({
@@ -79,7 +79,7 @@ async function copy(text: string, label: string) {
 // Delete applies immediately, returns to the list, and offers Undo.
 function deleteOrder() {
   const undo = remove(id)
-  toast.add({ title: `${id} deleted`, icon: 'i-lucide-trash-2', actions: [{ label: 'Undo', onClick: undo }] })
+  undoToast.add({ title: `${id} deleted`, icon: 'i-lucide-trash-2' }, undo)
   navigateTo('/examples/orders')
 }
 
