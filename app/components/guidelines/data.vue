@@ -120,7 +120,7 @@ const openAsyncModal = () => {
           Action feedback
         </h4>
         <p class="text-sm text-muted mb-4 flex-grow">
-          Show the <code class="bg-muted/20 px-1 py-0.5 rounded font-mono text-xs">loading</code> state on the button that started a request, straight away, so it can't be clicked twice. During this state, disable alternative actions (like cancel buttons) to prevent interrupted or orphaned requests.
+          Show the <code class="bg-muted/20 px-1 py-0.5 rounded font-mono text-xs">loading</code> state on the button that started a request, straight away, so it can't be clicked twice. During this state, disable alternative actions (like cancel buttons) to prevent interrupted or orphaned requests. Jobs over 10 seconds are the exception: keep a way to cancel, and show progress.
         </p>
         <div class="border-t border-default pt-4 flex gap-3">
           <UButton
