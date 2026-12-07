@@ -291,7 +291,7 @@ defineShortcuts({
           >
             Items
           </h2>
-          <div class="overflow-x-auto">
+          <div class="overflow-x-auto -mx-1 px-1 mb-3">
             <table class="w-full min-w-3xl text-sm">
               <thead>
                 <tr class="text-left text-muted">
@@ -327,7 +327,7 @@ defineShortcuts({
                   :key="row.key"
                 >
                   <tr class="align-top">
-                    <td class="pb-2 pe-2">
+                    <td class="pt-3 pb-1 pe-2">
                       <UFormField :name="`rows.${index}.item`">
                         <USelectMenu
                           v-model="row.item"
@@ -340,7 +340,7 @@ defineShortcuts({
                         />
                       </UFormField>
                     </td>
-                    <td class="pb-2 pe-2">
+                    <td class="pt-3 pb-1 pe-2">
                       <UFormField
                         :name="`rows.${index}.quantity`"
                         :help="row.unit"
@@ -355,7 +355,7 @@ defineShortcuts({
                         />
                       </UFormField>
                     </td>
-                    <td class="pb-2 pe-2">
+                    <td class="pt-3 pb-1 pe-2">
                       <UFormField :name="`rows.${index}.rate`">
                         <UInputNumber
                           v-model="row.rate"
@@ -368,7 +368,7 @@ defineShortcuts({
                         />
                       </UFormField>
                     </td>
-                    <td class="pb-2 pe-2">
+                    <td class="pt-3 pb-1 pe-2">
                       <UFormField :name="`rows.${index}.discount`">
                         <UInputNumber
                           v-model="row.discount"
@@ -383,7 +383,7 @@ defineShortcuts({
                       </UFormField>
                     </td>
                     <td
-                      class="pb-2 pe-2"
+                      class="pt-3 pb-1 pe-2"
                     >
                       <USelect
                         v-model="row.tax"
@@ -392,10 +392,10 @@ defineShortcuts({
                         class="w-full"
                       />
                     </td>
-                    <td class="pb-2 pe-2 pt-1.5 text-right tabular-nums text-highlighted">
+                    <td class="pt-4.5 pb-1 pe-2 text-right tabular-nums text-highlighted">
                       {{ formatCurrency(lineAmount(row), 'NPR') }}
                     </td>
-                    <td class="pb-2">
+                    <td class="pt-3 pb-1">
                       <UTooltip text="Remove item">
                         <UButton
                           icon="i-lucide-x"
@@ -408,10 +408,10 @@ defineShortcuts({
                       </UTooltip>
                     </td>
                   </tr>
-                  <tr>
+                  <tr class="border-b border-default">
                     <td
                       colspan="6"
-                      class="pb-4 pe-2"
+                      class="pb-3 pe-2"
                     >
                       <UTextarea
                         v-model="row.description"
