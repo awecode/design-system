@@ -94,6 +94,13 @@ singleKeys.define({
   j: () => next.value && navigateTo(`/examples/orders/${next.value.id}`),
   k: () => previous.value && navigateTo(`/examples/orders/${previous.value.id}`)
 })
+
+// The same actions in the ⌘K menu, for when single-key shortcuts are off.
+definePageCommands(id, () => [
+  { label: `Edit ${id}`, icon: 'i-lucide-pencil', kbds: singleKeys.kbds(['E']), to: `/examples/orders/${id}/edit` },
+  ...(next.value ? [{ label: 'Next order', suffix: next.value.id, icon: 'i-lucide-chevron-down', kbds: singleKeys.kbds(['J']), to: `/examples/orders/${next.value.id}` }] : []),
+  ...(previous.value ? [{ label: 'Previous order', suffix: previous.value.id, icon: 'i-lucide-chevron-up', kbds: singleKeys.kbds(['K']), to: `/examples/orders/${previous.value.id}` }] : [])
+])
 defineShortcuts({ meta_backspace: deleteOrder })
 </script>
 

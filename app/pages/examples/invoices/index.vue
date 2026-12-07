@@ -109,6 +109,15 @@ singleKeys.define({
   'c': () => navigateTo('/examples/invoices/new'),
   '/': () => searchInput.value?.inputRef?.focus()
 })
+
+// The same action in the ⌘K menu, for when single-key shortcuts are off.
+// Wait for the menu to close, since it puts focus back where it was.
+definePageCommands('Invoices', () => [{
+  label: 'Search invoices',
+  icon: 'i-lucide-search',
+  kbds: singleKeys.kbds(['/']),
+  onSelect: () => setTimeout(() => searchInput.value?.inputRef?.focus(), 250)
+}])
 </script>
 
 <template>

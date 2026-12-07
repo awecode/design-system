@@ -8,8 +8,11 @@ export function useExampleSearch() {
   const { orders } = useExampleOrders()
   const { invoices } = useExampleInvoices()
   const singleKeys = useSingleKeyShortcuts()
+  const pageCommands = usePageCommands()
 
-  const groups = computed<CommandPaletteGroup<CommandPaletteItem>[]>(() => [{
+  const groups = computed<CommandPaletteGroup<CommandPaletteItem>[]>(() => [...(pageCommands.value
+    ? [{ id: 'page', label: pageCommands.value.label, items: pageCommands.value.items }]
+    : []), {
     id: 'actions',
     label: 'Actions',
     items: [
