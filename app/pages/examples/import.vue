@@ -164,20 +164,12 @@ function preview(field: ProductField, value: string) {
 
     <template #body>
       <div class="w-full max-w-4xl mx-auto flex flex-col gap-8">
-        <!-- Nuxt UI 4.6 gives Reka a 0-based step, so Reka's hidden status says "Step 0 of 4".
-             Hide it and announce the right step instead. -->
         <UStepper
           v-model="step"
           :items="steps"
           size="sm"
-          class="w-full [&>[role=status]]:hidden"
+          class="w-full"
         />
-        <p
-          role="status"
-          class="sr-only"
-        >
-          Step {{ step + 1 }} of {{ steps.length }}: {{ steps[step]?.title }}
-        </p>
 
         <!-- 1. Upload -->
         <section
