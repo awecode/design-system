@@ -434,7 +434,7 @@ const handleSignUp = () => {
             /> Form submissions
           </h4>
           <ul class="text-sm text-muted space-y-2 list-disc list-inside mb-4">
-            <li>Keep submit buttons enabled. On submit, show every error next to its field and move focus to the first field with an error, in page order. A disabled button cannot say why it is disabled, and fields not touched yet show no error.</li>
+            <li>Keep submit buttons enabled while there are errors. On submit, show every error next to its field and move focus to the first field with an error, in page order. A disabled button cannot say why it is disabled, and fields not touched yet show no error. Disable it only while saving, or on a settings group with nothing changed yet.</li>
             <li>On successful submission, disable the button to prevent duplicate requests and display a loading spinner and update the button label to acknowledge the action, such as “Saving...”</li>
             <li>Leaving a form with unsaved changes asks first, both for links inside the app and for closing the tab. Saving clears the changes, so moving to the saved record doesn't ask.</li>
           </ul>
