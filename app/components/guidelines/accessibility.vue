@@ -88,6 +88,30 @@
           />
         </UTooltip>
       </UCard>
+
+      <UCard>
+        <h3 class="font-bold mb-2 flex items-center gap-2">
+          <UIcon
+            name="i-lucide-list-checks"
+            class="text-muted"
+          /> New in WCAG 2.2
+        </h3>
+        <p class="text-sm text-muted mb-3">
+          Six checks that <NuxtLink
+            to="https://www.w3.org/WAI/standards-guidelines/wcag/new-in-22/"
+            target="_blank"
+            class="text-primary underline"
+          >WCAG 2.2</NuxtLink> added at levels A and AA.
+        </p>
+        <ul class="text-sm text-muted space-y-2 list-disc pl-5">
+          <li><strong>Focus not obscured.</strong> Sticky headers, floating bars and toasts must not fully cover the element that has keyboard focus.</li>
+          <li><strong>Dragging.</strong> Anything done by dragging also works with a click or tap. The dashboard sidebar can be resized by dragging and also collapses with a button, so it meets this.</li>
+          <li><strong>Target size.</strong> Click and tap targets are at least 24 by 24 pixels, or have that much empty space around them.</li>
+          <li><strong>Consistent help.</strong> Help links and contact details stay in the same place on every page.</li>
+          <li><strong>Redundant entry.</strong> Don't ask for something twice in the same flow. Prefill what people already entered, as choosing a party fills in the invoice.</li>
+          <li><strong>Accessible sign-in.</strong> No puzzles or memory tests. Allow pasting passwords and one-time codes, and work with password managers.</li>
+        </ul>
+      </UCard>
     </div>
   </section>
 </template>
