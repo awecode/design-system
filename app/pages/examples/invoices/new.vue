@@ -174,6 +174,7 @@ async function onSubmit(event: FormSubmitEvent<Schema>) {
 }
 
 // ⌘↵ issues the invoice from any field, per the "Keyboard first" guideline.
+// WCAG 3.3.4 is met: the form is validated first, and an issued invoice can be voided.
 defineShortcuts({
   meta_enter: {
     usingInput: true,
