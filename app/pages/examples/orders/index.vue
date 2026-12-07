@@ -99,8 +99,25 @@ const dateLabel = computed(() => {
 const hasFilters = computed(() => !!debouncedSearch.value || status.value !== 'all' || payment.value !== 'all' || !!dateRange.value.start)
 
 // Small screens: filters move into a drawer behind a "Filters" button showing the active count.
+// Each active filter also shows below the toolbar with a button to remove it, so the count
+// isn't the only sign of what is applied.
 const filtersOpen = ref(false)
-const activeFilterCount = computed(() => [status.value !== 'all', payment.value !== 'all', !!dateRange.value.start].filter(Boolean).length)
+const activeFilters = computed(() => [
+  ...(status.value !== 'all' ? [{ label: status.value, icon: orderStatusMeta[status.value].icon, remove: () => { status.value = 'all' } }] : []),
+  ...(payment.value !== 'all' ? [{ label: `Payment: ${payment.value}`, icon: 'i-lucide-credit-card', remove: () => { payment.value = 'all' } }] : []),
+  ...(dateRange.value.start ? [{ label: dateLabel.value, icon: 'i-lucide-calendar', remove: () => { dateRange.value = { start: undefined, end: undefined } } }] : [])
+])
+const activeFilterCount = computed(() => activeFilters.value.length)
+
+// The removed button disappears, so move focus to the next filter, or to the Filters button.
+const activeFiltersBar = useTemplateRef<HTMLElement>('activeFiltersBar')
+async function removeFilter(index: number) {
+  activeFilters.value[index]?.remove()
+  await nextTick()
+  const remaining = activeFiltersBar.value?.querySelectorAll('button')
+  const target = remaining?.[Math.min(index, remaining.length - 1)] ?? document.getElementById('orders-filters-button')
+  target?.focus()
+}
 
 // The drawer only holds the filters, so its Clear leaves the search text alone.
 function clearDrawerFilters() {
@@ -417,6 +434,7 @@ defineShortcuts({
             title="Filters"
           >
             <UButton
+              id="orders-filters-button"
               icon="i-lucide-sliders-horizontal"
               label="Filters"
               color="neutral"
@@ -557,6 +575,30 @@ defineShortcuts({
             />
           </div>
         </template>
+      </UDashboardToolbar>
+
+      <UDashboardToolbar
+        v-if="activeFilterCount"
+        class="md:hidden py-2"
+      >
+        <div
+          ref="activeFiltersBar"
+          class="flex flex-wrap gap-1.5"
+        >
+          <UButton
+            v-for="(filter, index) in activeFilters"
+            :key="filter.label"
+            :label="filter.label"
+            :icon="filter.icon"
+            trailing-icon="i-lucide-x"
+            :aria-label="`Remove filter: ${filter.label}`"
+            color="neutral"
+            variant="subtle"
+            size="sm"
+            class="shrink-0"
+            @click="removeFilter(index)"
+          />
+        </div>
       </UDashboardToolbar>
     </template>
 
