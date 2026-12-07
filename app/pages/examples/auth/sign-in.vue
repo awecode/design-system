@@ -64,7 +64,7 @@ async function onSubmit(event: FormSubmitEvent<{ email: string, password?: strin
     step.value = 'sent'
     startResendWait()
   } else if (event.data.password === 'wrong') {
-    error.value = 'That email and password don\'t match. Try again, or email yourself a sign-in link.'
+    error.value = 'That email and password don\'t match. Try again, or continue with email.'
   } else {
     await navigateTo('/examples/overview')
   }
@@ -142,7 +142,7 @@ async function finish(event: FormSubmitEvent<z.output<typeof nameSchema>>) {
     :schema="step === 'password' ? passwordSchema : emailSchema"
     :submit="step === 'password'
       ? { label: loading ? 'Signing in...' : 'Sign in', block: true }
-      : { label: loading ? 'Sending...' : 'Email me a sign-in link', block: true }"
+      : { label: loading ? 'Sending...' : 'Continue with email', block: true }"
     :loading="loading"
     :validate-on="['input']"
     @submit="onSubmit"
@@ -209,7 +209,7 @@ async function finish(event: FormSubmitEvent<z.output<typeof nameSchema>>) {
           class="text-primary font-medium hover:underline"
           @click="usePassword(step !== 'password')"
         >
-          {{ step === 'password' ? 'Email me a sign-in link instead' : 'Sign in with a password' }}
+          {{ step === 'password' ? 'Continue with email instead' : 'Sign in with a password' }}
         </ULink>
         <span v-if="step === 'password'">Demo: any password works. Use <code class="text-default">wrong</code> to see the error.</span>
         <span v-else>Demo: sita@acme.com.np has an account. Any other email creates one.</span>
