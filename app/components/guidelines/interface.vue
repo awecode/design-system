@@ -232,7 +232,7 @@ const handleSignUp = () => {
             Pagination vs. infinite scroll
           </h4>
           <p class="text-sm text-muted">
-            Implement traditional pagination for data tables where users need to skip to specific pages or reference exact locations. Reserve infinite scroll for feed-like interfaces or continuous discovery streams where exact positioning is irrelevant. Keep a list's page, search, filters and sort in the URL, so Back from a record returns to the same place and a shared link shows the same list. Update the URL in place as they change, so typing a search doesn't add a Back step per letter. Previous and next on a record walk the list it was opened from. Let people sort by the columns they scan or compare, such as date, name and amount, and sort the whole list, not just the page on screen. A sorted column's header says its direction in words for screen readers ("Total, sorted descending"), not only with an arrow. On small screens, filters may move behind a <strong>Filters</strong> button. Then show each active filter below it as a chip with its own remove button, not just a count.
+            Implement traditional pagination for data tables where users need to skip to specific pages or reference exact locations. Reserve infinite scroll for feed-like interfaces or continuous discovery streams where exact positioning is irrelevant. Keep a list's page, search, filters and sort in the URL, so Back from a record returns to the same place and a shared link shows the same list. Update the URL in place as they change, so typing a search doesn't add a Back step per letter. Previous and next on a record walk the list it was opened from.
           </p>
         </UCard>
 
@@ -267,6 +267,23 @@ const handleSignUp = () => {
           <p class="text-sm text-muted">
             When long text has to fit a small space, such as a table cell or a small card, cut it to one line with an ellipsis. The full text must still be reachable without hovering: on the record's own page, in its preview, or by wrapping where there is room. A tooltip with the full text is a convenience for mouse users, never the only way to read it, because keyboard and touch users can't open a tooltip on plain text. Wrap text to the next line in detail views and longer prose.
           </p>
+        </UCard>
+
+        <UCard class="md:col-span-2">
+          <h4 class="font-bold mb-2 flex items-center gap-2">
+            <UIcon
+              name="i-lucide-table"
+              class="text-muted size-5"
+            />
+            Tables
+          </h4>
+          <ul class="text-sm text-muted space-y-2 list-disc pl-5">
+            <li><strong>Sorting.</strong> Let people sort by the columns they scan or compare, such as date, name and amount, and sort the whole list, not just the page on screen. State the default sort. A sorted column's header says its direction in words for screen readers ("Total, sorted descending"), not only with an arrow.</li>
+            <li><strong>Numbers.</strong> Right-align numbers and their headers, with tabular figures, so digits line up.</li>
+            <li><strong>Filters.</strong> Applied filters stay visible, each with its own remove button, plus a <strong>Clear filters</strong> button. On small screens, filters may move behind a <strong>Filters</strong> button. Then show each active filter below it as a chip with its own remove button, not just a count.</li>
+            <li><strong>Views and filters.</strong> Use tabs for saved views, such as All, To-do and Completed. Use selects for attributes, such as status or payment.</li>
+            <li><strong>Row actions.</strong> Show one or two common actions in the row. Put the rest in the row's "…" menu.</li>
+          </ul>
         </UCard>
 
         <UCard class="md:col-span-2">
