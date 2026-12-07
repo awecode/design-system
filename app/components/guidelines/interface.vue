@@ -360,7 +360,7 @@ const handleSignUp = () => {
         Forms & actions
       </h3>
       <div class="grid md:grid-cols-2 gap-6">
-        <UCard class="md:col-span-2">
+        <UCard>
           <h4 class="font-bold mb-2 flex items-center gap-2">
             <UIcon
               name="i-lucide-zap"
@@ -370,6 +370,20 @@ const handleSignUp = () => {
           <p class="text-sm text-muted">
             Use the HTML <code class="bg-muted/20 px-1 py-0.5 rounded font-mono text-xs">autofocus</code> attribute on the first field when a modal or slideover opens, and on single-task pages such as sign-in or a create or edit form. On other pages, leave focus at the start of the page so people hear the title and reach the skip link first. Never autofocus a destructive button.
           </p>
+        </UCard>
+
+        <UCard>
+          <h4 class="font-bold mb-2 flex items-center gap-2">
+            <UIcon
+              name="i-lucide-asterisk"
+              class="text-muted"
+            /> Required and optional fields
+          </h4>
+          <ul class="text-sm text-muted space-y-2 list-disc pl-5">
+            <li>Mark every required field with an asterisk after its label, including selects and radios that start with a value. The asterisk means the field can't be left empty.</li>
+            <li>It is recommended to mark optional fields with a quiet "Optional" hint on the right of the label.</li>
+            <li>In a grid of inputs under column headers, such as invoice line items, mark the column header.</li>
+          </ul>
         </UCard>
 
         <UCard>
