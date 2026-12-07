@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { AuthFormField, FormSubmitEvent } from '@nuxt/ui'
+import { useCountdown } from '@vueuse/core'
 import { z } from 'zod'
 
 definePageMeta({ layout: 'auth' })
@@ -18,14 +19,21 @@ const loading = ref(false)
 // the email has an account, so the page can't be used to find out who has one.
 const sentTo = ref('')
 
+// Rate limit: sending again waits 30 seconds. The server enforces it; the link only shows it.
+const { remaining: resendWait, start: startResendWait } = useCountdown(30)
+const resendLabel = computed(() => resendWait.value ? `send it again in 0:${String(resendWait.value).padStart(2, '0')}` : 'send it again')
+
 async function onSubmit(event: FormSubmitEvent<Schema>) {
   loading.value = true
   await new Promise(resolve => setTimeout(resolve, 800))
   loading.value = false
   sentTo.value = event.data.email
+  startResendWait()
 }
 
 function resend() {
+  if (resendWait.value) return
+  startResendWait()
   toast.add({ title: 'Reset link sent again', description: sentTo.value, color: 'success', icon: 'i-lucide-check-circle' })
 }
 </script>
@@ -76,9 +84,10 @@ function resend() {
       Didn't get it? Check spam, or
       <ULink
         as="button"
-        class="text-primary font-medium hover:underline"
+        :disabled="resendWait > 0"
+        class="text-primary font-medium hover:underline tabular-nums"
         @click="resend"
-      >send it again</ULink>.
+      >{{ resendLabel }}</ULink>.
     </p>
     <ULink
       to="/examples/auth/sign-in"

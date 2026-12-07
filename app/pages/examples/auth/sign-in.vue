@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { AuthFormField, ButtonProps, FormSubmitEvent } from '@nuxt/ui'
+import { useCountdown } from '@vueuse/core'
 import { z } from 'zod'
 
 definePageMeta({ layout: 'auth' })
@@ -10,11 +11,18 @@ const { members } = useExampleSettings()
 
 // One page for signing in and signing up. Email is passwordless first: it sends a link and a code.
 // A password is one click away, and a new email gets an account, then a name.
-type Step = 'email' | 'password' | 'sent' | 'welcome'
+type Step = 'email' | 'password' | 'sent' | 'locked' | 'welcome'
 const step = ref<Step>('email')
 const email = ref('')
 const error = ref('')
 const loading = ref(false)
+
+// Rate limits: sending again waits 30 seconds, and 5 wrong codes pause codes for 15 minutes.
+// The server enforces both; these states only tell people what is happening.
+const { remaining: resendWait, start: startResendWait } = useCountdown(30)
+const resendLabel = computed(() => resendWait.value ? `Send it again in 0:${String(resendWait.value).padStart(2, '0')}` : 'Send it again')
+const wrongCodes = ref(0)
+const lockedHeading = useTemplateRef<HTMLElement>('lockedHeading')
 
 const providers: ButtonProps[] = [
   // No icon: Google's brand rules require the four-colour G, drawn in the template below.
@@ -54,6 +62,7 @@ async function onSubmit(event: FormSubmitEvent<{ email: string, password?: strin
   if (step.value === 'email') {
     email.value = event.data.email
     step.value = 'sent'
+    startResendWait()
   } else if (event.data.password === 'wrong') {
     error.value = 'That email and password don\'t match. Try again, or email yourself a sign-in link.'
   } else {
@@ -66,13 +75,21 @@ const codeFields: AuthFormField[] = [
 ]
 const codeSchema = z.object({ code: z.array(z.number()).refine(v => v.length === 6, 'Enter all 6 digits') })
 
-// Demo: any code works, except 000000.
+// Demo: any code works, except 000000. The fifth wrong code in a row locks codes.
 async function verify(event: FormSubmitEvent<z.output<typeof codeSchema>>) {
   error.value = ''
   loading.value = true
   await wait()
   loading.value = false
   if (event.data.code.join('') === '000000') {
+    wrongCodes.value++
+    if (wrongCodes.value >= 5) {
+      error.value = ''
+      step.value = 'locked'
+      // The form was replaced, so focus moves to the new heading.
+      nextTick(() => lockedHeading.value?.focus())
+      return
+    }
     error.value = 'That code is wrong or has expired. Check the latest email, or send a new one.'
     return
   }
@@ -88,11 +105,14 @@ async function signedIn() {
 }
 
 function resend() {
+  if (resendWait.value) return
+  startResendWait()
   toast.add({ title: 'New link and code sent', description: email.value, color: 'success', icon: 'i-lucide-check-circle' })
 }
 
 function startOver() {
   error.value = ''
+  wrongCodes.value = 0
   step.value = 'email'
 }
 
@@ -240,9 +260,10 @@ async function finish(event: FormSubmitEvent<z.output<typeof nameSchema>>) {
           Didn't get it?
           <ULink
             as="button"
-            class="text-primary font-medium hover:underline"
+            :disabled="resendWait > 0"
+            class="text-primary font-medium hover:underline tabular-nums"
             @click="resend"
-          >Send it again</ULink>
+          >{{ resendLabel }}</ULink>
           or
           <ULink
             as="button"
@@ -251,7 +272,7 @@ async function finish(event: FormSubmitEvent<z.output<typeof nameSchema>>) {
           >use a different email</ULink>.
         </span>
         <span>
-          Demo: any code works, except 000000.
+          Demo: any code works, except 000000. Five wrong codes in a row lock it.
           <!-- Stands in for the link in the email. -->
           <ULink
             as="button"
@@ -262,6 +283,33 @@ async function finish(event: FormSubmitEvent<z.output<typeof nameSchema>>) {
       </div>
     </template>
   </UAuthForm>
+
+  <div
+    v-else-if="step === 'locked'"
+    class="flex flex-col items-center text-center gap-4"
+  >
+    <UIcon
+      name="i-lucide-lock"
+      class="size-8 text-error"
+    />
+    <div>
+      <h1
+        ref="lockedHeading"
+        tabindex="-1"
+        class="text-xl font-semibold text-highlighted outline-none"
+      >
+        Too many attempts
+      </h1>
+      <p class="text-muted mt-1">
+        Codes for {{ email }} are paused for 15 minutes. Try again after that.
+      </p>
+    </div>
+    <UButton
+      label="Start over"
+      block
+      @click="startOver"
+    />
+  </div>
 
   <UAuthForm
     v-else
