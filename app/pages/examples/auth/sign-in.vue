@@ -25,7 +25,7 @@ const wrongCodes = ref(0)
 const lockedHeading = useTemplateRef<HTMLElement>('lockedHeading')
 
 const providers: ButtonProps[] = [
-  // No icon: Google's brand rules require the four-colour G, drawn in the template below.
+  // No icon: Google's brand rules require the four-color G, drawn in the template below.
   { label: 'Continue with Google', color: 'neutral', variant: 'outline', block: true, to: '/examples/overview' },
   { label: 'Continue with Apple', icon: 'i-simple-icons-apple', color: 'neutral', variant: 'outline', block: true, to: '/examples/overview' }
 ]
