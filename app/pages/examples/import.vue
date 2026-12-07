@@ -247,6 +247,7 @@ function preview(field: ProductField, value: string) {
                 :label="field.label"
                 :description="field.help"
                 :required="field.required"
+                :hint="field.required ? undefined : 'Optional'"
                 class="flex max-sm:flex-col justify-between items-start gap-4"
               >
                 <div class="w-full sm:w-72">

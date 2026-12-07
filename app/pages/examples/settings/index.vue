@@ -177,6 +177,7 @@ defineShortcuts({
       <UFormField
         name="fiscalYearStart"
         label="Fiscal year starts"
+        required
         class="flex max-sm:flex-col justify-between items-start gap-4"
       >
         <USelect

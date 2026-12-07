@@ -250,6 +250,7 @@ defineShortcuts({
           <UFormField
             label="Payment mode"
             name="paymentMode"
+            required
           >
             <USelect
               v-model="state.paymentMode"
@@ -299,7 +300,7 @@ defineShortcuts({
                   <th
                     class="font-medium pb-2 pe-2 w-32"
                   >
-                    Tax
+                    <span class="after:content-['*'] after:ms-0.5 after:text-error">Tax</span>
                   </th>
                   <th class="font-medium pb-2 pe-2 w-32 text-right">
                     Amount
@@ -421,10 +422,13 @@ defineShortcuts({
           <div class="space-y-4">
             <!-- Plain label: a UFormField would give both grouped controls the same id. -->
             <div>
-              <label
-                for="discount-value"
-                class="block text-sm font-medium text-default mb-1"
-              >Discount</label>
+              <div class="flex items-center justify-between gap-1 text-sm mb-1">
+                <label
+                  for="discount-value"
+                  class="font-medium text-default"
+                >Discount</label>
+                <span class="text-muted">Optional</span>
+              </div>
               <UFieldGroup class="w-full max-w-xs">
                 <USelect
                   id="discount-type"

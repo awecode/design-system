@@ -448,6 +448,7 @@ function print() {
               <UFormField
                 label="Received by"
                 name="mode"
+                required
               >
                 <USelect
                   v-model="paymentState.mode"

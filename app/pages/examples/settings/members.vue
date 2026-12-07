@@ -218,6 +218,7 @@ async function sendInvite(event: FormSubmitEvent<InviteSchema>) {
           <UFormField
             label="Role"
             name="role"
+            required
           >
             <USelect
               v-model="invite.role"

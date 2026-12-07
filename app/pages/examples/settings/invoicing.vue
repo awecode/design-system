@@ -98,6 +98,7 @@ defineShortcuts({
       <UFormField
         name="dueDays"
         label="Payment due"
+        required
         description="Counted from the invoice date."
         class="flex max-sm:flex-col justify-between items-start gap-4"
       >

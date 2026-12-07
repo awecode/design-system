@@ -179,6 +179,7 @@ const statusItems = orderStatuses.map(s => ({ label: s, value: s, icon: orderSta
           <UFormField
             label="Order status"
             name="status"
+            required
           >
             <USelect
               v-model="state.status"
@@ -190,6 +191,7 @@ const statusItems = orderStatuses.map(s => ({ label: s, value: s, icon: orderSta
           <UFormField
             label="Payment status"
             name="paymentStatus"
+            required
           >
             <USelect
               v-model="state.paymentStatus"
@@ -202,6 +204,7 @@ const statusItems = orderStatuses.map(s => ({ label: s, value: s, icon: orderSta
         <UFormField
           label="Payment method"
           name="paymentMethod"
+          required
         >
           <URadioGroup
             v-model="state.paymentMethod"
