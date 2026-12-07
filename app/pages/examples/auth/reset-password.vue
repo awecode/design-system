@@ -22,7 +22,8 @@ const rules = [
 const BREACHED_DEMO_PASSWORD = 'password123456789'
 
 const schema = z.object({
-  password: z.string()
+  password: z.string('Enter a new password')
+    .min(1, 'Enter a new password')
     .refine(v => rules.every(r => r.test(v)), 'Enter at least 15 characters')
     .refine(v => v.toLowerCase() !== BREACHED_DEMO_PASSWORD, 'This password has appeared in a data breach. Choose a different one.')
 })
