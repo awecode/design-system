@@ -106,6 +106,26 @@
           <li><strong>Sign-in without puzzles.</strong> No memory tests or CAPTCHAs. Allow pasting passwords and one-time codes, and work with password managers.</li>
         </ul>
       </UCard>
+
+      <UCard>
+        <h3 class="font-bold mb-2 flex items-center gap-2">
+          <UIcon
+            name="i-lucide-megaphone"
+            class="text-muted"
+          /> Focus and announcements
+        </h3>
+        <p class="text-sm text-muted mb-3">
+          When something changes on screen, screen reader and keyboard users must learn about it too.
+        </p>
+        <ul class="text-sm text-muted space-y-2 list-disc pl-5">
+          <li><strong>Page changes.</strong> Give every page its own title and announce it when the page changes (in Nuxt, <code class="bg-muted/20 px-1 py-0.5 rounded font-mono text-xs">&lt;NuxtRouteAnnouncer /&gt;</code> does this).</li>
+          <li><strong>Replaced content.</strong> When the content that had focus is replaced, such as the next wizard step, move focus to its heading. Give the heading <code class="bg-muted/20 px-1 py-0.5 rounded font-mono text-xs">tabindex="-1"</code>. Focus must never drop back to the top of the page.</li>
+          <li><strong>Status messages.</strong> Put result counts ("Showing 1-25 of 140 orders") and short confirmations in <code class="bg-muted/20 px-1 py-0.5 rounded font-mono text-xs">role="status"</code>, so they are read without moving focus. Use <code class="bg-muted/20 px-1 py-0.5 rounded font-mono text-xs">role="alert"</code> only for errors that stop the task.</li>
+          <li><strong>Field errors.</strong> Tie each field to its error text with <code class="bg-muted/20 px-1 py-0.5 rounded font-mono text-xs">aria-describedby</code>, so the error is read with the field.</li>
+          <li><strong>Loading.</strong> Mark a region that is loading with <code class="bg-muted/20 px-1 py-0.5 rounded font-mono text-xs">aria-busy="true"</code> until its content arrives.</li>
+          <li><strong>Skip link.</strong> Make the first focusable element a "Skip to content" link that is visible when focused.</li>
+        </ul>
+      </UCard>
     </div>
   </section>
 </template>
