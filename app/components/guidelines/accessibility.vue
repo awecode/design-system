@@ -104,6 +104,9 @@
           <li><strong>Consistent help.</strong> Help links and contact details stay in the same place on every page.</li>
           <li><strong>Don't ask twice.</strong> Prefill what people already entered in the same flow, as choosing a party fills in the invoice.</li>
           <li><strong>Sign-in without puzzles.</strong> No memory tests or CAPTCHAs. Allow pasting passwords and one-time codes, and work with password managers.</li>
+          <li><strong>Muted text on light surfaces.</strong> Use muted text on the default background or on lightly tinted surfaces, not on solid grey panels, where it falls just under the 4.5:1 text minimum.</li>
+          <li><strong>Reduced motion.</strong> If you add your own animation, turn it off when the person has asked for reduced motion (<code class="bg-muted/20 px-1 py-0.5 rounded font-mono text-xs">prefers-reduced-motion</code>).</li>
+          <li><strong>Floating bars.</strong> When a bar floats over a scrolling list, add bottom scroll padding the height of the bar, so keyboard focus never lands behind it.</li>
         </ul>
       </UCard>
 
