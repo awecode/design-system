@@ -299,10 +299,12 @@ defineShortcuts({
 </script>
 
 <template>
+  <!-- While rows are selected, leave room below the list for the bulk bar (pb-20), and keep
+       rows that get keyboard focus scrolled clear of it (scroll-pb-20, WCAG 2.4.11). -->
   <UDashboardPanel
     id="orders"
     role="main"
-    :ui="{ body: selectedIds.length ? 'pt-0 sm:pt-0 pb-20 sm:pb-20' : 'pt-0 sm:pt-0' }"
+    :ui="{ body: selectedIds.length ? 'pt-0 sm:pt-0 pb-20 sm:pb-20 scroll-pb-20' : 'pt-0 sm:pt-0' }"
   >
     <template #header>
       <UDashboardNavbar
