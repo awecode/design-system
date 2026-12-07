@@ -7,7 +7,7 @@ defineProps<{ collapsed?: boolean }>()
 const colorMode = useColorMode()
 const singleKeys = useSingleKeyShortcuts()
 
-const user = { name: 'Sita Sharma', email: 'sita@acme.com.np' }
+const user = { name: 'Sita Sharma', email: 'sita@example.com' }
 
 const appearance = [
   { value: 'system', label: 'System', icon: 'i-lucide-monitor' },

@@ -212,7 +212,7 @@ async function finish(event: FormSubmitEvent<z.output<typeof nameSchema>>) {
           {{ step === 'password' ? 'Continue with email instead' : 'Sign in with a password' }}
         </ULink>
         <span v-if="step === 'password'">Demo: any password works. Use <code class="text-default">wrong</code> to see the error.</span>
-        <span v-else>Demo: sita@acme.com.np has an account. Any other email creates one.</span>
+        <span v-else>Demo: sita@example.com has an account. Any other email creates one.</span>
       </div>
     </template>
   </UAuthForm>

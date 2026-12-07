@@ -37,7 +37,7 @@ export function useExampleSettings() {
   const business = useState('example-settings-business', () => ({
     name: 'Acme Store',
     logo: '',
-    email: 'accounts@acme.com.np',
+    email: 'accounts@example.com',
     phone: '01-4412345',
     address: 'Putalisadak, Kathmandu',
     pan: '601234567',
@@ -62,11 +62,11 @@ export function useExampleSettings() {
   }))
 
   const members = useState<Member[]>('example-settings-members', () => [
-    { id: 1, name: 'Sita Sharma', email: 'sita@acme.com.np', role: 'Owner' },
-    { id: 2, name: 'Ram Thapa', email: 'ram@acme.com.np', role: 'Admin' },
-    { id: 3, name: 'Gita Karki', email: 'gita@acme.com.np', role: 'Member' },
-    { id: 4, name: 'Hari Gurung', email: 'hari@acme.com.np', role: 'Member' },
-    { id: 5, name: '', email: 'bikash@acme.com.np', role: 'Member', pending: true }
+    { id: 1, name: 'Sita Sharma', email: 'sita@example.com', role: 'Owner' },
+    { id: 2, name: 'Ram Thapa', email: 'ram@example.com', role: 'Admin' },
+    { id: 3, name: 'Gita Karki', email: 'gita@example.com', role: 'Member' },
+    { id: 4, name: 'Hari Gurung', email: 'hari@example.com', role: 'Member' },
+    { id: 5, name: '', email: 'bikash@example.com', role: 'Member', pending: true }
   ])
 
   return { business, invoicing, notifications, members }

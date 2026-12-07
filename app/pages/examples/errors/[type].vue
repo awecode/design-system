@@ -30,7 +30,7 @@ const pages = [
     key: '403',
     label: '403',
     title: 'You don\'t have access to this page',
-    message: 'You\'re signed in as gita@acme.com.np, a Member. Ask an owner or admin to give you access.'
+    message: 'You\'re signed in as gita@example.com, a Member. Ask an owner or admin to give you access.'
   },
   {
     key: '500',
@@ -101,7 +101,7 @@ const actions = computed<ButtonProps[]>(() => {
         { label: 'Switch account', color: 'neutral', variant: 'outline', to: '/examples/auth/sign-in' }
       ]
     case '500':
-      return [tryAgain, { label: 'Contact support', color: 'neutral', variant: 'outline', to: `mailto:support@acme.com.np?subject=Error ${reference}` }]
+      return [tryAgain, { label: 'Contact support', color: 'neutral', variant: 'outline', to: `mailto:support@example.com?subject=Error ${reference}` }]
     default:
       return [tryAgain]
   }
