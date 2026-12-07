@@ -283,6 +283,8 @@ const handleSignUp = () => {
             <li><strong>Filters.</strong> Applied filters stay visible, each with its own remove button, plus a <strong>Clear filters</strong> button. On small screens, filters may move behind a <strong>Filters</strong> button. Then show each active filter below it as a chip with its own remove button, not just a count.</li>
             <li><strong>Views and filters.</strong> Use tabs for saved views, such as All, To-do and Completed. Use selects for attributes, such as status or payment.</li>
             <li><strong>Row actions.</strong> Show one or two common actions in the row. Put the rest in the row's "…" menu.</li>
+            <li><strong>Long tables.</strong> When a table can be taller than the screen, keep its header in view.</li>
+            <li><strong>Wide tables.</strong> When a table scrolls sideways, keep the first column (the one that names the row) in place.</li>
           </ul>
         </UCard>
 

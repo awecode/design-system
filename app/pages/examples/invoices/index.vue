@@ -208,6 +208,7 @@ definePageCommands('Invoices', () => [{
         v-model:sorting="sorting"
         :data="filtered"
         :columns="columns"
+        :column-pinning="{ left: ['id'] }"
         class="shrink-0"
       >
         <template #id-cell="{ row }">

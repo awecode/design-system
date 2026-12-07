@@ -583,6 +583,7 @@ defineShortcuts({
           :data="loading ? [] : rows"
           :columns="columns"
           :get-row-id="(order: Order) => order.id"
+          :column-pinning="{ left: ['select', 'id'] }"
           :loading="loading"
           class="shrink-0"
           @hover="onHover"
