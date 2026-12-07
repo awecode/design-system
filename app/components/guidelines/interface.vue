@@ -389,6 +389,38 @@ const handleSignUp = () => {
         <UCard>
           <h4 class="font-bold mb-2 flex items-center gap-2">
             <UIcon
+              name="i-lucide-layout-template"
+              class="text-muted"
+            /> Form layout
+          </h4>
+          <ul class="text-sm text-muted space-y-2 list-disc pl-5">
+            <li>One column by default. Put fields side by side only when they describe one thing, such as order status and payment status.</li>
+            <li>Labels go above fields. Settings pages are the exception: label on the left, field on the right.</li>
+            <li>Make each field about as wide as its expected answer. For example, a PAN field is narrower than an address.</li>
+            <li>Use placeholders only for format examples, never as the label.</li>
+            <li>Button labels are a verb and an object, such as "Create order" or "Send invitation", not "OK" or "Submit". The main button comes first, then secondary buttons, then Cancel.</li>
+          </ul>
+        </UCard>
+
+        <UCard>
+          <h4 class="font-bold mb-2 flex items-center gap-2">
+            <UIcon
+              name="i-lucide-message-circle-warning"
+              class="text-muted"
+            /> Error messages
+          </h4>
+          <ul class="text-sm text-muted space-y-2 list-disc pl-5">
+            <li>Check a field when the person leaves it, clear the error as soon as it's fixed, and check everything again on submit.</li>
+            <li>Start with what to do and name the field: "Enter the business name", "Select a party".</li>
+            <li>Show the expected format instead of saying "valid": "Enter an email address like name@example.com".</li>
+            <li>Don't use "invalid", "required", "please" or "sorry".</li>
+            <li>On long forms, also show a short summary alert at the top on submit.</li>
+          </ul>
+        </UCard>
+
+        <UCard>
+          <h4 class="font-bold mb-2 flex items-center gap-2">
+            <UIcon
               name="i-lucide-check-square"
               class="text-muted"
             /> Form submissions
