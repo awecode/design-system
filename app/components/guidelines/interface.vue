@@ -360,80 +360,17 @@ const handleSignUp = () => {
         Forms & actions
       </h3>
       <div class="grid md:grid-cols-2 gap-6">
-        <div>
-          <UCard>
-            <h4 class="font-bold mb-2 flex items-center gap-2">
-              <UIcon
-                name="i-lucide-zap"
-                class="text-muted"
-              /> Autofocus
-            </h4>
-            <p class="text-sm text-muted">
-              Use the HTML <code class="bg-muted/20 px-1 py-0.5 rounded font-mono text-xs">autofocus</code> attribute on the first field when a modal or slideover opens, and on single-task pages such as sign-in or a create or edit form. On other pages, leave focus at the start of the page so people hear the title and reach the skip link first. Never autofocus a destructive button.
-            </p>
-          </UCard>
-
-          <UCard
-            class="mt-4"
-          >
-            <h4 class="font-bold mb-2 flex items-center gap-2">
-              <UIcon
-                name="i-lucide-trash-2"
-                class="text-muted size-5"
-              />
-              Destructive actions
-            </h4>
-            <p class="text-sm text-muted mb-3">
-              Do not interrupt people for actions they can take back. Match the safeguard to what can be lost:
-            </p>
-            <ul class="text-sm text-muted space-y-2 list-disc pl-5 mb-4">
-              <li><strong>Can be undone</strong> (archive, delete with a way to restore): act at once and show a toast with <strong>Undo</strong> that stays until it is dismissed, however many items it affects. The change is saved at once, and Undo sends a second request that reverses it.</li>
-              <li><strong>Permanent, one item or a few:</strong> confirm in a dialog that names the item and says what happens ("Delete draft INV-0004? This can't be undone."). The buttons name the outcome, such as <strong>Delete draft</strong> and <strong>Keep draft</strong>, not OK and Cancel.</li>
-              <li><strong>Permanent and wide-reaching</strong> (a company, a fiscal year, all data): ask people to type the item's name before the delete button works.</li>
-              <li><strong>Legal or financial records</strong> (issued invoices, posted entries): never delete. Void or reverse them with a required reason, and keep the record visible as voided.</li>
-            </ul>
-            <p class="text-sm text-muted mb-4">
-              Destructive buttons use the <code class="bg-muted/20 px-1 py-0.5 rounded">error</code> color and must never be the default focused element.
-            </p>
-            <div class="flex flex-wrap gap-2">
-              <UButton
-                :label="isArchived ? 'Archived' : 'Archive project'"
-                icon="i-lucide-archive"
-                color="neutral"
-                variant="outline"
-                :disabled="isArchived"
-                @click="archiveProject"
-              />
-              <UModal
-                v-model:open="isDeleteModalOpen"
-                title="Delete draft INV-0004?"
-                description="The draft and its line items will be deleted. This can't be undone."
-              >
-                <UButton
-                  label="Delete draft"
-                  color="error"
-                  variant="outline"
-                  icon="i-lucide-trash-2"
-                />
-                <template #footer>
-                  <div class="flex justify-end gap-2 w-full">
-                    <UButton
-                      label="Keep draft"
-                      color="neutral"
-                      variant="ghost"
-                      @click="isDeleteModalOpen = false"
-                    />
-                    <UButton
-                      label="Delete draft"
-                      color="error"
-                      @click="isDeleteModalOpen = false"
-                    />
-                  </div>
-                </template>
-              </UModal>
-            </div>
-          </UCard>
-        </div>
+        <UCard class="md:col-span-2">
+          <h4 class="font-bold mb-2 flex items-center gap-2">
+            <UIcon
+              name="i-lucide-zap"
+              class="text-muted"
+            /> Autofocus
+          </h4>
+          <p class="text-sm text-muted">
+            Use the HTML <code class="bg-muted/20 px-1 py-0.5 rounded font-mono text-xs">autofocus</code> attribute on the first field when a modal or slideover opens, and on single-task pages such as sign-in or a create or edit form. On other pages, leave focus at the start of the page so people hear the title and reach the skip link first. Never autofocus a destructive button.
+          </p>
+        </UCard>
 
         <UCard>
           <h4 class="font-bold mb-2 flex items-center gap-2">
@@ -469,6 +406,65 @@ const handleSignUp = () => {
               />
             </div>
           </UForm>
+        </UCard>
+
+        <UCard>
+          <h4 class="font-bold mb-2 flex items-center gap-2">
+            <UIcon
+              name="i-lucide-trash-2"
+              class="text-muted size-5"
+            />
+            Destructive actions
+          </h4>
+          <p class="text-sm text-muted mb-3">
+            Do not interrupt people for actions they can take back. Match the safeguard to what can be lost:
+          </p>
+          <ul class="text-sm text-muted space-y-2 list-disc pl-5 mb-4">
+            <li><strong>Can be undone</strong> (archive, delete with a way to restore): act at once and show a toast with <strong>Undo</strong> that stays until it is dismissed, however many items it affects. The change is saved at once, and Undo sends a second request that reverses it.</li>
+            <li><strong>Permanent, one item or a few:</strong> confirm in a dialog that names the item and says what happens ("Delete draft INV-0004? This can't be undone."). The buttons name the outcome, such as <strong>Delete draft</strong> and <strong>Keep draft</strong>, not OK and Cancel.</li>
+            <li><strong>Permanent and wide-reaching</strong> (a company, a fiscal year, all data): ask people to type the item's name before the delete button works.</li>
+            <li><strong>Legal or financial records</strong> (issued invoices, posted entries): never delete. Void or reverse them with a required reason, and keep the record visible as voided.</li>
+          </ul>
+          <p class="text-sm text-muted mb-4">
+            Destructive buttons use the <code class="bg-muted/20 px-1 py-0.5 rounded">error</code> color and must never be the default focused element.
+          </p>
+          <div class="flex flex-wrap gap-2">
+            <UButton
+              :label="isArchived ? 'Archived' : 'Archive project'"
+              icon="i-lucide-archive"
+              color="neutral"
+              variant="outline"
+              :disabled="isArchived"
+              @click="archiveProject"
+            />
+            <UModal
+              v-model:open="isDeleteModalOpen"
+              title="Delete draft INV-0004?"
+              description="The draft and its line items will be deleted. This can't be undone."
+            >
+              <UButton
+                label="Delete draft"
+                color="error"
+                variant="outline"
+                icon="i-lucide-trash-2"
+              />
+              <template #footer>
+                <div class="flex justify-end gap-2 w-full">
+                  <UButton
+                    label="Keep draft"
+                    color="neutral"
+                    variant="ghost"
+                    @click="isDeleteModalOpen = false"
+                  />
+                  <UButton
+                    label="Delete draft"
+                    color="error"
+                    @click="isDeleteModalOpen = false"
+                  />
+                </div>
+              </template>
+            </UModal>
+          </div>
         </UCard>
 
         <UCard class="md:col-span-2">
