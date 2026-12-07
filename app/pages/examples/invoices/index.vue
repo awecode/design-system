@@ -69,38 +69,24 @@ sync(() => {
   return { q: debouncedSearch.value || undefined, sort: value === '-date' ? undefined : value }
 })
 
-const UButton = resolveComponent('UButton')
-function sortableHeader(label: string, align: 'left' | 'right' = 'left'): TableColumn<Row>['header'] {
-  return ({ column }) => {
-    const sorted = column.getIsSorted()
-    return h(UButton, {
-      label,
-      'color': 'neutral',
-      'variant': 'ghost',
-      'trailingIcon': sorted === 'asc' ? 'i-lucide-arrow-up' : sorted === 'desc' ? 'i-lucide-arrow-down' : 'i-lucide-arrow-up-down',
-      'class': align === 'right' ? '-me-2.5' : '-ms-2.5',
-      'aria-label': `Sort by ${label.toLowerCase()}`,
-      'onClick': () => column.toggleSorting(sorted === 'asc')
-    })
-  }
-}
+const sortableHeader = useSortableHeader()
 
 const npr = (value: number) => formatCurrency(value, 'NPR')
 
 const columns: TableColumn<Row>[] = [
   { accessorKey: 'id', header: 'Invoice', meta: { class: { th: 'w-32' } } },
   { accessorKey: 'partyName', header: 'Party' },
-  { accessorKey: 'date', header: sortableHeader('Date'), cell: ({ row }) => formatDate(row.original.date), meta: { class: { th: 'w-36' } } },
+  { accessorKey: 'date', header: sortableHeader<Row>('Date'), cell: ({ row }) => formatDate(row.original.date), meta: { class: { th: 'w-36' } } },
   { accessorKey: 'state', header: 'Status', meta: { class: { th: 'w-36' } } },
   {
     accessorKey: 'total',
-    header: sortableHeader('Total', 'right'),
+    header: sortableHeader<Row>('Total', 'right'),
     cell: ({ row }) => npr(row.original.total),
     meta: { class: { th: 'w-40 text-right', td: 'text-right tabular-nums' } }
   },
   {
     accessorKey: 'due',
-    header: sortableHeader('Due', 'right'),
+    header: sortableHeader<Row>('Due', 'right'),
     // Due only means something on issued invoices. Return null, not '': an empty string
     // renders differently on the server and the client and causes a hydration mismatch.
     cell: ({ row }) => row.original.status === 'Issued' ? npr(row.original.due) : null,

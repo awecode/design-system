@@ -148,7 +148,21 @@ const filtered = computed(() => {
 // Traditional pagination, per the "Pagination vs. infinite scroll" guideline.
 const pageSize = 10
 const page = ref(Math.max(1, Number.parseInt(param('page') ?? '') || 1))
-watch([view, debouncedSearch, status, payment, dateRange], () => (page.value = 1))
+
+// Newest first by default. Date, Customer and Total headers toggle sorting. The table only
+// holds the current page, so the whole filtered list is sorted here, before paging.
+const sortParam = param('sort')?.match(/^(-?)(date|customer|total)$/)
+const sorting = ref<{ id: string, desc: boolean }[]>([sortParam ? { id: sortParam[2]!, desc: !!sortParam[1] } : { id: 'date', desc: true }])
+const sorted = computed(() => {
+  const sort = sorting.value[0]
+  if (!sort) return filtered.value
+  const key = sort.id as 'date' | 'customer' | 'total'
+  const direction = sort.desc ? -1 : 1
+  return [...filtered.value].sort((a, b) => direction * (key === 'total' ? a.total - b.total : a[key].localeCompare(b[key])))
+})
+const sortableHeader = useSortableHeader()
+
+watch([view, debouncedSearch, status, payment, dateRange, sorting], () => (page.value = 1))
 
 sync(() => ({
   q: debouncedSearch.value || undefined,
@@ -156,14 +170,20 @@ sync(() => ({
   payment: payment.value === 'all' ? undefined : payment.value,
   from: dateRange.value.start?.toString(),
   to: dateRange.value.end?.toString(),
-  page: page.value === 1 ? undefined : String(page.value)
+  page: page.value === 1 ? undefined : String(page.value),
+  sort: sortValue(sorting.value[0])
 }))
+
+function sortValue(sort: { id: string, desc: boolean } | undefined) {
+  const value = sort && `${sort.desc ? '-' : ''}${sort.id}`
+  return value === '-date' ? undefined : value
+}
 
 // Tell the order page which list it was opened from, for its previous and next.
 const listContext = useOrderListContext()
 watchEffect(() => {
   if (route.path !== '/examples/orders') return
-  listContext.value = { path: route.fullPath, ids: filtered.value.map(o => o.id) }
+  listContext.value = { path: route.fullPath, ids: sorted.value.map(o => o.id) }
 })
 
 // Announced to screen readers when filters, search or the page change (WCAG 4.1.3).
@@ -173,7 +193,7 @@ const resultStatus = computed(() => {
   if (filtered.value.length) return `Showing ${rangeStart.value}–${rangeEnd.value} of ${pluralize(filtered.value.length, 'order', 'orders')}`
   return hasFilters.value ? 'No orders match your filters' : currentView.value.emptyTitle
 })
-const rows = computed(() => filtered.value.slice((page.value - 1) * pageSize, page.value * pageSize))
+const rows = computed(() => sorted.value.slice((page.value - 1) * pageSize, page.value * pageSize))
 const rangeStart = computed(() => filtered.value.length ? (page.value - 1) * pageSize + 1 : 0)
 const rangeEnd = computed(() => Math.min(page.value * pageSize, filtered.value.length))
 
@@ -181,13 +201,13 @@ const rangeEnd = computed(() => Math.min(page.value * pageSize, filtered.value.l
 const columns: TableColumn<Order>[] = [
   { id: 'select', meta: { class: { th: 'w-10' } } },
   { accessorKey: 'id', header: 'Order', meta: { class: { th: 'w-32' } } },
-  { accessorKey: 'customer', header: 'Customer', meta: { class: { td: 'max-w-80' } } },
+  { accessorKey: 'customer', header: sortableHeader<Order>('Customer'), meta: { class: { td: 'max-w-80' } } },
   { accessorKey: 'status', header: 'Status', meta: { class: { th: 'w-36' } } },
   { accessorKey: 'paymentStatus', header: 'Payment', meta: { class: { th: 'w-32' } } },
-  { accessorKey: 'date', header: 'Date', cell: ({ row }) => formatDate(row.original.date), meta: { class: { th: 'w-36' } } },
+  { accessorKey: 'date', header: sortableHeader<Order>('Date'), cell: ({ row }) => formatDate(row.original.date), meta: { class: { th: 'w-36' } } },
   {
     accessorKey: 'total',
-    header: 'Total',
+    header: sortableHeader<Order>('Total', 'right'),
     cell: ({ row }) => formatCurrency(row.original.total),
     meta: { class: { th: 'w-32 text-right', td: 'text-right tabular-nums' } }
   },
@@ -606,6 +626,8 @@ defineShortcuts({
       <UContextMenu :items="contextItems">
         <UTable
           v-model:row-selection="rowSelection"
+          v-model:sorting="sorting"
+          :sorting-options="{ manualSorting: true }"
           :data="loading ? [] : rows"
           :columns="columns"
           :get-row-id="(order: Order) => order.id"
