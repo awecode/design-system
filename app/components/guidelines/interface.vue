@@ -536,9 +536,17 @@ const handleSignUp = () => {
               class="text-muted"
             /> Alerts & notifications
           </h4>
-          <p class="text-sm text-muted mb-4">
-            Use top-right <strong>Toast Notifications</strong> exclusively for temporary success states or transient feedback. Keep them to a short title. When the action can be reversed, add Undo to the toast. It stays until it is dismissed instead of closing after 5 seconds, and <kbd class="font-mono text-xs">⌘Z</kbd> runs the latest Undo from anywhere outside a text field. Use inline <strong>Alerts</strong> (using the <code>outline</code> variant) for persistent, page-level issues or warnings that require user resolution.
+          <p class="text-sm text-muted mb-3">
+            Use top-right <strong>toasts</strong> for short feedback on an action. Use inline <strong>alerts</strong> (the <code>outline</code> variant) for persistent, page-level issues or warnings that require user resolution.
           </p>
+          <ul class="text-sm text-muted space-y-2 list-disc pl-5 mb-4">
+            <li><strong>Three kinds of toast.</strong> A plain confirmation closes after 5 seconds. A confirmation with Undo stays until it is dismissed, and <kbd class="font-mono text-xs">⌘Z</kbd> runs the latest Undo from anywhere outside a text field. A failure stays, offers Retry, and is used only when nothing on the page can show the error.</li>
+            <li><strong>Errors never appear only in a toast.</strong> A form error shows beside its field. A failed page load shows in the page.</li>
+            <li><strong>Removals use the neutral color.</strong> Green is for things added or completed.</li>
+            <li><strong>Titles name the object in the past tense</strong>, such as "Order ORD-1048 deleted" or "Invitation sent". Keep them short.</li>
+            <li><strong>Skip the toast when the screen already shows the result</strong>, such as moving to the new record after saving.</li>
+            <li><strong>Repeat toasts replace each other</strong> instead of stacking, such as clicking "Send again" twice.</li>
+          </ul>
           <UAlert
             title="Some information"
             description="This is an informational alert."
