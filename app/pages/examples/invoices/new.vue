@@ -271,7 +271,8 @@ defineShortcuts({
         </div>
 
         <!-- Line items -->
-        <!-- Not wrapped in a UFormField: it would give every input inside the same id. -->
+        <!-- Not wrapped in a UFormField: it would give every input inside the same id.
+             The required columns copy the field label asterisk. -->
         <section aria-labelledby="items-heading">
           <h2
             id="items-heading"
@@ -284,13 +285,13 @@ defineShortcuts({
               <thead>
                 <tr class="text-left text-muted">
                   <th class="font-medium pb-2 pe-2">
-                    Item
+                    <span class="after:content-['*'] after:ms-0.5 after:text-error">Item</span>
                   </th>
                   <th class="font-medium pb-2 pe-2 w-24">
-                    Qty
+                    <span class="after:content-['*'] after:ms-0.5 after:text-error">Qty</span>
                   </th>
                   <th class="font-medium pb-2 pe-2 w-36">
-                    Rate (Rs)
+                    <span class="after:content-['*'] after:ms-0.5 after:text-error">Rate (Rs)</span>
                   </th>
                   <th class="font-medium pb-2 pe-2 w-24">
                     Disc. %
