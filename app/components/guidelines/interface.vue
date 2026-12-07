@@ -1,7 +1,9 @@
 <script setup lang="ts">
+import type { FormError } from '@nuxt/ui'
+
 const isDeleteModalOpen = ref(false)
 const isArchived = ref(false)
-const isAgreed = ref(false)
+const signUpState = reactive({ agreed: false })
 const isSigningUp = ref(false)
 const toast = useToast()
 const undoToast = useUndoToast()
@@ -20,12 +22,16 @@ function archiveProject() {
   })
 }
 
+// Submit stays enabled. A failed submit shows the error and focuses the field.
+const validateSignUp = (state: typeof signUpState): FormError[] =>
+  state.agreed ? [] : [{ name: 'agreed', message: 'Agree to the terms to sign up' }]
+
 const handleSignUp = () => {
-  if (!isAgreed.value || isSigningUp.value) return
+  if (isSigningUp.value) return
   isSigningUp.value = true
   setTimeout(() => {
     isSigningUp.value = false
-    isAgreed.value = false
+    signUpState.agreed = false
     toast.add({
       title: 'Congratulations!',
       description: 'You have signed up.',
@@ -411,40 +417,31 @@ const handleSignUp = () => {
             /> Form Submissions
           </h4>
           <ul class="text-sm text-muted space-y-2 list-disc list-inside mb-4">
-            <li>Disable submit buttons when validation fails and errors are already visible.</li>
+            <li>Keep submit buttons enabled. On submit, show every error next to its field and move focus to the first one with <code class="bg-muted/20 px-1 py-0.5 rounded">@error="focusFirstError"</code>. A disabled button cannot say why it is disabled, and fields not touched yet show no error.</li>
             <li>On successful submission, disable the button to prevent duplicate requests and display a loading spinner and update the button label to acknowledge the action, such as “Saving...”</li>
           </ul>
-          <form
+          <UForm
+            :state="signUpState"
+            :validate="validateSignUp"
+            :validate-on="['change']"
             class="flex flex-col gap-4 p-4 border border-dashed border-default rounded-lg bg-background/50"
-            @submit.prevent="handleSignUp"
+            @submit="handleSignUp"
+            @error="focusFirstError"
           >
-            <UCheckbox
-              v-model="isAgreed"
-              name="agreement"
-              label="I agree"
-            />
+            <UFormField name="agreed">
+              <UCheckbox
+                v-model="signUpState.agreed"
+                label="I agree to the terms"
+              />
+            </UFormField>
             <div>
-              <UTooltip
-                v-if="!isAgreed"
-                text="You must agree to sign up."
-              >
-                <div class="inline-block cursor-not-allowed">
-                  <UButton
-                    type="submit"
-                    disabled
-                    :label="isSigningUp ? 'Signing Up...' : 'Sign Up'"
-                    class="pointer-events-none"
-                  />
-                </div>
-              </UTooltip>
               <UButton
-                v-else
                 type="submit"
                 :loading="isSigningUp"
-                :label="isSigningUp ? 'Signing Up...' : 'Sign Up'"
+                :label="isSigningUp ? 'Signing up...' : 'Sign up'"
               />
             </div>
-          </form>
+          </UForm>
         </UCard>
 
         <UCard class="md:col-span-2">

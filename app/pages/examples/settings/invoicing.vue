@@ -20,7 +20,6 @@ const form = useTemplateRef<Form<typeof schema>>('form')
 const state = reactive<Partial<Schema>>({ ...invoicing.value })
 
 const isDirty = computed(() => JSON.stringify(state) !== JSON.stringify(invoicing.value))
-const hasErrors = computed<boolean>(() => (form.value?.getErrors().length ?? 0) > 0)
 const saving = ref(false)
 
 const nextInvoice = computed(() => `${state.prefix ?? ''}${String(state.nextNumber ?? 1).padStart(4, '0')}`)
@@ -37,7 +36,7 @@ defineShortcuts({
   meta_enter: {
     usingInput: true,
     handler: () => {
-      if (isDirty.value && !saving.value && !hasErrors.value) form.value?.submit()
+      if (isDirty.value && !saving.value) form.value?.submit()
     }
   }
 })
@@ -50,6 +49,7 @@ defineShortcuts({
     :state="state"
     :validate-on="['change', 'input']"
     @submit="onSubmit"
+    @error="focusFirstError"
   >
     <UPageCard
       title="Invoicing"
@@ -62,7 +62,7 @@ defineShortcuts({
         type="submit"
         :label="saving ? 'Saving...' : 'Save changes'"
         :loading="saving"
-        :disabled="!isDirty || hasErrors"
+        :disabled="!isDirty"
         class="w-fit lg:ms-auto"
       />
     </UPageCard>

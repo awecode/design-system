@@ -24,7 +24,6 @@ const state = reactive({ ...business.value })
 
 // A group of related fields saves together. Save stays off until something changes.
 const isDirty = computed(() => JSON.stringify(state) !== JSON.stringify(business.value))
-const hasErrors = computed<boolean>(() => (form.value?.getErrors().length ?? 0) > 0)
 const saving = ref(false)
 
 async function onSubmit(event: FormSubmitEvent<Schema>) {
@@ -45,7 +44,7 @@ defineShortcuts({
   meta_enter: {
     usingInput: true,
     handler: () => {
-      if (isDirty.value && !saving.value && !hasErrors.value) form.value?.submit()
+      if (isDirty.value && !saving.value) form.value?.submit()
     }
   }
 })
@@ -58,6 +57,7 @@ defineShortcuts({
     :state="state"
     :validate-on="['change', 'input']"
     @submit="onSubmit"
+    @error="focusFirstError"
   >
     <UPageCard
       title="Business"
@@ -70,7 +70,7 @@ defineShortcuts({
         type="submit"
         :label="saving ? 'Saving...' : 'Save changes'"
         :loading="saving"
-        :disabled="!isDirty || hasErrors"
+        :disabled="!isDirty"
         class="w-fit lg:ms-auto"
       />
     </UPageCard>

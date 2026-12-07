@@ -203,7 +203,7 @@ defineShortcuts({
         :validate-on="['change', 'input']"
         class="w-full max-w-5xl space-y-6"
         @submit="onSubmit"
-        @error="saveMode = 'issue'"
+        @error="saveMode = 'issue'; focusFirstError($event)"
       >
         <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
           <UFormField

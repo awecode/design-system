@@ -52,9 +52,6 @@ const state = reactive(initialState())
 const snapshot = ref(JSON.stringify(state))
 const isDirty = computed(() => JSON.stringify(state) !== snapshot.value)
 
-// Disable submit only once errors are visible, per the Form Submissions guideline.
-const hasErrors = computed<boolean>(() => (form.value?.getErrors().length ?? 0) > 0)
-
 const saving = ref(false)
 const addAnother = ref(false)
 
@@ -97,7 +94,7 @@ defineShortcuts({
   meta_enter: {
     usingInput: true,
     handler: () => {
-      if (!saving.value && !hasErrors.value) form.value?.submit()
+      if (!saving.value) form.value?.submit()
     }
   }
 })
@@ -135,7 +132,7 @@ const statusItems = orderStatuses.map(s => ({ label: s, value: s, icon: orderSta
         :validate-on="['change', 'input']"
         class="w-full max-w-3xl space-y-6"
         @submit="onSubmit"
-        @error="addAnother = false"
+        @error="addAnother = false; focusFirstError($event)"
       >
         <div class="grid sm:grid-cols-2 gap-4">
           <UFormField
@@ -249,18 +246,17 @@ const statusItems = orderStatuses.map(s => ({ label: s, value: s, icon: orderSta
                 type="submit"
                 :label="saving ? 'Creating...' : 'Create order'"
                 :loading="saving"
-                :disabled="hasErrors"
                 class="rounded-r-none"
               />
             </UTooltip>
             <UDropdownMenu
               :items="saveMenu"
-              :disabled="saving || hasErrors"
+              :disabled="saving"
             >
               <UButton
                 icon="i-lucide-chevron-down"
                 aria-label="More save options"
-                :disabled="saving || hasErrors"
+                :disabled="saving"
                 class="rounded-l-none border-l border-white/20"
               />
             </UDropdownMenu>
@@ -274,7 +270,6 @@ const statusItems = orderStatuses.map(s => ({ label: s, value: s, icon: orderSta
               type="submit"
               :label="saving ? 'Saving...' : 'Save changes'"
               :loading="saving"
-              :disabled="hasErrors"
             />
           </UTooltip>
           <UButton
