@@ -130,12 +130,12 @@ const handleSignUp = () => {
             App shell
           </h4>
           <p class="text-sm text-muted mb-3">
-            Apps use <code class="bg-muted/20 px-1 py-0.5 rounded">UDashboardGroup</code> with a sidebar on the left and one <code class="bg-muted/20 px-1 py-0.5 rounded">UDashboardPanel</code> per page.
+            Apps have a sidebar on the left and one panel per page.
           </p>
           <ul class="text-sm text-muted space-y-2 list-disc pl-5">
             <li>The sidebar holds the app name, the search button for the command menu, the main pages in groups, settings at the bottom, and the user menu in the footer.</li>
-            <li>It is <code class="bg-muted/20 px-1 py-0.5 rounded">collapsible</code> to icons, with tooltips that show each page's name and shortcut. The collapse button sits at the start of each page's top bar.</li>
-            <li>It is <code class="bg-muted/20 px-1 py-0.5 rounded">resizable</code> by dragging its edge. Because the collapse button changes it without dragging, this meets the accessibility rule on dragging.</li>
+            <li>It collapses to icons, with tooltips that show each page's name and shortcut. The collapse button sits at the start of each page's top bar.</li>
+            <li>It can be resized by dragging its edge. Because the collapse button changes it without dragging, this meets the accessibility rule on dragging.</li>
             <li>Each page's top bar shows its title or breadcrumb. On small screens the sidebar opens as a menu.</li>
           </ul>
         </UCard>
@@ -282,7 +282,7 @@ const handleSignUp = () => {
               The first column of a list shows what people call the record, and links to it. Use a name or number people recognize and say out loud: a person's full name in a user list, a product's name, or a document number such as <code class="bg-muted/20 px-1 py-0.5 rounded">INV-0004</code>. Use a machine identifier (a database ID or UUID) only when the record has nothing friendlier.
             </p>
             <p>
-              Style that cell as a link: primary color, underlined on hover (<code class="bg-muted/20 px-1 py-0.5 rounded">&lt;ULink raw class="font-medium text-primary hover:underline"&gt;</code>). Link only this cell, not the whole row, so text in other cells stays selectable and other cells can hold their own actions.
+              Style that cell as a link: medium weight, primary color, underlined on hover. Link only this cell, not the whole row, so text in other cells stays selectable and other cells can hold their own actions.
             </p>
           </div>
           <UTable
@@ -344,9 +344,6 @@ const handleSignUp = () => {
               <li>Compare like with like, and say what is compared: a rolling range with the same number of days right before it ("vs previous 30 days"), a This range with the same span so far of the period before ("vs same days last month"), and Today with yesterday up to the same time. All time has nothing to compare with, so show where the data starts instead.</li>
               <li>Charts use hours for a single day, days for up to about three months, and months beyond that. Mark the bucket that is still in progress (a dashed line, "to date") so it doesn't read as a drop.</li>
             </ul>
-            <p>
-              Use the <code class="bg-muted/20 px-1 py-0.5 rounded">DateRangeFilter</code> component with <code class="bg-muted/20 px-1 py-0.5 rounded">resolveDateRange()</code> from <code class="bg-muted/20 px-1 py-0.5 rounded">app/utils/dateRange.ts</code>, which returns the range, the range to compare with, and the comparison label.
-            </p>
           </div>
           <DateRangeFilter
             v-model="demoRangePreset"
@@ -437,9 +434,9 @@ const handleSignUp = () => {
             /> Form submissions
           </h4>
           <ul class="text-sm text-muted space-y-2 list-disc list-inside mb-4">
-            <li>Keep submit buttons enabled. On submit, show every error next to its field and move focus to the first one with <code class="bg-muted/20 px-1 py-0.5 rounded">@error="focusFirstError"</code>. A disabled button cannot say why it is disabled, and fields not touched yet show no error.</li>
+            <li>Keep submit buttons enabled. On submit, show every error next to its field and move focus to the first field with an error, in page order. A disabled button cannot say why it is disabled, and fields not touched yet show no error.</li>
             <li>On successful submission, disable the button to prevent duplicate requests and display a loading spinner and update the button label to acknowledge the action, such as “Saving...”</li>
-            <li>Leaving a form with unsaved changes asks first, both for links inside the app and for closing the tab. Use <code class="bg-muted/20 px-1 py-0.5 rounded">&lt;ExamplesUnsavedChangesModal :dirty="isDirty" /&gt;</code>, and clear the changes before moving to the saved record.</li>
+            <li>Leaving a form with unsaved changes asks first, both for links inside the app and for closing the tab. Saving clears the changes, so moving to the saved record doesn't ask.</li>
           </ul>
           <UForm
             :state="signUpState"
@@ -506,7 +503,7 @@ const handleSignUp = () => {
             /> Alerts & notifications
           </h4>
           <p class="text-sm text-muted mb-4">
-            Use top-right <strong>Toast Notifications</strong> exclusively for temporary success states or transient feedback. Keep them to a short title. When the action can be reversed, show the toast with <code class="bg-muted/20 px-1 py-0.5 rounded">useUndoToast</code>: it stays until dismissed instead of closing after 5 seconds, and <kbd class="font-mono text-xs">⌘Z</kbd> runs the latest Undo from anywhere outside a text field. Use inline <strong>Alerts</strong> (using the <code>outline</code> variant) for persistent, page-level issues or warnings that require user resolution.
+            Use top-right <strong>Toast Notifications</strong> exclusively for temporary success states or transient feedback. Keep them to a short title. When the action can be reversed, add Undo to the toast. It stays until it is dismissed instead of closing after 5 seconds, and <kbd class="font-mono text-xs">⌘Z</kbd> runs the latest Undo from anywhere outside a text field. Use inline <strong>Alerts</strong> (using the <code>outline</code> variant) for persistent, page-level issues or warnings that require user resolution.
           </p>
           <UAlert
             title="Some information"
@@ -526,7 +523,7 @@ const handleSignUp = () => {
             Empty states
           </h4>
           <p class="text-sm text-muted mb-4">
-            When a table or list has no data, never leave it completely blank. Always include a relevant icon or illustration, a concise helpful message explaining the empty state, and a clear call-to-action (CTA) to help the user create their first item. Use <code class="bg-muted/20 px-1 py-0.5 rounded">UEmpty</code>, and show the CTA's keyboard shortcut next to it.
+            When a table or list has no data, never leave it completely blank. Always include a relevant icon or illustration, a concise helpful message explaining the empty state, and a clear call-to-action (CTA) to help the user create their first item. Show the CTA's keyboard shortcut next to it.
           </p>
           <UEmpty
             icon="i-lucide-folder-open"

@@ -99,7 +99,7 @@ function onCommand(item: { label?: string }) {
             Status indicators
           </h4>
           <p class="text-sm text-muted mb-4">
-            Show a status with an <code class="bg-muted/20 px-1 py-0.5 rounded">outline</code> <code class="bg-muted/20 px-1 py-0.5 rounded">UBadge</code> that has a leading icon, so it reads without relying on color. Use the same icon for the same stage across every workflow: dashed circle for not started, empty circle for to do, dotted circle for in progress, check for done, and cross for cancelled.
+            Show a status as an outlined badge with a leading icon, so it reads without relying on color. Use the same icon for the same stage across every workflow: dashed circle for not started, empty circle for to do, dotted circle for in progress, check for done, and cross for cancelled.
           </p>
           <div class="border-t border-default pt-4 flex flex-wrap gap-2">
             <UBadge
@@ -143,7 +143,7 @@ function onCommand(item: { label?: string }) {
             Shortcuts for frequent actions
           </h4>
           <p class="text-sm text-muted mb-4">
-            Every frequent action gets a shortcut. Use single keys for global actions and a <UKbd value="G" />-then-key sequence for navigation. Shortcuts never fire while the user is typing in a field. People can turn single-key shortcuts off in the user menu, because speech input users dictate words that would trigger them (WCAG 2.1.4). Register single-key shortcuts with <code class="bg-muted/20 px-1 py-0.5 rounded">useSingleKeyShortcuts().define</code> and hide their hints with its <code class="bg-muted/20 px-1 py-0.5 rounded">kbds</code>. Shortcuts with <UKbd value="meta" /> use <code class="bg-muted/20 px-1 py-0.5 rounded">defineShortcuts</code> and always work. Give every single-key shortcut a matching command with <code class="bg-muted/20 px-1 py-0.5 rounded">definePageCommands</code>, so the command menu still reaches it when they are off. In a real app, save the on/off choice with the user's preferences so it follows them to every device.
+            Every frequent action gets a shortcut. Use single keys for global actions and a <UKbd value="G" />-then-key sequence for navigation. Shortcuts never fire while the user is typing in a field. People can turn single-key shortcuts off in the user menu, because speech input users dictate words that would trigger them (WCAG 2.1.4). While they are off, hide their hints too. Shortcuts with <UKbd value="meta" /> always work. Give every single-key shortcut a matching command in the command menu, so it stays reachable when single keys are off. In a real app, save the on/off choice with the user's preferences so it follows them to every device.
           </p>
           <ul class="border-t border-default pt-4 text-sm space-y-2">
             <li class="flex items-center justify-between">
@@ -176,7 +176,7 @@ function onCommand(item: { label?: string }) {
             Discoverable shortcuts
           </h4>
           <p class="text-sm text-muted mb-4">
-            Show the shortcut wherever the action appears: in button tooltips (<code class="bg-muted/20 px-1 py-0.5 rounded">UTooltip</code> <code class="bg-muted/20 px-1 py-0.5 rounded">kbds</code>), in menu items, and in the command menu. People learn shortcuts by seeing them next to the action they already use.
+            Show the shortcut wherever the action appears: in button tooltips, in menu items, and in the command menu. People learn shortcuts by seeing them next to the action they already use.
           </p>
           <div class="border-t border-default pt-4 flex items-center gap-2">
             <UTooltip
@@ -208,7 +208,7 @@ function onCommand(item: { label?: string }) {
             Command menu
           </h4>
           <p class="text-sm text-muted mb-4">
-            Every app has a command menu on <UKbd value="meta" /> <UKbd value="K" /> that searches pages and actions. List actions for the current page and selection first, then navigation. Use <code class="bg-muted/20 px-1 py-0.5 rounded">UDashboardSearch</code> in dashboards or <code class="bg-muted/20 px-1 py-0.5 rounded">UCommandPalette</code> elsewhere.
+            Every app has a command menu on <UKbd value="meta" /> <UKbd value="K" /> that searches pages and actions. List actions for the current page and selection first, then navigation.
           </p>
           <div class="border border-default rounded-md overflow-hidden">
             <UCommandPalette
