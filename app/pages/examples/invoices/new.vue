@@ -77,6 +77,10 @@ function initialState() {
 const form = useTemplateRef<Form<typeof schema>>('form')
 const state = shallowReactive(initialState())
 
+// Unsaved changes: compare against the state the form opened with.
+const snapshot = ref(JSON.stringify(state))
+const isDirty = computed(() => JSON.stringify(state) !== snapshot.value)
+
 // Parties live in page state so new ones created from the popup can be picked.
 const parties = ref([...invoiceParties])
 
@@ -164,6 +168,8 @@ async function onSubmit(event: FormSubmitEvent<Schema>) {
     color: 'success',
     icon: 'i-lucide-check-circle'
   })
+  // Saved, so leaving for the new invoice must not ask about unsaved changes.
+  snapshot.value = JSON.stringify(state)
   await navigateTo(`/examples/invoices/${invoice.id}`)
 }
 
@@ -620,6 +626,8 @@ defineShortcuts({
           </div>
         </template>
       </UModal>
+
+      <ExamplesUnsavedChangesModal :dirty="isDirty" />
     </template>
   </UDashboardPanel>
 </template>
