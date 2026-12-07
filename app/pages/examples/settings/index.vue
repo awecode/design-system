@@ -14,7 +14,8 @@ const schema = z.object({
   email: z.union([z.email('Enter an email address like name@example.com'), z.literal('')]),
   phone: z.string(),
   address: z.string(),
-  pan: z.string().regex(/^\d{9}$/, 'PAN is 9 digits').or(z.literal('')),
+  // Spaces and dashes from a pasted PAN are removed before the check, not blocked by maxlength.
+  pan: z.string().transform(value => value.replace(/[\s-]/g, '')).pipe(z.string().regex(/^\d{9}$/, 'PAN is 9 digits').or(z.literal(''))),
   fiscalYearStart: z.string()
 })
 type Schema = z.output<typeof schema>
@@ -30,6 +31,7 @@ async function onSubmit(event: FormSubmitEvent<Schema>) {
   saving.value = true
   await new Promise(resolve => setTimeout(resolve, 800))
   business.value = { ...event.data }
+  Object.assign(state, event.data)
   saving.value = false
   toast.add({ title: 'Business details saved', color: 'success', icon: 'i-lucide-check-circle' })
 }
@@ -169,7 +171,6 @@ defineShortcuts({
         <UInput
           v-model="state.pan"
           inputmode="numeric"
-          maxlength="9"
           class="w-full sm:w-72 tabular-nums"
         />
       </UFormField>

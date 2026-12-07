@@ -481,7 +481,7 @@ const handleSignUp = () => {
           </div>
         </UCard>
 
-        <UCard class="md:col-span-2">
+        <UCard>
           <h4 class="font-bold mb-2 flex items-center gap-2">
             <UIcon
               name="i-lucide-save"
@@ -502,6 +502,20 @@ const handleSignUp = () => {
               trailing-icon="i-lucide-arrow-right"
             />
           </div>
+        </UCard>
+
+        <UCard>
+          <h4 class="font-bold mb-2 flex items-center gap-2">
+            <UIcon
+              name="i-lucide-text-cursor-input"
+              class="text-muted"
+            /> Length and format
+          </h4>
+          <ul class="text-sm text-muted space-y-2 list-disc pl-5">
+            <li>Don't limit length with <code class="bg-muted/20 px-1 py-0.5 rounded font-mono text-xs">maxlength</code>. It silently cuts off pasted text, so a wrong value is saved without a warning. Check the length on submit and say what is expected, such as "PAN is 9 digits".</li>
+            <li>Accept the spaces and dashes people type or paste in numbers and codes, and remove them before checking.</li>
+            <li>For numbers that are not amounts, such as PAN or phone numbers, use a text field with <code class="bg-muted/20 px-1 py-0.5 rounded font-mono text-xs">inputmode="numeric"</code> so phones show the number keypad.</li>
+          </ul>
         </UCard>
       </div>
     </section>
