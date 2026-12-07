@@ -383,8 +383,17 @@ const handleSignUp = () => {
               />
               Destructive actions
             </h4>
+            <p class="text-sm text-muted mb-3">
+              Do not interrupt people for actions they can take back. Match the safeguard to what can be lost:
+            </p>
+            <ul class="text-sm text-muted space-y-2 list-disc pl-5 mb-4">
+              <li><strong>Can be undone</strong> (archive, delete with a way to restore): act at once and show a toast with <strong>Undo</strong> that stays until it is dismissed, however many items it affects. The change is saved at once, and Undo sends a second request that reverses it.</li>
+              <li><strong>Permanent, one item or a few:</strong> confirm in a dialog that names the item and says what happens ("Delete draft INV-0004? This can't be undone."). The buttons name the outcome, such as <strong>Delete draft</strong> and <strong>Keep draft</strong>, not OK and Cancel.</li>
+              <li><strong>Permanent and wide-reaching</strong> (a company, a fiscal year, all data): ask people to type the item's name before the delete button works.</li>
+              <li><strong>Legal or financial records</strong> (issued invoices, posted entries): never delete. Void or reverse them with a required reason, and keep the record visible as voided.</li>
+            </ul>
             <p class="text-sm text-muted mb-4">
-              Do not interrupt people for actions they can take back. When a delete or archive is recoverable, apply it immediately and show a toast with an <strong>Undo</strong> action, however many items it affects. Ask for confirmation in a dialog only when the action is permanent, even for a single item. Destructive buttons use the <code class="bg-muted/20 px-1 py-0.5 rounded">error</code> color and must never be the default focused element.
+              Destructive buttons use the <code class="bg-muted/20 px-1 py-0.5 rounded">error</code> color and must never be the default focused element.
             </p>
             <div class="flex flex-wrap gap-2">
               <UButton
@@ -397,11 +406,11 @@ const handleSignUp = () => {
               />
               <UModal
                 v-model:open="isDeleteModalOpen"
-                title="Delete account permanently?"
-                description="Your account and all its data will be deleted. This cannot be undone."
+                title="Delete draft INV-0004?"
+                description="The draft and its line items will be deleted. This can't be undone."
               >
                 <UButton
-                  label="Delete account"
+                  label="Delete draft"
                   color="error"
                   variant="outline"
                   icon="i-lucide-trash-2"
@@ -409,13 +418,13 @@ const handleSignUp = () => {
                 <template #footer>
                   <div class="flex justify-end gap-2 w-full">
                     <UButton
-                      label="Cancel"
+                      label="Keep draft"
                       color="neutral"
                       variant="ghost"
                       @click="isDeleteModalOpen = false"
                     />
                     <UButton
-                      label="Delete account"
+                      label="Delete draft"
                       color="error"
                       @click="isDeleteModalOpen = false"
                     />
