@@ -68,12 +68,6 @@ const examples = [
     icon: 'i-lucide-triangle-alert'
   },
   {
-    to: '/examples/payment',
-    label: 'Payment',
-    description: 'Payment form with card details, validation, and billing address.',
-    icon: 'i-lucide-credit-card'
-  },
-  {
     // The only external card: stock components, before our patterns are applied.
     to: 'https://ui.nuxt.com/docs/components',
     label: 'Nuxt UI components',
