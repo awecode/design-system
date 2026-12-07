@@ -37,8 +37,8 @@
   --ui-warning: var(--ui-color-warning-700);
   --ui-error: var(--ui-color-error-700);
   --ui-text-dimmed: var(--ui-color-neutral-500);
-  /* Input, checkbox and radio borders reach 3:1 against the background (WCAG 1.4.11); the default is 1.49:1. */
-  --ui-border-accented: var(--ui-color-neutral-500);
+  /* Input, checkbox and radio borders: a stone gray at exactly 3:1 on white, the WCAG 1.4.11 minimum (the default is 1.49:1). */
+  --ui-border-accented: oklch(67% 0.013 58.071);
 
   --shadow-2xs: 0 1px 3px 0px hsl(0 0% 0% / 0.05);
   --shadow-xs: 0 1px 3px 0px hsl(0 0% 0% / 0.05);
@@ -59,7 +59,7 @@
   @apply font-serif;
 }
 
-/* Dark mode: keep the Nuxt UI default colors (repeated so the light overrides above don't leak in), but dimmed text one shade lighter to reach 4.5:1, and control borders at neutral-500. */
+/* Dark mode: keep the Nuxt UI default colors (repeated so the light overrides above don't leak in), but dimmed text one shade lighter to reach 4.5:1, and control borders at 3:1. */
 .dark {
   --ui-primary: var(--ui-color-primary-400);
   --ui-success: var(--ui-color-success-400);
@@ -67,8 +67,8 @@
   --ui-warning: var(--ui-color-warning-400);
   --ui-error: var(--ui-color-error-400);
   --ui-text-dimmed: var(--ui-color-neutral-400);
-  /* Same 3:1 for control borders; the default is 1.70:1. */
-  --ui-border-accented: var(--ui-color-neutral-500);
+  /* Control borders at exactly 3:1 on the dark background (the default is 1.70:1). */
+  --ui-border-accented: oklch(50.8% 0.013 58.071);
 }
 
 /*

@@ -40,8 +40,8 @@ const nuxtCss = `@import "tailwindcss";
   --ui-warning: var(--ui-color-warning-700);
   --ui-error: var(--ui-color-error-700);
   --ui-text-dimmed: var(--ui-color-neutral-500);
-  /* Input, checkbox and radio borders reach 3:1 against the background (WCAG 1.4.11); the default is 1.49:1. */
-  --ui-border-accented: var(--ui-color-neutral-500);
+  /* Input, checkbox and radio borders: a stone gray at exactly 3:1 on white, the WCAG 1.4.11 minimum (the default is 1.49:1). */
+  --ui-border-accented: oklch(67% 0.013 58.071);
 
   --shadow-2xs: 0 1px 3px 0px hsl(0 0% 0% / 0.05);
   --shadow-xs: 0 1px 3px 0px hsl(0 0% 0% / 0.05);
@@ -62,7 +62,7 @@ const nuxtCss = `@import "tailwindcss";
   @apply font-serif;
 }
 
-/* Dark mode: keep the Nuxt UI default colors (repeated so the light overrides above don't leak in), but dimmed text one shade lighter to reach 4.5:1, and control borders at neutral-500. */
+/* Dark mode: keep the Nuxt UI default colors (repeated so the light overrides above don't leak in), but dimmed text one shade lighter to reach 4.5:1, and control borders at 3:1. */
 .dark {
   --ui-primary: var(--ui-color-primary-400);
   --ui-success: var(--ui-color-success-400);
@@ -70,8 +70,8 @@ const nuxtCss = `@import "tailwindcss";
   --ui-warning: var(--ui-color-warning-400);
   --ui-error: var(--ui-color-error-400);
   --ui-text-dimmed: var(--ui-color-neutral-400);
-  /* Same 3:1 for control borders; the default is 1.70:1. */
-  --ui-border-accented: var(--ui-color-neutral-500);
+  /* Control borders at exactly 3:1 on the dark background (the default is 1.70:1). */
+  --ui-border-accented: oklch(50.8% 0.013 58.071);
 }`
 
 const tailwindThemeCss = `@import "tailwindcss";
@@ -96,7 +96,7 @@ const tailwindThemeCss = `@import "tailwindcss";
   --destructive: oklch(0.2174 0.0019 106.5582);
   --destructive-foreground: oklch(1.0000 0 0);
   --border: oklch(0.8822 0.0042 91.4510);
-  --input: oklch(0.5530 0.0085 98.9207);
+  --input: oklch(0.6530 0.0085 98.9207);
   --ring: oklch(0.6082 0.0835 38.9098);
   --chart-1: oklch(0.5446 0.0775 44.1554);
   --chart-2: oklch(0.7314 0.0952 292.9291);
@@ -151,7 +151,7 @@ const tailwindThemeCss = `@import "tailwindcss";
   --destructive: oklch(0.6322 0.1310 21.4751);
   --destructive-foreground: oklch(1.0000 0 0);
   --border: oklch(0.3586 0.0068 106.7353);
-  --input: oklch(0.5530 0.0065 106.6683);
+  --input: oklch(0.5410 0.0065 106.6683);
   --ring: oklch(0.6678 0.0785 38.6005);
   --chart-1: oklch(0.5446 0.0775 44.1554);
   --chart-2: oklch(0.7314 0.0952 292.9291);
