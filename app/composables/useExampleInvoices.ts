@@ -27,10 +27,20 @@ export const invoiceProducts = [
   { value: 'laptop', label: 'Laptop 14"', unit: 'pcs', rate: 85000, tax: 'VAT' as RowTax },
   { value: 'monitor', label: 'Monitor 24"', unit: 'pcs', rate: 22500, tax: 'VAT' as RowTax },
   { value: 'keyboard', label: 'Wireless keyboard', unit: 'pcs', rate: 3200, tax: 'VAT' as RowTax },
-  { value: 'cable', label: 'Network cable', unit: 'm', rate: 45, tax: 'VAT' as RowTax },
+  { value: 'cable', label: 'Network cable', unit: 'm', rate: 45, tax: 'VAT' as RowTax, packs: [{ unit: 'roll', size: 305 }] },
   { value: 'support', label: 'Installation and support', unit: 'hr', rate: 1500, tax: 'VAT' as RowTax },
-  { value: 'rice', label: 'Rice (basmati)', unit: 'kg', rate: 180, tax: 'None' as RowTax }
+  { value: 'rice', label: 'Rice (basmati)', unit: 'kg', rate: 180, tax: 'None' as RowTax, packs: [{ unit: 'sack', size: 25 }] }
 ]
+
+// Units an item sells in: its base unit, then any packs. A pack's rate is the base rate times its size.
+export function productUnits(item?: string) {
+  const product = invoiceProducts.find(p => p.value === item)
+  if (!product) return []
+  return [
+    { value: product.unit, label: product.unit, rate: product.rate },
+    ...(product.packs ?? []).map(pack => ({ value: pack.unit, label: pack.unit, description: `${pack.size} ${product.unit}`, rate: product.rate * pack.size }))
+  ]
+}
 
 export interface InvoiceRow {
   key: number

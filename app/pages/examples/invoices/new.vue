@@ -9,6 +9,7 @@ import {
   invoiceProducts,
   lineAmount,
   paymentModes,
+  productUnits,
   rowTaxes,
   type InvoiceRow
 } from '~/composables/useExampleInvoices'
@@ -97,6 +98,12 @@ function onItemChange(row: InvoiceRow, value: string) {
   row.rate = product.rate
   row.tax = product.tax
   row.quantity ??= 1
+}
+
+// Items sold in packs, such as rice by the sack, let you pick the unit. The rate follows it.
+function onUnitChange(row: InvoiceRow, unit: string) {
+  row.unit = unit
+  row.rate = productUnits(row.item).find(u => u.value === unit)?.rate
 }
 
 // New party popup. Fields follow Awecount's party form.
@@ -298,7 +305,7 @@ defineShortcuts({
                   <th class="font-medium pb-2 pe-2">
                     <span class="after:content-['*'] after:ms-0.5 after:text-error">Item</span>
                   </th>
-                  <th class="font-medium pb-2 pe-2 w-32">
+                  <th class="font-medium pb-2 pe-2 w-40">
                     <span class="after:content-['*'] after:ms-0.5 after:text-error">Qty</span>
                   </th>
                   <th class="font-medium pb-2 pe-2 w-36">
@@ -351,8 +358,18 @@ defineShortcuts({
                             :aria-label="row.unit ? `Quantity for item ${index + 1} in ${row.unit}` : `Quantity for item ${index + 1}`"
                             class="w-full"
                           />
+                          <USelect
+                            v-if="productUnits(row.item).length > 1"
+                            :model-value="row.unit"
+                            :items="productUnits(row.item)"
+                            :aria-label="`Unit for item ${index + 1}`"
+                            :content="{ align: 'end' }"
+                            :ui="{ content: 'min-w-36' }"
+                            class="shrink-0"
+                            @update:model-value="onUnitChange(row, $event as string)"
+                          />
                           <UBadge
-                            v-if="row.unit"
+                            v-else-if="row.unit"
                             :label="row.unit"
                             color="neutral"
                             variant="outline"
