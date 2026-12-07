@@ -107,15 +107,15 @@ const handleSignUp = () => {
           <ul class="text-sm text-muted space-y-3 list-none">
             <li>
               <strong class="block mb-1">Prose/reading</strong>
-              Use <code class="bg-muted/20 px-1 py-0.5 rounded">max-w-3xl</code> to maintain an optimal reading line length.
+              Use <code class="bg-muted/20 px-1 py-0.5 rounded">max-w-3xl</code> (768px) to maintain an optimal reading line length.
             </li>
             <li>
               <strong class="block mb-1">Dashboards</strong>
-              Use <code class="bg-muted/20 px-1 py-0.5 rounded">max-w-7xl</code> or full fluid width for dense data tables and metrics.
+              Use <code class="bg-muted/20 px-1 py-0.5 rounded">max-w-7xl</code> (1280px) or full fluid width for dense data tables and metrics.
             </li>
             <li>
               <strong class="block mb-1">Forms</strong>
-              Use <code class="bg-muted/20 px-1 py-0.5 rounded">max-w-3xl</code>, aligned to the start of the content area rather than centered, so the form shares its left edge with the list it came from. Use <code class="bg-muted/20 px-1 py-0.5 rounded">max-w-5xl</code> only when the form contains a line-items table, which needs the extra room for its columns.
+              Use <code class="bg-muted/20 px-1 py-0.5 rounded">max-w-3xl</code> (768px), aligned to the start of the content area rather than centered, so the form shares its left edge with the list it came from. Use <code class="bg-muted/20 px-1 py-0.5 rounded">max-w-5xl</code> (1024px) only when the form contains a line-items table, which needs the extra room for its columns.
             </li>
           </ul>
         </UCard>
@@ -311,7 +311,7 @@ const handleSignUp = () => {
             Carousels
           </h4>
           <p class="text-sm text-muted mb-4">
-            Prefer the peek style: make each slide narrower than the carousel (<code class="bg-muted/20 px-1 py-0.5 rounded">:ui="{ item: 'basis-4/5' }"</code> with <code class="bg-muted/20 px-1 py-0.5 rounded">align="start"</code>) so part of the next slide is always visible. The cut-off slide tells users there is more to the side, which matters most when arrows and dots are small, hidden on touch devices, or left out entirely. Use full-width slides only when each slide must be seen whole, such as a single hero image.
+            Prefer the peek style: make each slide narrower than the carousel (<code class="bg-muted/20 px-1 py-0.5 rounded">:ui="{ item: 'basis-4/5' }"</code> (80% of the width) with <code class="bg-muted/20 px-1 py-0.5 rounded">align="start"</code>) so part of the next slide is always visible. The cut-off slide tells users there is more to the side, which matters most when arrows and dots are small, hidden on touch devices, or left out entirely. Use full-width slides only when each slide must be seen whole, such as a single hero image.
           </p>
           <UCarousel
             v-slot="{ item }"
