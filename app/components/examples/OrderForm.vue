@@ -24,7 +24,7 @@ usePageSeo({
 })
 
 // The total is entered in the business currency and stored in US dollars.
-const { toDisplay, fromDisplay, money, formatOptions, locale } = useExampleCurrency()
+const { symbol, toDisplay, fromDisplay, money, formatOptions, locale } = useExampleCurrency()
 
 const schema = z.object({
   customer: z.string().trim().min(1, 'Enter the customer name'),
@@ -179,7 +179,7 @@ const statusItems = orderStatuses.map(s => ({ label: s, value: s, icon: orderSta
         </UFormField>
 
         <UFormField
-          label="Total"
+          :label="`Total (${symbol})`"
           name="total"
           required
         >
