@@ -1,64 +1,40 @@
-# Nuxt Starter Template
+# Awecode design system
 
-[![Nuxt UI](https://img.shields.io/badge/Made%20with-Nuxt%20UI-00DC82?logo=nuxt&labelColor=020420)](https://ui.nuxt.com)
+Guidelines, configuration and example pages for back-office apps built with [Nuxt UI](https://ui.nuxt.com).
 
-Use this template to get started with [Nuxt UI](https://ui.nuxt.com) quickly.
+- [Guidelines](https://awecode.com/design-system/guidelines): color, typography, layout, writing, interaction, components, feedback and accessibility.
+- [Examples](https://awecode.com/design-system/examples): working pages, such as a data table, forms, an invoice, settings and an import wizard. Three color themes can be tried there.
+- [Configuration](https://awecode.com/design-system/config): theme files for Nuxt UI and Tailwind CSS v4.
 
-- [Live demo](https://starter-template.nuxt.dev/)
-- [Documentation](https://ui.nuxt.com/docs/getting-started/installation/nuxt)
+## Skills for coding agents
 
-<a href="https://starter-template.nuxt.dev/" target="_blank">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://ui.nuxt.com/assets/templates/nuxt/starter-dark.png">
-    <source media="(prefers-color-scheme: light)" srcset="https://ui.nuxt.com/assets/templates/nuxt/starter-light.png">
-    <img alt="Nuxt Starter Template" src="https://ui.nuxt.com/assets/templates/nuxt/starter-light.png" width="830" height="466">
-  </picture>
-</a>
+The guidelines, examples and configuration are also available as agent skills for Claude Code, Codex, Cursor, Antigravity and other agents:
 
-> The starter template for Vue is on https://github.com/nuxt-ui-templates/starter-vue.
-
-## Quick Start
-
-```bash [Terminal]
-npm create nuxt@latest -- -t ui
+```bash
+npx skills add awecode/design-system
 ```
 
-## Deploy your own
+- `awecode-setup` sets up the theme colors, fonts and app config.
+- `awecode-ui` builds pages and components that follow the guidelines.
+- `awecode-ui-review` checks code and copy against every guideline.
 
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-name=starter&repository-url=https%3A%2F%2Fgithub.com%2Fnuxt-ui-templates%2Fstarter&demo-image=https%3A%2F%2Fui.nuxt.com%2Fassets%2Ftemplates%2Fnuxt%2Fstarter-dark.png&demo-url=https%3A%2F%2Fstarter-template.nuxt.dev%2F&demo-title=Nuxt%20Starter%20Template&demo-description=A%20minimal%20template%20to%20get%20started%20with%20Nuxt%20UI.)
+The skills in `skills/` are generated from the site. Do not edit them by hand. After changing the guidelines, examples or configuration, run:
 
-## Setup
+```bash
+pnpm skills
+```
 
-Make sure to install the dependencies:
+`pnpm skills:check` fails when `skills/` does not match the site.
+
+## Development
 
 ```bash
 pnpm install
-```
-
-## Development Server
-
-Start the development server on `http://localhost:3000`:
-
-```bash
 pnpm dev
 ```
 
-## Production
+The site runs at `http://localhost:3000/design-system/`. Before committing, run `pnpm lint`, `pnpm typecheck` and `pnpm skills:check`.
 
-Build the application for production:
+## License
 
-```bash
-pnpm build
-```
-
-Locally preview production build:
-
-```bash
-pnpm preview
-```
-
-Check out the [deployment documentation](https://nuxt.com/docs/getting-started/deployment) for more information.
-
-## Renovate integration
-
-Install [Renovate GitHub app](https://github.com/apps/renovate/installations/select_target) on your repository and you are good to go.
+[MIT](LICENSE)

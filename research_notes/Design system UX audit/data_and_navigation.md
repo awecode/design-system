@@ -125,7 +125,7 @@ The sidebar, command menu, shortcut tooltips, breadcrumbs and J/K previous/next 
 ### Gaps
 - No NN/g or Material/HIG source fetched on breadcrumbs, collapsible sidebars, or active-state styling. NN/g's vertical-nav article explicitly does not cover collapsing or active states.
 - No dedicated NN/g research article on command palettes was found; evidence is practitioner-level only.
-- No research found on "G then key" sequence shortcuts specifically (the convention comes from Gmail, GitHub, Linear; not verified here).
+- No research found on "G then key" sequence shortcuts specifically (the convention comes from Gmail and GitHub; not verified here).
 
 ## Empty, loading and zero-data states (skeleton vs spinner, 0.1s / 1s / 10s)
 
