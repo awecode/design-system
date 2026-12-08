@@ -470,7 +470,7 @@ function showToast() {
         <template #body>
           <div class="space-y-6">
             <p class="text-sm text-muted">
-              Slideovers are ideal for complex forms or information that doesn't fit in a modal.
+              Slideovers are ideal for complex forms or information that does not fit in a modal.
             </p>
             <UFormField label="Notifications">
               <USwitch />

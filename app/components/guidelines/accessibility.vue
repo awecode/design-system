@@ -102,7 +102,7 @@
         <ul class="text-sm text-muted space-y-2 list-disc pl-5">
           <li><strong>Target size.</strong> Controls are at least 24 by 24 pixels, or a 24-pixel circle centered on a smaller one touches nothing else you can click. Checkboxes and radios are 16 pixels by default: with a label they pass, because the label is clickable too, and a row checkbox in a table passes when it has its own column.</li>
           <li><strong>Consistent help.</strong> Help links and contact details stay in the same place on every page.</li>
-          <li><strong>Don't ask twice.</strong> Prefill what people already entered in the same flow, as choosing a party fills in the invoice.</li>
+          <li><strong>Do not ask twice.</strong> Prefill what people already entered in the same flow, as choosing a party fills in the invoice.</li>
           <li><strong>Sign-in without puzzles.</strong> No memory tests or CAPTCHAs. Allow pasting passwords and one-time codes, and work with password managers.</li>
           <li><strong>Muted text on light surfaces.</strong> Use muted text on the default background or on lightly tinted surfaces, not on solid gray panels, where it falls just under the 4.5:1 text minimum.</li>
           <li><strong>Reduced motion.</strong> If you add your own animation, turn it off when the person has asked for reduced motion (<code class="bg-muted/20 px-1 py-0.5 rounded font-mono text-xs">prefers-reduced-motion</code>).</li>

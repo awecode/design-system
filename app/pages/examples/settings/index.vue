@@ -197,7 +197,7 @@ defineShortcuts({
       <USeparator />
       <UFormField
         label="Currency"
-        description="Can't be changed after the first invoice."
+        description="Cannot be changed after the first invoice."
         :ui="{ labelWrapper: 'justify-start gap-2' }"
         class="flex max-sm:flex-col justify-between items-start gap-4"
       >

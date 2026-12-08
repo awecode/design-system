@@ -48,7 +48,7 @@ function loadSample(name = 'products-sample.csv') {
 const mapping = reactive({} as Record<ProductField, number | undefined>)
 
 const columnItems = computed(() => [
-  { value: -1, label: 'Don\'t import' },
+  { value: -1, label: 'Do not import' },
   ...headers.value.map((header, index) => ({ value: index, label: header || `Column ${index + 1}` }))
 ])
 
@@ -186,7 +186,7 @@ function preview(field: ProductField, value: string) {
               Upload a file
             </h2>
             <p class="text-sm text-muted">
-              A CSV with one product per row and column names in the first row. Column names don't have to match ours: you match them in the next step.
+              A CSV with one product per row and column names in the first row. Column names do not have to match ours: you match them in the next step.
               In this demo, any file you choose loads sample data.
             </p>
           </div>

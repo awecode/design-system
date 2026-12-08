@@ -81,7 +81,7 @@ function resend() {
       block
     />
     <p class="text-sm text-muted">
-      Didn't get it? Check spam, or
+      No email? Check spam, or
       <ULink
         as="button"
         :disabled="resendWait > 0"

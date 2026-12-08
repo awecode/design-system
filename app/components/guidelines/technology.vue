@@ -47,7 +47,7 @@
             href="https://simpleicons.org/"
             target="_blank"
             class="text-primary underline font-medium"
-          >Simple Icons</a> strictly for brand logos or when Lucide is insufficient. Use other icon sets of these two don't suffice.
+          >Simple Icons</a> strictly for brand logos or when Lucide is insufficient. Use other icon sets of these two do not suffice.
         </p>
       </UCard>
 

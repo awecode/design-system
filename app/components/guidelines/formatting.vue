@@ -69,7 +69,7 @@
           /> Writing
         </h3>
         <ul class="text-sm text-muted space-y-2 list-disc pl-5">
-          <li>Use plain words and short sentences. Use contractions ("don't", "can't"). No exclamation marks.</li>
+          <li>Use plain words and short sentences. Use positive contractions, such as "it's" and "you're", but write negatives in full, such as "cannot" and "do not". They are easier to read for people whose first language is not English. No exclamation marks.</li>
           <li>Use the same word for the same thing everywhere.</li>
           <li>Use American English spelling, such as "canceled", not "cancelled".</li>
         </ul>

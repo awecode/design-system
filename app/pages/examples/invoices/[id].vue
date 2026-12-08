@@ -486,7 +486,7 @@ function print() {
       <UModal
         v-model:open="voidOpen"
         :title="`Void ${id}?`"
-        description="The invoice stays on record marked as void and can't be paid or changed. This can't be undone."
+        description="The invoice stays on record marked as void and cannot be paid or changed. This cannot be undone."
       >
         <template #body>
           <!-- Money received can't disappear with the invoice: payments are refunded first. -->

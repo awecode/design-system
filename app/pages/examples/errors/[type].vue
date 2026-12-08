@@ -31,19 +31,19 @@ const pages = [
     key: '404',
     label: '404',
     title: 'Page not found',
-    message: 'This page doesn\'t exist, or it was moved or deleted. Search for what you were looking for, or go back to the dashboard.'
+    message: 'This page does not exist, or it was moved or deleted. Search for what you were looking for, or go back to the dashboard.'
   },
   {
     key: '403',
     label: '403',
-    title: 'You don\'t have access to this page',
+    title: 'You do not have access to this page',
     message: 'You\'re signed in as gita@example.com, a Member. Ask an owner or admin to give you access.'
   },
   {
     key: '500',
     label: '500',
     title: 'Something went wrong',
-    message: 'We couldn\'t load this page. It\'s not something you did. Try again in a moment, and if it keeps happening, contact support with the reference below.',
+    message: 'We could not load this page. It is not something you did. Try again in a moment, and if it keeps happening, contact support with the reference below.',
     retry: 'Still not working. We\'ve been notified and are looking into it.'
   },
   {
@@ -58,7 +58,7 @@ const pages = [
     label: 'Maintenance',
     title: 'We\'ll be back soon',
     message: 'Acme Store is down for scheduled maintenance. We expect to be back by 2:00 PM Nepal time. Your data is safe.',
-    retry: 'Maintenance isn\'t finished yet. Try again after 2:00 PM.'
+    retry: 'Maintenance is not finished yet. Try again after 2:00 PM.'
   }
 ]
 

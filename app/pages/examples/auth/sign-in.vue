@@ -64,7 +64,7 @@ async function onSubmit(event: FormSubmitEvent<{ email: string, password?: strin
     step.value = 'sent'
     startResendWait()
   } else if (event.data.password === 'wrong') {
-    error.value = 'That email and password don\'t match. Try again, or continue with email.'
+    error.value = 'That email and password do not match. Try again, or continue with email.'
   } else {
     await navigateTo('/examples/overview')
   }
@@ -257,7 +257,7 @@ async function finish(event: FormSubmitEvent<z.output<typeof nameSchema>>) {
     <template #footer>
       <div class="flex flex-col gap-1">
         <span>
-          Didn't get it?
+          No email?
           <ULink
             as="button"
             :disabled="resendWait > 0"

@@ -76,7 +76,7 @@ const openAsyncModal = () => {
           Optimistic updates & cached data
         </h4>
         <p class="text-sm text-muted mb-2 flex-grow">
-          When a change almost always succeeds, such as a toggle, a rename or a status change, show it at once and save in the background. If the save fails, put the old value back, say what wasn't saved ("Couldn't turn on email alerts"), and offer <strong>Retry</strong> in the toast. Like Undo, a toast with Retry stays until it is dismissed.
+          When a change almost always succeeds, such as a toggle, a rename or a status change, show it at once and save in the background. If the save fails, put the old value back, say what was not saved ("Could not turn on email alerts"), and offer <strong>Retry</strong> in the toast. Like Undo, a toast with Retry stays until it is dismissed.
         </p>
         <p class="text-sm text-muted mb-0">
           Keep data people see on many pages, such as assignees and tags, in a local cache. Show the cached copy at once and refresh it quietly in the background.
@@ -120,7 +120,7 @@ const openAsyncModal = () => {
           Action feedback
         </h4>
         <p class="text-sm text-muted mb-4 flex-grow">
-          Show the <code class="bg-muted/20 px-1 py-0.5 rounded font-mono text-xs">loading</code> state on the button that started a request, straight away, so it can't be clicked twice. During this state, disable alternative actions (like cancel buttons) to prevent interrupted or orphaned requests. Jobs over 10 seconds are the exception: keep a way to cancel, and show progress.
+          Show the <code class="bg-muted/20 px-1 py-0.5 rounded font-mono text-xs">loading</code> state on the button that started a request, straight away, so it cannot be clicked twice. During this state, disable alternative actions (like cancel buttons) to prevent interrupted or orphaned requests. Jobs over 10 seconds are the exception: keep a way to cancel, and show progress.
         </p>
         <div class="border-t border-default pt-4 flex gap-3">
           <UButton

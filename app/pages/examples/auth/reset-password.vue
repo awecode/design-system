@@ -45,7 +45,7 @@ async function onSubmit(_event: FormSubmitEvent<Schema>) {
 <template>
   <UAuthForm
     title="Set a new password"
-    description="Choose a password you don't use anywhere else. A few unrelated words work well."
+    description="Choose a password you do not use anywhere else. A few unrelated words work well."
     :fields="fields"
     :schema="schema"
     :submit="{ label: loading ? 'Saving…' : 'Reset password', block: true }"

@@ -11,7 +11,7 @@ const props = withDefaults(defineProps<{
   leaveLabel?: string
 }>(), {
   title: 'Discard unsaved changes?',
-  description: 'You have changes that haven\'t been saved. If you leave now, they will be lost.',
+  description: 'You have changes that have not been saved. If you leave now, they will be lost.',
   stayLabel: 'Keep editing',
   leaveLabel: 'Discard changes'
 })

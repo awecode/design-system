@@ -138,7 +138,7 @@ const handleSignUp = () => {
             <li>It collapses to icons, with tooltips that show each page's name and shortcut. The collapse button sits at the start of each page's top bar.</li>
             <li>It can be resized by dragging its edge. Because the collapse button changes it without dragging, this meets the accessibility rule on dragging.</li>
             <li>Each page's top bar shows its title. Detail pages show a breadcrumb back to their list, such as "Orders > ORD-1048". The breadcrumb is navigation, never part of a heading, so the page's main heading, such as the record's name, sits below the top bar. When the top bar already shows that name, the heading can be visually hidden, for screen readers only. On small screens the sidebar opens as a menu.</li>
-            <li>Tabs and section links sit in one row. When they don't fit on small screens, show them as a select instead of a row that scrolls sideways, because people miss the links hidden past the edge.</li>
+            <li>Tabs and section links sit in one row. When they do not fit on small screens, show them as a select instead of a row that scrolls sideways, because people miss the links hidden past the edge.</li>
           </ul>
         </UCard>
 
@@ -234,7 +234,7 @@ const handleSignUp = () => {
             Pagination vs. infinite scroll
           </h4>
           <p class="text-sm text-muted">
-            Implement traditional pagination for data tables where users need to skip to specific pages or reference exact locations. Reserve infinite scroll for feed-like interfaces or continuous discovery streams where exact positioning is irrelevant. Show 20 rows per page by default. Keep a list's page, search, filters and sort in the URL, so Back from a record returns to the same place and a shared link shows the same list. Update the URL in place as they change, so typing a search doesn't add a Back step per letter. Previous and next on a record walk the list it was opened from.
+            Implement traditional pagination for data tables where users need to skip to specific pages or reference exact locations. Reserve infinite scroll for feed-like interfaces or continuous discovery streams where exact positioning is irrelevant. Show 20 rows per page by default. Keep a list's page, search, filters and sort in the URL, so Back from a record returns to the same place and a shared link shows the same list. Update the URL in place as they change, so typing a search does not add a Back step per letter. Previous and next on a record walk the list it was opened from.
           </p>
         </UCard>
 
@@ -267,7 +267,7 @@ const handleSignUp = () => {
             Text truncation
           </h4>
           <p class="text-sm text-muted">
-            When long text has to fit a small space, such as a table cell or a small card, cut it to one line with an ellipsis. The full text must still be reachable without hovering: on the record's own page, in its preview, or by wrapping where there is room. A tooltip with the full text is a convenience for mouse users, never the only way to read it, because keyboard and touch users can't open a tooltip on plain text. Wrap text to the next line in detail views and longer prose.
+            When long text has to fit a small space, such as a table cell or a small card, cut it to one line with an ellipsis. The full text must still be reachable without hovering: on the record's own page, in its preview, or by wrapping where there is room. A tooltip with the full text is a convenience for mouse users, never the only way to read it, because keyboard and touch users cannot open a tooltip on plain text. Wrap text to the next line in detail views and longer prose.
           </p>
         </UCard>
 
@@ -356,14 +356,14 @@ const handleSignUp = () => {
           </h4>
           <div class="text-sm text-muted space-y-3 mb-4">
             <p>
-              Every date range filter offers the same presets, in groups: <strong>Custom…</strong> first, so it is always in view; <strong>All time</strong>; <strong>Today</strong> and <strong>Yesterday</strong>; <strong>Last 7 days</strong>, <strong>Last 30 days</strong>, <strong>Last 90 days</strong> and <strong>Last 12 months</strong>; <strong>This week</strong>, <strong>This month</strong> and <strong>This year</strong>. Within a group, put the presets users pick most often first, and leave out presets that don't fit the data (no Today for monthly figures). Default to the most common choice, usually Last 30 days, and keep the choice in the URL. Put the filter at the right of the top bar when it is the page's only filter, and with the other filters in the toolbar when there are more.
+              Every date range filter offers the same presets, in groups: <strong>Custom…</strong> first, so it is always in view; <strong>All time</strong>; <strong>Today</strong> and <strong>Yesterday</strong>; <strong>Last 7 days</strong>, <strong>Last 30 days</strong>, <strong>Last 90 days</strong> and <strong>Last 12 months</strong>; <strong>This week</strong>, <strong>This month</strong> and <strong>This year</strong>. Within a group, put the presets users pick most often first, and leave out presets that do not fit the data (no Today for monthly figures). Default to the most common choice, usually Last 30 days, and keep the choice in the URL. Put the filter at the right of the top bar when it is the page's only filter, and with the other filters in the toolbar when there are more.
             </p>
             <ul class="list-disc ps-5 space-y-1">
               <li><strong>Last N</strong> ranges are rolling and include today. <strong>Last 12 months</strong> is the current month so far plus the 11 whole months before it, so monthly charts show whole months.</li>
               <li><strong>This</strong> ranges run from the start of the week, month or year to today. Weeks start on Sunday.</li>
               <li><strong>Custom…</strong> opens a range calendar right away. Limit it to dates that have data, and never the future.</li>
               <li>Compare like with like, and say what is compared: a rolling range with the same number of days right before it ("vs previous 30 days"), a This range with the same span so far of the period before ("vs same days last month"), and Today with yesterday up to the same time. All time has nothing to compare with, so show where the data starts instead.</li>
-              <li>Charts use hours for a single day, days for up to about three months, and months beyond that. Mark the bucket that is still in progress (a dashed line, "to date") so it doesn't read as a drop.</li>
+              <li>Charts use hours for a single day, days for up to about three months, and months beyond that. Mark the bucket that is still in progress (a dashed line, "to date") so it does not read as a drop.</li>
             </ul>
           </div>
           <DateRangeFilter
@@ -401,7 +401,7 @@ const handleSignUp = () => {
             /> Required and optional fields
           </h4>
           <ul class="text-sm text-muted space-y-2 list-disc pl-5">
-            <li>Mark every required field with an asterisk after its label, including selects and radios that start with a value. The asterisk means the field can't be left empty.</li>
+            <li>Mark every required field with an asterisk after its label, including selects and radios that start with a value. The asterisk means the field cannot be left empty.</li>
             <li>It is recommended to mark optional fields with a quiet "Optional" hint on the right of the label. On settings rows, where the label sits beside the field, and above short fields, put it right after the label instead, so it stays next to the label it belongs to.</li>
             <li>In a grid of inputs under column headers, such as invoice line items, mark the column header.</li>
           </ul>
@@ -437,7 +437,7 @@ const handleSignUp = () => {
             <li>Start with what to do and name the field: "Enter the business name", "Select a party".</li>
             <li>Show the expected format instead of saying "valid": "Enter an email address like name@example.com".</li>
             <li>For a length limit, say the limit is allowed: "Notes must be 500 characters or fewer", not "under 500 characters".</li>
-            <li>Don't use "invalid", "required", "please" or "sorry".</li>
+            <li>Do not use "invalid", "required", "please" or "sorry".</li>
             <li>On long forms, also show a summary at the top on submit, and move focus to it. List each error as a link to its field, and say which row an error in a repeated row belongs to.</li>
           </ul>
         </UCard>
@@ -452,7 +452,7 @@ const handleSignUp = () => {
           <ul class="text-sm text-muted space-y-2 list-disc pl-5 mb-4">
             <li>Keep submit buttons enabled while there are errors. On submit, show every error next to its field and move focus to the first field with an error, in page order. A disabled button cannot say why it is disabled, and fields not touched yet show no error. Disable it only while saving, or on a settings group with nothing changed yet.</li>
             <li>On successful submission, disable the button to prevent duplicate requests and display a loading spinner and update the button label to acknowledge the action, such as “Saving…”</li>
-            <li>Leaving a form with unsaved changes asks first, both for links inside the app and for closing the tab. Saving clears the changes, so moving to the saved record doesn't ask.</li>
+            <li>Leaving a form with unsaved changes asks first, both for links inside the app and for closing the tab. Saving clears the changes, so moving to the saved record does not ask.</li>
           </ul>
           <UForm
             :state="signUpState"
@@ -491,9 +491,9 @@ const handleSignUp = () => {
           </p>
           <ul class="text-sm text-muted space-y-2 list-disc pl-5 mb-4">
             <li><strong>Can be undone</strong> (archive, delete with a way to restore): act at once and show a toast with <strong>Undo</strong> that stays until it is dismissed, however many items it affects. The change is saved at once, and Undo sends a second request that reverses it.</li>
-            <li><strong>Permanent, one item or a few:</strong> confirm in a dialog that names the item and says what happens ("Delete draft INV-0004? This can't be undone."). The buttons name the outcome, such as <strong>Delete draft</strong> and <strong>Keep draft</strong>, not OK and Cancel.</li>
+            <li><strong>Permanent, one item or a few:</strong> confirm in a dialog that names the item and says what happens ("Delete draft INV-0004? This cannot be undone."). The buttons name the outcome, such as <strong>Delete draft</strong> and <strong>Keep draft</strong>, not OK and Cancel.</li>
             <li><strong>Permanent and wide-reaching</strong> (a company, a fiscal year, all data): ask people to type the item's name before the delete button works.</li>
-            <li><strong>Sends something</strong> (an email to a customer, a message to a team): Undo can't take back what was sent, so say what will be sent before the change happens, for example in a confirmation dialog.</li>
+            <li><strong>Sends something</strong> (an email to a customer, a message to a team): Undo cannot take back what was sent, so say what will be sent before the change happens, for example in a confirmation dialog.</li>
             <li><strong>Legal or financial records</strong> (issued invoices, posted entries): never delete. Void or reverse them with a required reason, and keep the record visible as voided.</li>
           </ul>
           <p class="text-sm text-muted mb-4">
@@ -511,7 +511,7 @@ const handleSignUp = () => {
             <UModal
               v-model:open="isDeleteModalOpen"
               title="Delete draft INV-0004?"
-              description="The draft and its line items will be deleted. This can't be undone."
+              description="The draft and its line items will be deleted. This cannot be undone."
             >
               <UButton
                 label="Delete draft"
@@ -569,7 +569,7 @@ const handleSignUp = () => {
             /> Inputs
           </h4>
           <ul class="text-sm text-muted space-y-2 list-disc pl-5">
-            <li>Don't limit length with <code class="bg-muted/20 px-1 py-0.5 rounded font-mono text-xs">maxlength</code>. It silently cuts off pasted text, so a wrong value is saved without a warning. Check the length on submit and say what is expected, such as "PAN is 9 digits".</li>
+            <li>Do not limit length with <code class="bg-muted/20 px-1 py-0.5 rounded font-mono text-xs">maxlength</code>. It silently cuts off pasted text, so a wrong value is saved without a warning. Check the length on submit and say what is expected, such as "PAN is 9 digits".</li>
             <li>Accept the spaces and dashes people type or paste in numbers and codes, and remove them before checking.</li>
             <li>For numbers that are not amounts, such as PAN or phone numbers, use a text field with <code class="bg-muted/20 px-1 py-0.5 rounded font-mono text-xs">inputmode="numeric"</code> so phones show the number keypad.</li>
             <li>Hide increase and decrease arrows on amounts.</li>
@@ -604,7 +604,7 @@ const handleSignUp = () => {
             <li><strong>Errors never appear only in a toast.</strong> A form error shows beside its field. A failed page load shows in the page.</li>
             <li><strong>Removals use the neutral color.</strong> Green is for things added or completed.</li>
             <li><strong>Titles name the object in the past tense</strong>, such as "Order ORD-1048 deleted" or "Invitation sent". Keep them short.</li>
-            <li><strong>A short toast is fine after moving to the new record</strong>, but don't repeat what the page already says.</li>
+            <li><strong>A short toast is fine after moving to the new record</strong>, but do not repeat what the page already says.</li>
             <li><strong>Repeat toasts replace each other</strong> instead of stacking, such as clicking "Send again" twice.</li>
           </ul>
           <UAlert
@@ -631,7 +631,7 @@ const handleSignUp = () => {
             <li><strong>Nothing yet:</strong> say what will appear here and offer to create the first one, with its keyboard shortcut next to the button.</li>
             <li><strong>No matches:</strong> name the search or filters that hid everything, and offer <strong>Clear filters</strong>.</li>
             <li><strong>No access or a failed load:</strong> say why, and give the next step, such as <strong>Try again</strong> or who to ask for access.</li>
-            <li><strong>A list people can't add to,</strong> such as an activity log: the message alone, with no button.</li>
+            <li><strong>A list people cannot add to,</strong> such as an activity log: the message alone, with no button.</li>
           </ul>
           <UEmpty
             icon="i-lucide-folder-open"
@@ -663,11 +663,11 @@ const handleSignUp = () => {
           </p>
           <ul class="text-sm text-muted space-y-2 list-disc pl-5">
             <li><strong>Every error page says</strong> what happened, whether it's the person's fault, and what to do next. The main button is that next step.</li>
-            <li><strong>Keep the app around the error.</strong> Show 404, 403 and 500 inside the normal layout, with its sidebar and header, so people can carry on from there. Offline and maintenance pages stand alone, because the app itself can't load.</li>
+            <li><strong>Keep the app around the error.</strong> Show 404, 403 and 500 inside the normal layout, with its sidebar and header, so people can carry on from there. Offline and maintenance pages stand alone, because the app itself cannot load.</li>
             <li><strong>Lead with plain words, not a status code.</strong> The headline says what happened, such as Page not found. The status code can appear as small, muted text below, such as Error 404, and the 500 page adds a reference people quote to support. Whatever the page shows, the server must still return the matching status code.</li>
             <li><strong>404, page not found:</strong> say it may have been moved or deleted, offer a search started with words from the broken address, and offer "Go to dashboard" and "Go back".</li>
             <li><strong>403, no access:</strong> show who is signed in and their role, offer "Request access" (which changes to "Access requested" once sent), and offer "Switch account".</li>
-            <li><strong>500, server error:</strong> say "It's not something you did", offer "Try again", and show a reference code people can copy and quote to support, with a "Contact support" link.</li>
+            <li><strong>500, server error:</strong> say "It is not something you did", offer "Try again", and show a reference code people can copy and quote to support, with a "Contact support" link.</li>
             <li><strong>Offline:</strong> say to check the connection, and reassure people that anything already saved is safe. Offer "Try again".</li>
             <li><strong>Maintenance:</strong> say when it will be back, in local time, and that their data is safe.</li>
           </ul>
