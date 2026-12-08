@@ -145,7 +145,7 @@ const filtered = computed(() => {
 })
 
 // Traditional pagination, per the "Pagination vs. infinite scroll" guideline.
-const pageSize = 10
+const pageSize = 20
 const page = ref(Math.max(1, Number.parseInt(param('page') ?? '') || 1))
 
 // Newest first by default. Date, Customer and Total headers toggle sorting. The table only

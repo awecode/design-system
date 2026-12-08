@@ -21,7 +21,7 @@ const toast = useToast()
 const route = useRoute()
 const { invoices, create } = useExampleInvoices()
 
-// Duplicate: /examples/invoices/new?from=INV-0004 starts from that invoice's party and lines.
+// Duplicate: /examples/invoices/new?from=INV-0025 starts from that invoice's party and lines.
 const source = invoices.value.find(i => i.id === route.query.from)
 
 // Row fields are optional in the state (a new row starts empty), so the required

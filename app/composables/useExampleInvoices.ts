@@ -155,11 +155,41 @@ function seedRow(key: number, item: string, quantity: number, discount?: number,
   return { key, item, description, quantity, unit: product.unit, rate: product.rate, discount, tax: product.tax }
 }
 
+// Older invoices, so the list has enough to page through. Most are paid in full on the
+// day after issue. A few stay unpaid, partly paid or void, so every sub-list has some.
+const OLDER_COUNT = 21
+const olderItems = ['monitor', 'keyboard', 'support', 'rice', 'cable', 'laptop']
+
+function olderInvoice(i: number): Invoice {
+  const party = invoiceParties[i % invoiceParties.length]!
+  const date = daysAgo(24 + (OLDER_COUNT - 1 - i) * 4)
+  const rows = [seedRow(1, olderItems[i % olderItems.length]!, 2 + i % 4)]
+  if (i % 3 === 0) rows.push(seedRow(2, 'support', 1 + i % 3))
+  const invoice: Invoice = {
+    id: `INV-${String(i + 1).padStart(4, '0')}`,
+    status: i === 9 ? 'Void' : 'Issued',
+    partyName: party.label,
+    address: party.address,
+    date,
+    paymentMethod: 'Pay later',
+    discountType: 'Percent',
+    rows,
+    payments: [],
+    voidReason: i === 9 ? 'Duplicate of an earlier invoice.' : undefined
+  }
+  const total = Math.round(calculateInvoice(rows, 'Percent').total * 100) / 100
+  const paidOn = new Date(Date.parse(date) + DAY).toISOString().slice(0, 10)
+  if (i === 16) invoice.payments.push({ date: paidOn, amount: Math.round(total / 2), method: 'Bank transfer' })
+  else if (i !== 9 && i !== 14 && i !== 18) invoice.payments.push({ date: paidOn, amount: total, method: i % 2 ? 'Cash' : 'Bank transfer' })
+  return invoice
+}
+
 // Dates are relative to today, like the orders seed.
 function createSeed(): Invoice[] {
+  const n = (k: number) => `INV-${String(OLDER_COUNT + k).padStart(4, '0')}`
   return [
     {
-      id: 'INV-0004',
+      id: n(4),
       status: 'Issued',
       partyName: 'Himalayan Traders Pvt. Ltd.',
       address: 'New Road, Kathmandu',
@@ -177,7 +207,7 @@ function createSeed(): Invoice[] {
       payments: []
     },
     {
-      id: 'INV-0003',
+      id: n(3),
       status: 'Issued',
       partyName: 'Everest Supplies',
       address: 'Lakeside, Pokhara',
@@ -188,7 +218,7 @@ function createSeed(): Invoice[] {
       payments: [{ date: daysAgo(4), amount: 50000, method: 'Bank transfer' }]
     },
     {
-      id: 'INV-0002',
+      id: n(2),
       status: 'Issued',
       partyName: 'Kathmandu Cafe',
       address: 'Thamel, Kathmandu',
@@ -199,7 +229,7 @@ function createSeed(): Invoice[] {
       payments: [{ date: daysAgo(15), amount: 12616, method: 'Cash' }]
     },
     {
-      id: 'INV-0001',
+      id: n(1),
       status: 'Void',
       partyName: 'Annapurna Mart',
       address: 'Bhairahawa, Rupandehi',
@@ -209,7 +239,8 @@ function createSeed(): Invoice[] {
       rows: [seedRow(1, 'laptop', 1)],
       payments: [],
       voidReason: 'Issued to the wrong party.'
-    }
+    },
+    ...Array.from({ length: OLDER_COUNT }, (_, i) => olderInvoice(OLDER_COUNT - 1 - i))
   ]
 }
 

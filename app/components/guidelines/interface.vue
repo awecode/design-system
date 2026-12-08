@@ -233,7 +233,7 @@ const handleSignUp = () => {
             Pagination vs. infinite scroll
           </h4>
           <p class="text-sm text-muted">
-            Implement traditional pagination for data tables where users need to skip to specific pages or reference exact locations. Reserve infinite scroll for feed-like interfaces or continuous discovery streams where exact positioning is irrelevant. Keep a list's page, search, filters and sort in the URL, so Back from a record returns to the same place and a shared link shows the same list. Update the URL in place as they change, so typing a search doesn't add a Back step per letter. Previous and next on a record walk the list it was opened from.
+            Implement traditional pagination for data tables where users need to skip to specific pages or reference exact locations. Reserve infinite scroll for feed-like interfaces or continuous discovery streams where exact positioning is irrelevant. Show 20 rows per page by default. Keep a list's page, search, filters and sort in the URL, so Back from a record returns to the same place and a shared link shows the same list. Update the URL in place as they change, so typing a search doesn't add a Back step per letter. Previous and next on a record walk the list it was opened from.
           </p>
         </UCard>
 

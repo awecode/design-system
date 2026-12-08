@@ -38,7 +38,7 @@ const examples = [
     icon: 'i-lucide-file-text'
   },
   {
-    to: '/examples/invoices/INV-0004',
+    to: '/examples/invoices/INV-0025',
     label: 'Invoice',
     description: 'Read-only invoice that prints cleanly, with payments, balance due, void with a reason, and duplicate.',
     icon: 'i-lucide-receipt-text'

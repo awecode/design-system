@@ -53,20 +53,43 @@ const filtered = computed(() => {
   )
 })
 
-// Announced to screen readers when the search or view changes (WCAG 4.1.3).
-const resultStatus = computed(() => {
-  if (filtered.value.length) return pluralize(filtered.value.length, 'invoice', 'invoices')
-  return debouncedSearch.value ? 'No invoices match your search' : currentView.value.emptyTitle
-})
+// Traditional pagination, like the orders list.
+const pageSize = 20
+const page = ref(Math.max(1, Number.parseInt(param('page') ?? '') || 1))
 
-// Newest first by default. Date, Total and Due headers toggle sorting.
+// Newest first by default. Date, Total and Due headers toggle sorting. The table only
+// holds the current page, so the whole filtered list is sorted here, before paging.
 const sortParam = param('sort')?.match(/^(-?)(date|total|due)$/)
 const sorting = ref<{ id: string, desc: boolean }[]>([sortParam ? { id: sortParam[2]!, desc: !!sortParam[1] } : { id: 'date', desc: true }])
+const sorted = computed(() => {
+  const sort = sorting.value[0]
+  if (!sort) return filtered.value
+  const key = sort.id as 'date' | 'total' | 'due'
+  const direction = sort.desc ? -1 : 1
+  // Same-day invoices fall back to their number, so the newest stays on top.
+  return [...filtered.value].sort((a, b) => direction * (key === 'date' ? a.date.localeCompare(b.date) || a.id.localeCompare(b.id) : a[key] - b[key]))
+})
+
+watch([view, debouncedSearch, sorting], () => (page.value = 1))
 
 sync(() => {
   const sort = sorting.value[0]
   const value = sort && `${sort.desc ? '-' : ''}${sort.id}`
-  return { q: debouncedSearch.value || undefined, sort: value === '-date' ? undefined : value }
+  return {
+    q: debouncedSearch.value || undefined,
+    page: page.value === 1 ? undefined : String(page.value),
+    sort: value === '-date' ? undefined : value
+  }
+})
+
+const rows = computed(() => sorted.value.slice((page.value - 1) * pageSize, page.value * pageSize))
+const rangeStart = computed(() => filtered.value.length ? (page.value - 1) * pageSize + 1 : 0)
+const rangeEnd = computed(() => Math.min(page.value * pageSize, filtered.value.length))
+
+// Announced to screen readers when the search, view or page changes (WCAG 4.1.3).
+const resultStatus = computed(() => {
+  if (filtered.value.length) return `Showing ${rangeStart.value}–${rangeEnd.value} of ${pluralize(filtered.value.length, 'invoice', 'invoices')}`
+  return debouncedSearch.value ? 'No invoices match your search' : currentView.value.emptyTitle
 })
 
 const sortableHeader = useSortableHeader()
@@ -206,7 +229,8 @@ definePageCommands('Invoices', () => [{
     <template #body>
       <UTable
         v-model:sorting="sorting"
-        :data="filtered"
+        :sorting-options="{ manualSorting: true }"
+        :data="rows"
         :columns="columns"
         :column-pinning="{ left: ['id'] }"
         :ui="{ th: 'data-[pinned=left]:bg-default', td: 'data-[pinned=left]:bg-default' }"
@@ -290,13 +314,27 @@ definePageCommands('Invoices', () => [{
       >
         {{ resultStatus }}
       </p>
-      <p
+      <div
         v-if="filtered.length"
-        aria-hidden="true"
-        class="text-sm text-muted"
+        class="flex flex-wrap items-center justify-between gap-4"
       >
-        {{ pluralize(filtered.length, 'invoice', 'invoices') }}
-      </p>
+        <p
+          aria-hidden="true"
+          class="text-sm text-muted"
+        >
+          Showing {{ rangeStart }}–{{ rangeEnd }} of {{ pluralize(filtered.length, 'invoice', 'invoices') }}
+        </p>
+        <UPagination
+          v-if="filtered.length > pageSize"
+          v-model:page="page"
+          :total="filtered.length"
+          :items-per-page="pageSize"
+          variant="ghost"
+          active-color="neutral"
+          active-variant="soft"
+          :ui="{ first: 'disabled:text-dimmed', prev: 'disabled:text-dimmed', next: 'disabled:text-dimmed', last: 'disabled:text-dimmed' }"
+        />
+      </div>
     </template>
   </UDashboardPanel>
 </template>

@@ -38,7 +38,7 @@ const customRange = computed<{ start: string, end: string } | undefined>({
   set: value => router.replace({ query: { ...route.query, from: value?.start, to: value?.end } })
 })
 
-// Sample data. The four stored invoices are too few to chart, so the chart and the totals
+// Sample data. The stored invoices are too few to chart, so the chart and the totals
 // use generated invoices. Each day is seeded by its date, so the numbers never change.
 // Hours are UTC to keep the example simple.
 const EARLIEST = isoToDay('2024-01-01') // first day of sample data, the start of All time
