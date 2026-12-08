@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { DropdownMenuItem, TimelineItem } from '@nuxt/ui'
-import { orderStatuses, orderStatusMeta, paymentMethods, paymentStatuses, paymentStatusColors, type OrderStatus, type PaymentStatus } from '~/composables/useExampleOrders'
+import { orderStatuses, orderStatusMeta, paymentMethods, paymentStatuses, paymentStatusColors, setOrderStatus, type OrderStatus, type PaymentStatus } from '~/composables/useExampleOrders'
 
 definePageMeta({ layout: 'dashboard' })
 
@@ -30,11 +30,15 @@ function setProperty<K extends 'status' | 'paymentStatus'>(key: K, value: OrderS
   const current = order.value
   if (!current || current[key] === value) return
   const before = current[key]
-  current[key] = value as typeof current[K]
+  // A status change also records the day, for the timeline.
+  const undo = key === 'status'
+    ? setOrderStatus(current, value as OrderStatus)
+    : () => { current[key] = before }
+  if (key !== 'status') current[key] = value as typeof current[K]
   undoToast.add({
     title: `${key === 'status' ? 'Status' : 'Payment'} changed to ${value}`,
     icon: 'i-lucide-check'
-  }, () => { current[key] = before })
+  }, undo)
 }
 
 const status = computed({
@@ -50,17 +54,24 @@ const statusItems = orderStatuses.map(s => ({ label: s, value: s, icon: orderSta
 const paymentMethod = computed(() => paymentMethods.find(m => m.value === order.value?.paymentMethod)?.label)
 
 // Fulfillment steps up to the current status. A canceled order stops after "Placed".
+// Each step says its state in words, not only by color (WCAG 1.4.1), with the day it was reached.
+// A step skipped over, such as Pending straight to Delivered, has no date of its own.
 const timeline = computed<TimelineItem[]>(() => {
   const o = order.value!
-  const steps: TimelineItem[] = [{ title: 'Order placed', date: formatDate(o.date), icon: 'i-lucide-shopping-cart' }]
+  const dateOf = (s: OrderStatus) => o.statusDates?.[s] && formatDate(o.statusDates[s])
   if (o.status === 'Canceled') {
-    steps.push({ title: 'Canceled', description: o.paymentStatus === 'Refunded' ? 'Payment refunded to the customer.' : undefined, icon: orderStatusMeta.Canceled.icon })
-    return steps
+    return [
+      { title: 'Order placed', date: formatDate(o.date), description: 'Done', icon: 'i-lucide-shopping-cart' },
+      { title: 'Canceled', date: dateOf('Canceled'), description: o.paymentStatus === 'Refunded' ? 'Payment refunded to the customer.' : undefined, icon: orderStatusMeta.Canceled.icon }
+    ]
   }
-  for (const s of ['Processing', 'Shipped', 'Delivered'] as const) {
-    steps.push({ title: s, icon: orderStatusMeta[s].icon })
-  }
-  return steps
+  const step = timelineStep.value
+  // The current step, unless it is the last one: a delivered order is done.
+  const state = (i: number) => i < step || (i === step && o.status === 'Delivered') ? 'Done' : i === step ? 'Current' : 'Not yet'
+  return [
+    { title: 'Order placed', date: formatDate(o.date), description: state(0), icon: 'i-lucide-shopping-cart' },
+    ...(['Processing', 'Shipped', 'Delivered'] as const).map((s, i) => ({ title: s, date: i + 1 <= step ? dateOf(s) : undefined, description: state(i + 1), icon: orderStatusMeta[s].icon }))
+  ]
 })
 const timelineStep = computed(() => {
   const s = order.value!.status

@@ -10,9 +10,11 @@ let latest: { id: string | number, undo: () => void } | undefined
 export function useUndoToast() {
   const toast = useToast()
 
-  function undo() {
+  // Meta+Z only undoes while the toast is still showing. The toast's own button skips that check,
+  // because the toast starts closing on the click before the button's handler runs.
+  function undo(fromToast = false) {
     const current = latest
-    if (!current || !toast.toasts.value.some(t => t.id === current.id && t.open)) return
+    if (!current || (!fromToast && !toast.toasts.value.some(t => t.id === current.id && t.open))) return
     latest = undefined
     toast.remove(current.id)
     current.undo()
@@ -29,7 +31,7 @@ export function useUndoToast() {
         'to undo'
       ]),
       duration: 0,
-      actions: [{ label: 'Undo', color: 'neutral', variant: 'outline', onClick: undo }]
+      actions: [{ label: 'Undo', color: 'neutral', variant: 'outline', onClick: () => undo(true) }]
     })
     latest = { id, undo: onUndo }
   }

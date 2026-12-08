@@ -2,7 +2,7 @@
 import type { ContextMenuItem, DropdownMenuItem, TableColumn, TableRow, TabsItem } from '@nuxt/ui'
 import { refDebounced, useMagicKeys } from '@vueuse/core'
 import { getLocalTimeZone, today } from '@internationalized/date'
-import { orderStatuses, orderStatusMeta, paymentMethods, paymentStatuses, paymentStatusColors, type Order, type OrderStatus, type PaymentStatus } from '~/composables/useExampleOrders'
+import { orderStatuses, orderStatusMeta, paymentMethods, paymentStatuses, paymentStatusColors, setOrderStatus, type Order, type OrderStatus, type PaymentStatus } from '~/composables/useExampleOrders'
 
 definePageMeta({ layout: 'dashboard' })
 useSeoMeta({ title: 'Orders example' })
@@ -259,12 +259,17 @@ const pluralOrders = (count: number) => pluralize(count, 'order', 'orders')
 function bulkUpdate<K extends 'status' | 'paymentStatus'>(key: K, value: Order[K]) {
   const changed = selectedOrders.value.filter(o => o[key] !== value)
   if (!changed.length) return
-  const previous = changed.map(o => [o, o[key]] as const)
-  changed.forEach(o => (o[key] = value))
+  // A status change also records the day, for the order timeline.
+  const undos = changed.map((o) => {
+    if (key === 'status') return setOrderStatus(o, value as OrderStatus)
+    const before = o[key]
+    o[key] = value
+    return () => (o[key] = before)
+  })
   undoToast.add({
     title: `${pluralOrders(changed.length)} marked ${value}`,
     icon: key === 'status' ? orderStatusMeta[value as OrderStatus].icon : 'i-lucide-credit-card'
-  }, () => previous.forEach(([o, v]) => (o[key] = v)))
+  }, () => undos.forEach(undo => undo()))
 }
 
 const bulkStatusItems = computed<DropdownMenuItem[]>(() => orderStatuses.map(s => ({
