@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { ButtonProps } from '@nuxt/ui'
+import type { ButtonProps, CommandPaletteGroup, CommandPaletteItem } from '@nuxt/ui'
 import type { NuxtError } from '#app'
 import { createReusableTemplate } from '@vueuse/core'
 
@@ -27,14 +27,41 @@ const message = computed(() => {
   if (!notFound.value) return 'We could not load this page. It is not something you did. Try again in a moment.'
   return inExamples.value
     ? 'This page does not exist, or it was moved or deleted. Search for what you were looking for, or go back to the dashboard.'
-    : 'This page does not exist, or it was moved or deleted. Go back, or start from the home page.'
+    : 'This page does not exist, or it was moved or deleted. Search for what you were looking for, or go back to the home page.'
 })
 
 useSeoMeta({ title })
 
 // The 404 search starts with the last segment's words, so a renamed or deleted record finds its neighbours.
 const searchTerm = ref(route.path.split('/').filter(Boolean).pop()?.replace(/[-_+]+/g, ' ') ?? '')
-const { groups } = useExampleSearch()
+const { groups: exampleGroups } = useExampleSearch()
+
+// The design system site has no search of its own, so its 404 searches the site's pages and the examples.
+const siteGroups: CommandPaletteGroup<CommandPaletteItem>[] = [{
+  id: 'site',
+  label: 'Design system',
+  items: [
+    { label: 'Home', icon: 'i-lucide-house', to: '/' },
+    { label: 'Guidelines', icon: 'i-lucide-book-open', to: '/guidelines' },
+    { label: 'Skills', icon: 'i-lucide-lightbulb', to: '/skills' },
+    { label: 'Configuration', icon: 'i-lucide-settings', to: '/config' },
+    { label: 'Kitchen sink', icon: 'i-lucide-component', to: '/kitchen-sink' },
+    { label: 'Examples', icon: 'i-lucide-layers', to: '/examples' }
+  ]
+}, {
+  id: 'examples',
+  label: 'Examples',
+  items: [
+    { label: 'Dashboard', icon: 'i-lucide-layout-dashboard', to: '/examples/overview' },
+    { label: 'Orders', icon: 'i-lucide-shopping-cart', to: '/examples/orders' },
+    { label: 'Invoices', icon: 'i-lucide-file-text', to: '/examples/invoices' },
+    { label: 'Settings', icon: 'i-lucide-settings', to: '/examples/settings' },
+    { label: 'Import wizard', icon: 'i-lucide-file-up', to: '/examples/import' },
+    { label: 'Sign-in', icon: 'i-lucide-log-in', to: '/examples/auth/sign-in' },
+    { label: 'Error pages', icon: 'i-lucide-triangle-alert', to: '/examples/errors/404' }
+  ]
+}]
+const groups = computed(() => inExamples.value ? exampleGroups.value : siteGroups)
 
 const actions = computed<ButtonProps[]>(() => {
   if (!notFound.value) return [{ label: 'Try again', onClick: () => reloadNuxtApp() }]
@@ -65,7 +92,7 @@ const actions = computed<ButtonProps[]>(() => {
 
         <template #links>
           <div class="w-full flex flex-col items-center gap-6">
-            <template v-if="notFound && inExamples">
+            <template v-if="notFound">
               <label
                 for="not-found-search"
                 class="sr-only"
@@ -74,7 +101,7 @@ const actions = computed<ButtonProps[]>(() => {
                 v-model:search-term="searchTerm"
                 :groups="groups"
                 :input="{ id: 'not-found-search' }"
-                placeholder="Search pages, orders and invoices…"
+                :placeholder="inExamples ? 'Search pages, orders and invoices…' : 'Search pages…'"
                 class="w-full max-w-xl max-h-80 text-left border border-default rounded-lg"
               />
             </template>
