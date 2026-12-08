@@ -32,8 +32,7 @@ function changeRole(member: Member, role: MemberRole) {
   member.role = role
   undoToast.add({
     title: `${member.name || member.email} is now ${role === 'Admin' ? 'an' : 'a'} ${role}`,
-    color: 'success',
-    icon: 'i-lucide-check-circle'
+    icon: 'i-lucide-check'
   }, () => { member.role = previous })
 }
 

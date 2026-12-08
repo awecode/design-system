@@ -25,20 +25,17 @@ const index = computed(() => listIds.value.indexOf(id))
 const previous = computed(() => orders.value.find(o => o.id === listIds.value[index.value - 1]))
 const next = computed(() => orders.value.find(o => o.id === listIds.value[index.value + 1]))
 
-// Properties change immediately and offer Undo, per the "Bulk actions" guideline.
+// Properties change immediately with a plain toast. No Undo: setting it back is one click in the same select.
 function setProperty<K extends 'status' | 'paymentStatus'>(key: K, value: OrderStatus | PaymentStatus) {
   const current = order.value
   if (!current || current[key] === value) return
-  const before = current[key]
   // A status change also records the day, for the timeline.
-  const undo = key === 'status'
-    ? setOrderStatus(current, value as OrderStatus)
-    : () => { current[key] = before }
-  if (key !== 'status') current[key] = value as typeof current[K]
-  undoToast.add({
+  if (key === 'status') setOrderStatus(current, value as OrderStatus)
+  else current[key] = value as typeof current[K]
+  toast.add({
     title: `${key === 'status' ? 'Status' : 'Payment'} changed to ${value}`,
     icon: 'i-lucide-check'
-  }, undo)
+  })
 }
 
 const status = computed({

@@ -247,7 +247,7 @@ const openAsyncModal = () => {
           <li>The header checkbox selects the current page only. The bar then offers <strong>Select all N</strong> to extend the selection to every record matching the current filters.</li>
           <li>Shift-click selects a range. <kbd class="font-mono text-xs">X</kbd> toggles the hovered row and <kbd class="font-mono text-xs">Esc</kbd> clears the selection.</li>
           <li>Keep the selection across pages, but drop records that leave the results (filtered out or deleted).</li>
-          <li>Apply actions immediately and offer <strong>Undo</strong> in the toast instead of a confirmation dialog, as with a single record. Confirm in a dialog only when the action cannot be undone. Skip records that already have the chosen value so the toast count is accurate.</li>
+          <li>Apply actions immediately and offer <strong>Undo</strong> in the toast instead of a confirmation dialog, since putting each record back by hand is hard. Confirm in a dialog only when the action cannot be undone. Skip records that already have the chosen value so the toast count is accurate.</li>
           <li>Reserve space below the list while the bar is visible so it never covers the pagination. On small screens, show actions as icons with accessible labels.</li>
         </ul>
         <div class="border-t border-default pt-4">
