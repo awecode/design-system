@@ -178,6 +178,13 @@ const actions = computed<ButtonProps[]>(() => {
                 v-bind="action"
               />
             </div>
+            <!-- The status code stays out of the headline, but people who need it can still find it. -->
+            <p
+              v-if="!bare"
+              class="text-xs text-muted"
+            >
+              Error {{ page.key }}
+            </p>
           </div>
         </template>
       </UError>
