@@ -29,7 +29,7 @@ const nuxtCss = `@import "tailwindcss";
   --color-primary-950: oklch(0.178 0.025 32.76);
 
   /* Fonts */
-  --font-sans: 'PT Sans', ui-sans-serif, sans-serif, system-ui;
+  --font-sans: 'Fira Sans', 'Mukta', ui-sans-serif, sans-serif, system-ui;
   --font-serif: 'PT Serif', ui-serif, serif;
   --font-mono: 'Fira Code', ui-monospace, monospace;
 }
@@ -116,7 +116,7 @@ const tailwindThemeCss = `@import "tailwindcss";
   --sidebar-accent-foreground: oklch(0.3250 0 0);
   --sidebar-border: oklch(0.9401 0 0);
   --sidebar-ring: oklch(0.7731 0 0);
-  --font-sans: PT Sans, ui-sans-serif, sans-serif, system-ui;
+  --font-sans: Fira Sans, Mukta, ui-sans-serif, sans-serif, system-ui;
   --font-serif: PT Serif, ui-serif, serif;
   --font-mono: Fira Code, ui-monospace, monospace;
   --radius: 0.5rem;
@@ -171,7 +171,7 @@ const tailwindThemeCss = `@import "tailwindcss";
   --sidebar-accent-foreground: oklch(0.8037 0.0084 98.9092);
   --sidebar-border: oklch(0.9401 0 0);
   --sidebar-ring: oklch(0.7731 0 0);
-  --font-sans: PT Sans, ui-sans-serif, sans-serif, system-ui;
+  --font-sans: Fira Sans, Mukta, ui-sans-serif, sans-serif, system-ui;
   --font-serif: PT Serif, ui-serif, serif;
   --font-mono: Fira Code, ui-monospace, monospace;
   --radius: 0.5rem;
@@ -277,6 +277,18 @@ const nuxtAppConfig = `export default defineAppConfig({
   }
 })`
 
+// Nuxt Fonts loads only weights 400 and 700 by default, but Nuxt UI also uses 500 and 600.
+const nuxtConfig = `export default defineNuxtConfig({
+  fonts: {
+    families: [
+      { name: 'Fira Sans', weights: [400, 500, 600, 700] },
+      // Devanagari only, so Latin text always uses Fira Sans. Global, because Nuxt Fonts
+      // only fetches the first font in a font-family list and Mukta comes second.
+      { name: 'Mukta', weights: [400, 500, 600, 700], subsets: ['devanagari'], global: true }
+    ]
+  }
+})`
+
 const tabs = [
   {
     slot: 'nuxtui',
@@ -305,6 +317,12 @@ const configs: Record<string, any[]> = {
       description: 'Main CSS file with Tailwind v4 and Nuxt UI theme tokens',
       content: nuxtCss,
       instructions: 'Apply the following Awecode Design System tokens to main Nuxt CSS file.'
+    },
+    {
+      file: 'nuxt.config.ts',
+      description: 'Font weights and the Devanagari subset',
+      content: nuxtConfig,
+      instructions: 'Merge the fonts option into nuxt.config.ts.'
     },
     {
       file: 'app.config.ts',

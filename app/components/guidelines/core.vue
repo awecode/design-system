@@ -157,10 +157,14 @@ function copyToClipboard(text: string, id: string) {
             <li>
               <strong>UI, content & app headings: </strong>
               <a
-                href="https://fonts.google.com/specimen/PT+Sans"
+                href="https://fonts.google.com/specimen/Fira+Sans"
                 target="_blank"
                 class="text-primary underline"
-              >PT Sans</a> (Sans-serif)
+              >Fira Sans</a> (Sans-serif), with <a
+                href="https://fonts.google.com/specimen/Mukta"
+                target="_blank"
+                class="text-primary underline"
+              >Mukta</a> for Nepali (Devanagari)
             </li>
             <li class="font-serif">
               <strong>Docs & marketing headings: </strong>

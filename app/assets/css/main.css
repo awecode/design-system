@@ -20,8 +20,8 @@
   --color-primary-900: oklch(0.237 0.033 38.28);
   --color-primary-950: oklch(0.178 0.025 32.76);
 
-  /* Fonts */
-  --font-sans: 'PT Sans', ui-sans-serif, sans-serif, system-ui;
+  /* Fonts. Mukta covers Devanagari (Nepali), which Fira Sans does not have. */
+  --font-sans: 'Fira Sans', 'Mukta', ui-sans-serif, sans-serif, system-ui;
   --font-serif: 'PT Serif', ui-serif, serif;
   --font-mono: 'Fira Code', ui-monospace, monospace;
 }

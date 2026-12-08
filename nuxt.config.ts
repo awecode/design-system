@@ -48,5 +48,15 @@ export default defineNuxtConfig({
         braceStyle: '1tbs'
       }
     }
+  },
+
+  // Nuxt Fonts loads only weights 400 and 700 by default, but Nuxt UI also uses 500 and 600.
+  fonts: {
+    families: [
+      { name: 'Fira Sans', weights: [400, 500, 600, 700] },
+      // Devanagari only, so Latin text always uses Fira Sans. Global, because Nuxt Fonts
+      // only fetches the first font in a font-family list and Mukta comes second.
+      { name: 'Mukta', weights: [400, 500, 600, 700], subsets: ['devanagari'], global: true }
+    ]
   }
 })
