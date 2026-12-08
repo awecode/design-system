@@ -620,9 +620,15 @@ const handleSignUp = () => {
             />
             Empty states
           </h4>
-          <p class="text-sm text-muted mb-4">
-            When a table or list has no data, never leave it completely blank. Always include a relevant icon or illustration, a concise helpful message explaining the empty state, and a clear call-to-action (CTA) to help the user create their first item. Show the CTA's keyboard shortcut next to it.
+          <p class="text-sm text-muted mb-2">
+            When a table or list has no data, never leave it blank. Show an icon and a short message that says why it is empty. What comes next depends on the reason:
           </p>
+          <ul class="text-sm text-muted space-y-2 list-disc pl-5 mb-4">
+            <li><strong>Nothing yet:</strong> say what will appear here and offer to create the first one, with its keyboard shortcut next to the button.</li>
+            <li><strong>No matches:</strong> name the search or filters that hid everything, and offer <strong>Clear filters</strong>.</li>
+            <li><strong>No access or a failed load:</strong> say why, and give the next step, such as <strong>Try again</strong> or who to ask for access.</li>
+            <li><strong>A list people can't add to,</strong> such as an activity log: the message alone, with no button.</li>
+          </ul>
           <UEmpty
             icon="i-lucide-folder-open"
             title="No documents"
