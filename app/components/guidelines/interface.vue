@@ -281,7 +281,7 @@ const handleSignUp = () => {
           <ul class="text-sm text-muted space-y-2 list-disc pl-5">
             <li><strong>Sorting.</strong> Let people sort by the columns they scan or compare, such as date, name and amount, and sort the whole list, not just the page on screen. State the default sort. A sorted column's header says its direction in words for screen readers ("Total, sorted descending"), not only with an arrow.</li>
             <li><strong>Numbers.</strong> Right-align numbers and their headers, with tabular figures, so digits line up.</li>
-            <li><strong>Filters.</strong> Applied filters stay visible, each with its own remove button, plus a <strong>Clear filters</strong> button. On small screens, filters may move behind a <strong>Filters</strong> button. Then show each active filter below it as a chip with its own remove button, not just a count.</li>
+            <li><strong>Filters.</strong> Applied filters stay visible, each with its own remove button, plus a <strong>Clear filters</strong> button. On small screens, filters may move behind a <strong>Filters</strong> button. Then show each active filter below it as a chip with its own remove button, not just a count. Filters that apply as they change hide the results behind the panel, so its close button gives the count, such as <strong>Show 24 orders</strong>, or says <strong>No matching orders</strong>.</li>
             <li><strong>Views and filters.</strong> Use tabs for saved views, such as All, To-do and Completed. Use selects for attributes, such as status or payment.</li>
             <li><strong>Row actions.</strong> Show one or two common actions in the row. Put the rest in the row's "…" menu.</li>
             <li><strong>Long tables.</strong> When a table can be taller than the screen, keep its header in view.</li>
@@ -570,7 +570,7 @@ const handleSignUp = () => {
             <li>Hide increase and decrease arrows on amounts.</li>
             <li><strong>Units and currency go in the label</strong>, such as "Rate (Rs)" or "Disc. %", and also as a prefix or suffix inside the field when there is one. That way the unit is still visible when a screen reader reads the label, or when the field is empty.</li>
             <li><strong>Turn on autofill for the person's own details</strong> with <code class="bg-muted/20 px-1 py-0.5 rounded font-mono text-xs">autocomplete</code> (name, email, phone). Turn it off with <code class="bg-muted/20 px-1 py-0.5 rounded font-mono text-xs">autocomplete="off"</code> when entering someone else's details, such as a customer on an order. Otherwise the browser fills in your own name.</li>
-            <li><strong>Date fields:</strong> use a calendar picker for dates close to today, such as an invoice or payment date. For dates people already know and would rather type, such as a date of birth, use a typed date field. Both can show ISO dates.</li>
+            <li><strong>Date fields:</strong> always accept typing, in ISO format. A calendar is a helper beside the field, for dates close to today such as an invoice or payment date. Leave it out for dates people already know, such as a date of birth.</li>
           </ul>
         </UCard>
       </div>

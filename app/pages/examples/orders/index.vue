@@ -123,6 +123,12 @@ function clearFilters() {
   clearDrawerFilters()
 }
 
+// Filters apply live behind the drawer, so its close button says what they leave.
+const showResultsLabel = computed(() => {
+  if (loading.value) return 'Show orders'
+  return filtered.value.length ? `Show ${pluralize(filtered.value.length, 'order', 'orders')}` : 'No matching orders'
+})
+
 const filtered = computed(() => {
   const q = debouncedSearch.value.trim().toLowerCase()
   // Order dates and the bounds are both YYYY-MM-DD, so string comparison works.
@@ -508,7 +514,7 @@ defineShortcuts({
                   @click="clearDrawerFilters"
                 />
                 <UButton
-                  label="Done"
+                  :label="showResultsLabel"
                   block
                   @click="filtersOpen = false"
                 />
@@ -541,7 +547,7 @@ defineShortcuts({
             />
             <UButton
               v-if="hasFilters"
-              label="Clear"
+              label="Clear filters"
               color="neutral"
               variant="ghost"
               @click="clearFilters"

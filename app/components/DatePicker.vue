@@ -1,19 +1,13 @@
 <script setup lang="ts">
-// Date field that shows the value as an ISO date (YYYY-MM-DD) and opens a
-// calendar to pick it. Follows Nuxt UI's documented date picker pattern.
+// Date field people can type into, with a calendar as a helper. Follows Nuxt UI's
+// documented input date pattern. The en-CA locale shows ISO dates (YYYY-MM-DD).
 import type { CalendarDate } from '@internationalized/date'
-
-const props = defineProps<{
-  placeholder?: string
-}>()
 
 const model = defineModel<CalendarDate | undefined>()
 const open = ref(false)
 
-// Connect to the surrounding UFormField like a stock input: its label points at
-// the button, and error and help text are announced with it.
-const { id, color, ariaAttrs, emitFormChange, emitFormBlur } = useFormField()
-const valueId = useId()
+// A pick from the calendar is a change like typing, so the form validates it the same way.
+const { emitFormChange } = useFormField()
 
 function select(value: unknown) {
   model.value = value as CalendarDate | undefined
@@ -23,31 +17,30 @@ function select(value: unknown) {
 </script>
 
 <template>
-  <UPopover
-    v-model:open="open"
-    @update:open="value => !value && emitFormBlur()"
+  <UInputDate
+    v-model="model"
+    locale="en-CA"
+    class="w-full"
   >
-    <UButton
-      :id="id"
-      color="neutral"
-      variant="outline"
-      icon="i-lucide-calendar"
-      block
-      :class="[!model && 'text-dimmed', color === 'error' && 'ring-error']"
-      :ui="{ base: 'justify-start tabular-nums' }"
-      v-bind="ariaAttrs"
-      :aria-describedby="[valueId, ariaAttrs?.['aria-describedby']].filter(Boolean).join(' ')"
-    >
-      <!-- The label names the button; the value is read as its description. -->
-      <span :id="valueId">{{ model ? model.toString() : (props.placeholder ?? 'Select a date') }}</span>
-    </UButton>
+    <template #trailing>
+      <UPopover v-model:open="open">
+        <UButton
+          color="neutral"
+          variant="link"
+          size="sm"
+          icon="i-lucide-calendar"
+          aria-label="Choose from calendar"
+          class="px-0"
+        />
 
-    <template #content>
-      <UCalendar
-        :model-value="model"
-        class="p-2"
-        @update:model-value="select"
-      />
+        <template #content>
+          <UCalendar
+            :model-value="model"
+            class="p-2"
+            @update:model-value="select"
+          />
+        </template>
+      </UPopover>
     </template>
-  </UPopover>
+  </UInputDate>
 </template>

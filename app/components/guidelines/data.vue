@@ -273,6 +273,7 @@ const openAsyncModal = () => {
           <li><strong>Color follows good or bad, not up or down.</strong> A rise in sales is green, but a rise in refunds or overdue invoices is red.</li>
           <li><strong>Prefer line and bar charts.</strong> Avoid pie, donut and gauge charts, because people compare lengths far more accurately than angles or areas.</li>
           <li><strong>Every chart has a table view</strong> with a caption, and the chart image itself is hidden from screen readers, which read the table instead.</li>
+          <li><strong>Never show a percent change from zero.</strong> Say the earlier period had none instead.</li>
           <li><strong>Point to the next step.</strong> A list such as "Overdue invoices" links to the matching filtered list.</li>
           <li>If a chart tends to slow the request, load it lazily and/or on its own.</li>
         </ul>

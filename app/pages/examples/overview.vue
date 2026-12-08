@@ -171,18 +171,22 @@ const kpis = computed(() => {
   }
   const nowTotals = totals(invoicesIn(current, untilHour))
   const before = previous ? totals(invoicesIn(previous, untilHour)) : undefined
-  const change = (key: 'count' | 'invoiced' | 'average') => {
-    const a = nowTotals[key]
-    const b = before?.[key]
-    if (a === undefined || b === undefined) return undefined
-    return b ? (a - b) / b : 0
-  }
   // Under each value: the change, or a note when there is nothing to compare with.
-  const note = previous ? undefined : `Since ${formatDate(dayToIso(EARLIEST))}`
+  // A change from zero has no honest percentage, so it says the earlier period had none.
+  const period = resolved.value.compareLabel?.replace(/^vs (the )?/, '') ?? ''
+  const noneBefore = `${period.charAt(0).toUpperCase()}${period.slice(1)}: none`
+  const since = `Since ${formatDate(dayToIso(EARLIEST))}`
+  const compare = (key: 'count' | 'invoiced' | 'average') => {
+    if (!before) return { note: since }
+    const a = nowTotals[key]
+    const b = before[key]
+    if (!b) return { note: noneBefore }
+    return { change: a === undefined ? undefined : (a - b) / b }
+  }
   return [
-    { label: 'Invoiced', value: npr(nowTotals.invoiced), change: change('invoiced'), note },
-    { label: 'Invoices issued', value: nowTotals.count.toLocaleString('en-IN'), change: change('count'), note },
-    { label: 'Average invoice', value: nowTotals.average === undefined ? 'None' : npr(nowTotals.average), change: change('average'), note }
+    { label: 'Invoiced', value: npr(nowTotals.invoiced), ...compare('invoiced') },
+    { label: 'Invoices issued', value: nowTotals.count.toLocaleString('en-IN'), ...compare('count') },
+    { label: 'Average invoice', value: nowTotals.average === undefined ? 'None' : npr(nowTotals.average), ...compare('average') }
   ]
 })
 const percent = new Intl.NumberFormat('en-US', { style: 'percent', maximumFractionDigits: 1, signDisplay: 'exceptZero' })
