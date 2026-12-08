@@ -356,12 +356,25 @@ const nuxtAppConfig = `export default defineAppConfig({
   }
 })`
 
-// Nuxt Fonts loads only weights 400 and 700 by default, but Nuxt UI also uses 500 and 600.
-const nuxtConfig = `export default defineNuxtConfig({
-  // Color theme: leave this out for Awecode Terracotta, or set 'blue' (Balanced Blue) or 'neutral' (Neutral Black).
-  // app: { head: { htmlAttrs: { 'data-theme': 'blue' } } },
+// The snippets follow the theme chosen in the header. The server renders the default, so the
+// chosen theme applies after mounting, which keeps hydration consistent.
+const { theme } = useTheme()
+const mounted = ref(false)
+onMounted(() => mounted.value = true)
+const activeTheme = computed(() => themes.find(option => option.value === (mounted.value ? theme.value : 'terracotta'))!)
+const isDefaultTheme = computed(() => activeTheme.value.value === 'terracotta')
 
-  fonts: {
+// Awecode Terracotta is the default, so it needs no theme line.
+const themeConfig = computed(() => isDefaultTheme.value
+  ? ''
+  : `  // Color theme: ${activeTheme.value.label}. Leave this out for Awecode Terracotta.
+  app: { head: { htmlAttrs: { 'data-theme': '${activeTheme.value.value}' } } },
+
+`)
+
+// Nuxt Fonts loads only weights 400 and 700 by default, but Nuxt UI also uses 500 and 600.
+const nuxtConfig = computed(() => `export default defineNuxtConfig({
+${themeConfig.value}  fonts: {
     families: [
       { name: 'Fira Sans', weights: [400, 500, 600, 700] },
       // Docs and marketing headings only, always semibold.
@@ -371,7 +384,7 @@ const nuxtConfig = `export default defineNuxtConfig({
       { name: 'Mukta', weights: [400, 500, 600, 700], subsets: ['devanagari'], global: true }
     ]
   }
-})`
+})`)
 
 const tabs = [
   {
@@ -386,13 +399,15 @@ const tabs = [
   }
 ]
 
-const configs: Record<string, any[]> = {
+const configs = computed<Record<string, any[]>>(() => ({
   tailwind: [
     {
       file: 'main.css',
       description: 'CSS file with Tailwind v4 theme tokens',
       content: tailwindThemeCss,
-      instructions: 'Apply the following Awecode Design System tokens to your main CSS file.'
+      instructions: isDefaultTheme.value
+        ? 'Apply the following Awecode Design System tokens to your main CSS file.'
+        : `Apply the following Awecode Design System tokens to your main CSS file. Add data-theme="${activeTheme.value.value}" to the <html> tag for the ${activeTheme.value.label} theme.`
     }
   ],
   nuxtui: [
@@ -404,9 +419,11 @@ const configs: Record<string, any[]> = {
     },
     {
       file: 'nuxt.config.ts',
-      description: 'Font weights, the Devanagari subset, and the color theme',
-      content: nuxtConfig,
-      instructions: 'Merge the fonts option into nuxt.config.ts. To use Balanced Blue or Neutral Black, uncomment the app line and set the theme.'
+      description: isDefaultTheme.value ? 'Font weights and the Devanagari subset' : 'Font weights, the Devanagari subset, and the color theme',
+      content: nuxtConfig.value,
+      instructions: isDefaultTheme.value
+        ? 'Merge the fonts option into nuxt.config.ts.'
+        : 'Merge the app and fonts options into nuxt.config.ts.'
     },
     {
       file: 'app.config.ts',
@@ -415,7 +432,7 @@ const configs: Record<string, any[]> = {
       instructions: 'Create or update app.config.ts with the attached configuration.'
     }
   ]
-}
+}))
 
 const { copy } = useClipboard()
 const toast = useToast()
@@ -437,8 +454,18 @@ function copyForAgent(content: string, instructions: string) {
     <h1 class="text-3xl font-bold tracking-tight sm:text-4xl mb-2">
       Configuration
     </h1>
-    <p class="text-lg text-muted mb-8">
+    <p class="text-lg text-muted mb-3">
       Copy these configuration files to use the Awecode design system in your Nuxt project.
+    </p>
+    <p
+      class="text-sm text-muted mb-8"
+      role="status"
+    >
+      Showing the configuration for <strong class="text-highlighted">{{ activeTheme.label }}</strong>{{ isDefaultTheme ? ', the default' : '' }}.
+      Change the theme from the palette button in the header.
+      <template v-if="!isDefaultTheme">
+        Without Nuxt, add <code class="font-mono text-xs bg-muted/20 px-1 py-0.5 rounded">data-theme="{{ activeTheme.value }}"</code> to the <code class="font-mono text-xs bg-muted/20 px-1 py-0.5 rounded">&lt;html&gt;</code> tag.
+      </template>
     </p>
 
     <UTabs
