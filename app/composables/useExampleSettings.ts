@@ -19,9 +19,9 @@ export interface Member {
 }
 
 export const fiscalYearStarts = [
-  { value: 'shrawan', label: 'Shrawan 1 (Nepali fiscal year)' },
   { value: 'january', label: 'January 1' },
-  { value: 'april', label: 'April 1' }
+  { value: 'april', label: 'April 1' },
+  { value: 'shrawan', label: 'Shrawan 1 (Nepali fiscal year)' }
 ]
 
 export const dueDayOptions = [
@@ -41,7 +41,8 @@ export function useExampleSettings() {
     phone: '01-4412345',
     address: 'Putalisadak, Kathmandu',
     pan: '601234567',
-    fiscalYearStart: 'shrawan'
+    fiscalYearStart: 'january',
+    currency: 'USD'
   }))
 
   const invoicing = useState('example-settings-invoicing', () => ({

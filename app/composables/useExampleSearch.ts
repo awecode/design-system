@@ -8,6 +8,7 @@ export function useExampleSearch() {
   const { orders } = useExampleOrders()
   const { invoices } = useExampleInvoices()
   const singleKeys = useSingleKeyShortcuts()
+  const { money } = useExampleCurrency()
   const pageCommands = usePageCommands()
 
   const groups = computed<CommandPaletteGroup<CommandPaletteItem>[]>(() => [...(pageCommands.value
@@ -35,7 +36,7 @@ export function useExampleSearch() {
     label: 'Orders',
     items: orders.value.map(o => ({
       label: `${o.id} ${o.customer}`,
-      suffix: formatCurrency(o.total),
+      suffix: money(o.total),
       icon: orderStatusMeta[o.status].icon,
       to: `/examples/orders/${o.id}`
     }))
@@ -44,7 +45,7 @@ export function useExampleSearch() {
     label: 'Invoices',
     items: invoices.value.map(i => ({
       label: `${i.id} ${i.partyName}`,
-      suffix: formatCurrency(invoiceAmounts(i).total, 'NPR'),
+      suffix: money(invoiceAmounts(i).total),
       icon: 'i-lucide-file-text',
       to: `/examples/invoices/${i.id}`
     }))

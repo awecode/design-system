@@ -11,6 +11,7 @@ usePageSeo({
 })
 
 const { orders, remove } = useExampleOrders()
+const { money } = useExampleCurrency()
 const toast = useToast()
 const undoToast = useUndoToast()
 
@@ -212,7 +213,7 @@ const columns: TableColumn<Order>[] = [
   {
     accessorKey: 'total',
     header: sortableHeader<Order>('Total', 'right'),
-    cell: ({ row }) => formatCurrency(row.original.total),
+    cell: ({ row }) => money(row.original.total),
     meta: { class: { th: 'w-32 text-right', td: 'text-right tabular-nums' } }
   },
   { id: 'actions', header: () => h('span', { class: 'sr-only' }, 'Actions'), meta: { class: { th: 'w-16' } } }
@@ -902,7 +903,7 @@ defineShortcuts({
               Total
             </dt>
             <dd class="col-span-2 tabular-nums text-highlighted">
-              {{ formatCurrency(previewOrder.total) }}
+              {{ money(previewOrder.total) }}
             </dd>
 
             <dt class="text-muted">

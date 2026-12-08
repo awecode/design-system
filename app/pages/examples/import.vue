@@ -6,8 +6,7 @@ import {
   parseRate,
   parseVat,
   productFields,
-  sampleHeaders,
-  sampleRows,
+  sampleFile,
   templateRows,
   validateRows,
   type ProductField,
@@ -21,6 +20,9 @@ usePageSeo({
 })
 
 // Steps: 0 upload, 1 match columns, 2 review, 3 done. The stepper takes the step's index.
+// Prices in the file are in the business currency (Settings, Business).
+const { currency, formatDisplay } = useExampleCurrency()
+
 const step = ref(0)
 const steps = computed<StepperItem[]>(() => [
   { title: 'Upload', icon: 'i-lucide-upload' },
@@ -41,8 +43,9 @@ watch(file, (value) => {
 
 function loadSample(name = 'products-sample.csv') {
   fileName.value = name
-  headers.value = sampleHeaders
-  dataRows.value = sampleRows
+  const sample = sampleFile(currency.value)
+  headers.value = sample.headers
+  dataRows.value = sample.rows
   Object.assign(mapping, autoMatch(headers.value))
   step.value = 1
 }
@@ -183,7 +186,7 @@ const inProgress = computed(() => step.value === 1 || step.value === 2)
 function preview(field: ProductField, value: string) {
   if (field === 'rate') {
     const rate = parseRate(value)
-    return rate === undefined ? value : formatCurrency(rate, 'NPR')
+    return rate === undefined ? value : formatDisplay(rate)
   }
   if (field === 'vat') return parseVat(value) === false ? 'No' : 'Yes'
   return value
@@ -247,7 +250,7 @@ function preview(field: ProductField, value: string) {
               icon="i-lucide-download"
               color="neutral"
               variant="outline"
-              @click="downloadCsv('products-template.csv', templateRows)"
+              @click="downloadCsv('products-template.csv', templateRows(currency))"
             />
             <UButton
               label="Use the sample file"

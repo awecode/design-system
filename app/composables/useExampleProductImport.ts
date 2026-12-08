@@ -6,7 +6,7 @@ export const productFields: { key: ProductField, label: string, required: boolea
   { key: 'name', label: 'Name', required: true, help: 'Product name, up to 100 characters.', aliases: ['name', 'product', 'product name', 'item', 'item name', 'title'] },
   { key: 'sku', label: 'SKU', required: false, help: 'Your product code. Must be unique.', aliases: ['sku', 'code', 'product code', 'item code'] },
   { key: 'unit', label: 'Unit', required: true, help: 'For example pcs, kg, m, or hr.', aliases: ['unit', 'uom', 'unit of measure', 'units'] },
-  { key: 'rate', label: 'Rate', required: true, help: 'Selling price in NPR, before VAT.', aliases: ['rate', 'price', 'unit price', 'selling price', 'sales price'] },
+  { key: 'rate', label: 'Rate', required: true, help: 'Selling price in the business currency, before VAT.', aliases: ['rate', 'price', 'unit price', 'selling price', 'sales price'] },
   { key: 'vat', label: 'VAT', required: false, help: 'Yes or No. Yes when left out.', aliases: ['vat', 'tax', 'taxable', 'vat applicable'] }
 ]
 
@@ -17,26 +17,36 @@ export const MAX_ROWS = 1000
 
 // The demo never reads the chosen file: every upload loads this sample instead.
 // Headers and values differ from ours on purpose, to show column matching and errors.
-export const sampleHeaders = ['Product Name', 'Code', 'UOM', 'Price (Rs)', 'Taxable', 'Supplier']
-export const sampleRows = [
-  ['Laptop 15"', 'LAP-15', 'pcs', '92,000', 'Yes', 'Himalayan Traders'],
-  ['USB-C charger', 'CHG-65', 'pcs', '2800', 'Yes', 'Everest Supplies'],
-  ['Wireless mouse', 'MOU-WL', 'pcs', '1450', 'yes', 'Everest Supplies'],
-  ['Monitor 24"', 'MON-24', 'pcs', '22500', 'Yes', 'Himalayan Traders'],
-  ['', 'CAB-HDMI', 'pcs', '650', 'Yes', 'Everest Supplies'],
-  ['Network cable (Cat 6)', 'CAB-C6', 'm', '55', 'Yes', 'Lumbini Hardware'],
-  ['Basmati rice', 'RICE-BAS', 'kg', '180', 'No', 'Annapurna Mart'],
-  ['Lentils (masoor)', 'DAL-MAS', 'kg', '165', 'No', 'Annapurna Mart'],
-  ['Installation', 'SRV-INS', 'hr', '1500', 'Yes', ''],
-  ['Printer paper A4', 'PAP-A4', 'ream', 'about 600', 'Yes', 'Lumbini Hardware'],
-  ['Desk lamp', 'LMP-DSK', 'pcs', '1900', 'Maybe', 'Kathmandu Cafe'],
-  ['Extension board', 'EXT-4', 'pcs', '1100', 'Yes', 'Lumbini Hardware']
+// The file's prices are in the business currency, so there is one sample file per currency.
+const sampleProducts: [name: string, sku: string, unit: string, usd: string, npr: string, vat: string, supplier: string][] = [
+  ['Laptop 15"', 'LAP-15', 'pcs', '1,150', '92,000', 'Yes', 'Himalayan Traders'],
+  ['USB-C charger', 'CHG-65', 'pcs', '21', '2800', 'Yes', 'Everest Supplies'],
+  ['Wireless mouse', 'MOU-WL', 'pcs', '11', '1450', 'yes', 'Everest Supplies'],
+  ['Monitor 24"', 'MON-24', 'pcs', '170', '22500', 'Yes', 'Himalayan Traders'],
+  ['', 'CAB-HDMI', 'pcs', '4.90', '650', 'Yes', 'Everest Supplies'],
+  ['Network cable (Cat 6)', 'CAB-C6', 'm', '0.40', '55', 'Yes', 'Lumbini Hardware'],
+  ['Basmati rice', 'RICE-BAS', 'kg', '1.35', '180', 'No', 'Annapurna Mart'],
+  ['Lentils (masoor)', 'DAL-MAS', 'kg', '1.25', '165', 'No', 'Annapurna Mart'],
+  ['Installation', 'SRV-INS', 'hr', '12', '1500', 'Yes', ''],
+  ['Printer paper A4', 'PAP-A4', 'ream', 'about 4.50', 'about 600', 'Yes', 'Lumbini Hardware'],
+  ['Desk lamp', 'LMP-DSK', 'pcs', '14', '1900', 'Maybe', 'Kathmandu Cafe'],
+  ['Extension board', 'EXT-4', 'pcs', '8.25', '1100', 'Yes', 'Lumbini Hardware']
 ]
 
-export const templateRows = [
-  productFields.map(f => f.label),
-  ['Wireless keyboard', 'KEY-WL', 'pcs', '3200', 'Yes']
-]
+export function sampleFile(currency: string) {
+  const npr = currency === 'NPR'
+  return {
+    headers: ['Product Name', 'Code', 'UOM', npr ? 'Price (Rs)' : 'Price ($)', 'Taxable', 'Supplier'],
+    rows: sampleProducts.map(([name, sku, unit, usd, nprPrice, vat, supplier]) => [name, sku, unit, npr ? nprPrice : usd, vat, supplier])
+  }
+}
+
+export function templateRows(currency: string) {
+  return [
+    productFields.map(f => f.label),
+    ['Wireless keyboard', 'KEY-WL', 'pcs', currency === 'NPR' ? '3200' : '24', 'Yes']
+  ]
+}
 
 const normalize = (value: string) => value.toLowerCase().replace(/\(.*?\)/g, '').replace(/[^a-z0-9]+/g, ' ').trim()
 

@@ -19,7 +19,8 @@ const schema = z.object({
   address: z.string(),
   // Spaces and dashes from a pasted PAN are removed before the check, not blocked by maxlength.
   pan: z.string().transform(value => value.replace(/[\s-]/g, '')).pipe(z.string().regex(/^\d{9}$/, 'PAN is 9 digits').or(z.literal(''))),
-  fiscalYearStart: z.string()
+  fiscalYearStart: z.string(),
+  currency: z.string()
 })
 type Schema = z.output<typeof schema>
 
@@ -202,15 +203,17 @@ defineShortcuts({
       </UFormField>
       <USeparator />
       <UFormField
+        name="currency"
         label="Currency"
-        description="Cannot be changed after the first invoice."
+        description="Amounts in every example show in this currency."
+        required
         :ui="{ labelWrapper: 'justify-start gap-2' }"
         class="flex max-sm:flex-col justify-between items-start gap-4"
       >
         <USelect
-          model-value="NPR"
-          :items="[{ value: 'NPR', label: 'Nepalese rupee (NPR)' }]"
-          disabled
+          v-model="state.currency"
+          required
+          :items="exampleCurrencies"
           class="w-full sm:w-72"
         />
       </UFormField>

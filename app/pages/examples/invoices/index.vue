@@ -97,7 +97,7 @@ const resultStatus = computed(() => {
 
 const sortableHeader = useSortableHeader()
 
-const npr = (value: number) => formatCurrency(value, 'NPR')
+const { money } = useExampleCurrency()
 
 const columns: TableColumn<Row>[] = [
   { accessorKey: 'id', header: 'Invoice', meta: { class: { th: 'w-32' } } },
@@ -107,7 +107,7 @@ const columns: TableColumn<Row>[] = [
   {
     accessorKey: 'total',
     header: sortableHeader<Row>('Total', 'right'),
-    cell: ({ row }) => npr(row.original.total),
+    cell: ({ row }) => money(row.original.total),
     meta: { class: { th: 'w-40 text-right', td: 'text-right tabular-nums' } }
   },
   {
@@ -115,7 +115,7 @@ const columns: TableColumn<Row>[] = [
     header: sortableHeader<Row>('Balance due', 'right'),
     // Due only means something on issued invoices. Return null, not '': an empty string
     // renders differently on the server and the client and causes a hydration mismatch.
-    cell: ({ row }) => row.original.status === 'Issued' ? npr(row.original.due) : null,
+    cell: ({ row }) => row.original.status === 'Issued' ? money(row.original.due) : null,
     meta: { class: { th: 'w-40 text-right', td: 'text-right tabular-nums' } }
   },
   { id: 'actions', header: () => h('span', { class: 'sr-only' }, 'Actions'), meta: { class: { th: 'w-16' } } }

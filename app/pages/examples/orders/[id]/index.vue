@@ -8,6 +8,7 @@ const route = useRoute()
 const toast = useToast()
 const undoToast = useUndoToast()
 const { orders, remove } = useExampleOrders()
+const { money } = useExampleCurrency()
 
 const id = route.params.id as string
 const order = computed(() => orders.value.find(o => o.id === id))
@@ -234,7 +235,7 @@ defineShortcuts({ meta_backspace: deleteOrder })
                   Total
                 </dt>
                 <dd class="mt-1 text-lg font-semibold tabular-nums text-highlighted">
-                  {{ formatCurrency(order.total) }}
+                  {{ money(order.total) }}
                 </dd>
               </div>
               <div>

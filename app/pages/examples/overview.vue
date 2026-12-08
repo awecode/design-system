@@ -64,7 +64,7 @@ function sampleDay(day: number) {
   // Slow growth, about 15% a year.
   const growth = 1 + (day - EARLIEST) / 2400
   // Office hours, 9 AM to 6 PM.
-  return Array.from({ length: count }, () => ({ hour: 9 + Math.floor(random() * 9), amount: Math.round((18000 + random() * 30000) * growth) }))
+  return Array.from({ length: count }, () => ({ hour: 9 + Math.floor(random() * 9), amount: Math.round((135 + random() * 225) * growth) }))
 }
 
 // The current time is fixed on the server and reused on the client, so both render the same numbers.
@@ -187,8 +187,8 @@ const comparedWith = computed(() => {
   return period && `${period.charAt(0).toUpperCase()}${period.slice(1)}`
 })
 
-const npr = (value: number) => formatCurrency(value, 'NPR', 0)
-const compactNpr = new Intl.NumberFormat('en-IN', { notation: 'compact', maximumFractionDigits: 1 })
+const { money, moneyCompact } = useExampleCurrency()
+const moneyWhole = (value: number) => money(value, 0)
 
 // Each tile compares with the range before. Change shows an arrow and a sign, not just color.
 // All time has nothing to compare with, so its tiles say where the data starts instead.
@@ -213,9 +213,9 @@ const kpis = computed(() => {
     return { change: a === undefined ? undefined : (a - b) / b }
   }
   return [
-    { label: 'Invoiced', value: npr(nowTotals.invoiced), ...compare('invoiced') },
+    { label: 'Invoiced', value: moneyWhole(nowTotals.invoiced), ...compare('invoiced') },
     { label: 'Invoices issued', value: nowTotals.count.toLocaleString('en-IN'), ...compare('count') },
-    { label: 'Average invoice', value: nowTotals.average === undefined ? 'None' : npr(nowTotals.average), ...compare('average') }
+    { label: 'Average invoice', value: nowTotals.average === undefined ? 'None' : moneyWhole(nowTotals.average), ...compare('average') }
   ]
 })
 const percent = new Intl.NumberFormat('en-US', { style: 'percent', maximumFractionDigits: 1, signDisplay: 'exceptZero' })
@@ -238,17 +238,17 @@ const xTickValues = computed(() => {
   return buckets.value.map((_, i) => i).filter(i => (count - 1 - i) % step === 0)
 })
 const xTickFormat = (i: number) => buckets.value[i]?.label ?? ''
-const yTickFormat = (v: number) => `Rs ${compactNpr.format(v)}`
-const tooltip = (b: Bucket) => `<p class="text-xs text-muted">${b.title}</p><p class="font-medium tabular-nums">${npr(b.invoiced)}</p><p class="text-xs text-muted">${pluralize(b.count, 'invoice', 'invoices')}</p>${b.previous === undefined ? '' : `<p class="mt-1 text-xs text-muted">${comparedWith.value}: <span class="tabular-nums">${npr(b.previous)}</span></p>`}`
+const yTickFormat = (v: number) => moneyCompact(v)
+const tooltip = (b: Bucket) => `<p class="text-xs text-muted">${b.title}</p><p class="font-medium tabular-nums">${moneyWhole(b.invoiced)}</p><p class="text-xs text-muted">${pluralize(b.count, 'invoice', 'invoices')}</p>${b.previous === undefined ? '' : `<p class="mt-1 text-xs text-muted">${comparedWith.value}: <span class="tabular-nums">${moneyWhole(b.previous)}</span></p>`}`
 
 // The same data as a table, for screen readers and anyone who wants exact numbers.
 const showTable = ref(false)
 const tableColumns = computed<TableColumn<Bucket>[]>(() => [
   { accessorKey: 'title', header: () => ({ hour: 'Hour', day: 'Date', month: 'Month' })[granularity.value] },
   { accessorKey: 'count', header: 'Invoices', meta: { class: { th: 'text-right', td: 'text-right tabular-nums' } } },
-  { accessorKey: 'invoiced', header: 'Invoiced', cell: ({ row }) => npr(row.original.invoiced), meta: { class: { th: 'text-right', td: 'text-right tabular-nums' } } },
+  { accessorKey: 'invoiced', header: 'Invoiced', cell: ({ row }) => moneyWhole(row.original.invoiced), meta: { class: { th: 'text-right', td: 'text-right tabular-nums' } } },
   ...(comparedWith.value
-    ? [{ accessorKey: 'previous', header: comparedWith.value, cell: ({ row }) => npr(row.original.previous ?? 0), meta: { class: { th: 'text-right', td: 'text-right tabular-nums' } } } satisfies TableColumn<Bucket>]
+    ? [{ accessorKey: 'previous', header: comparedWith.value, cell: ({ row }) => moneyWhole(row.original.previous ?? 0), meta: { class: { th: 'text-right', td: 'text-right tabular-nums' } } } satisfies TableColumn<Bucket>]
     : [])
 ])
 
@@ -482,7 +482,7 @@ const recentPayments = computed(() => invoices.value
                 </div>
                 <div class="text-right shrink-0">
                   <p class="font-medium tabular-nums text-highlighted">
-                    {{ formatCurrency(invoice.due, 'NPR') }}
+                    {{ money(invoice.due) }}
                   </p>
                   <p class="text-muted">
                     balance due
@@ -527,7 +527,7 @@ const recentPayments = computed(() => invoices.value
                   </p>
                 </div>
                 <p class="font-medium tabular-nums text-highlighted shrink-0">
-                  {{ formatCurrency(payment.amount, 'NPR') }}
+                  {{ money(payment.amount) }}
                 </p>
               </li>
             </ul>

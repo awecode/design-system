@@ -22,7 +22,7 @@ usePageSeo({
 })
 
 const amounts = computed(() => invoiceAmounts(invoice.value!))
-const npr = (value: number) => formatCurrency(value, 'NPR')
+const { money, toDisplay, fromDisplay, formatOptions, locale } = useExampleCurrency()
 const productLabel = (value?: string) => invoiceProducts.find(p => p.value === value)?.label ?? value
 
 // Seller details printed on every invoice.
@@ -41,11 +41,12 @@ function confirmIssue() {
 }
 
 // Record payment: the amount defaults to what is still due and cannot exceed it.
+// It is entered in the business currency and stored in US dollars like every amount here.
 const paymentOpen = ref(false)
 const paymentSchema = computed(() => z.object({
   amount: z.number({ error: 'Enter the amount received' })
-    .positive('Amount must be more than Rs 0.00')
-    .max(amounts.value.due, `Amount cannot be more than the amount due (${npr(amounts.value.due)})`),
+    .positive(`Amount must be more than ${money(0)}`)
+    .max(toDisplay(amounts.value.due), `Amount cannot be more than the amount due (${money(amounts.value.due)})`),
   date: z.custom<CalendarDate>(value => !!value, 'Pick the payment date'),
   method: z.enum(receiptMethods)
 }))
@@ -53,7 +54,7 @@ type PaymentSchema = z.output<typeof paymentSchema.value>
 const paymentState = shallowReactive<{ amount?: number, date?: CalendarDate, method: typeof receiptMethods[number] }>({ method: 'Cash' })
 
 function openPayment() {
-  Object.assign(paymentState, { amount: amounts.value.due, date: today(getLocalTimeZone()), method: 'Cash' })
+  Object.assign(paymentState, { amount: toDisplay(amounts.value.due), date: today(getLocalTimeZone()), method: 'Cash' })
   paymentOpen.value = true
 }
 
@@ -63,11 +64,13 @@ onMounted(() => {
 })
 
 function recordPayment(event: FormSubmitEvent<PaymentSchema>) {
-  invoice.value!.payments.push({ amount: event.data.amount, date: event.data.date.toString(), method: event.data.method })
+  // Paying the whole balance stores the exact amount due, so no fraction of a cent is left over.
+  const amount = event.data.amount === toDisplay(amounts.value.due) ? amounts.value.due : fromDisplay(event.data.amount)
+  invoice.value!.payments.push({ amount, date: event.data.date.toString(), method: event.data.method })
   paymentOpen.value = false
   toast.add({
     title: 'Payment recorded',
-    description: amounts.value.due ? `${npr(amounts.value.due)} still due.` : `${id} is fully paid.`,
+    description: amounts.value.due ? `${money(amounts.value.due)} still due.` : `${id} is fully paid.`,
     color: 'success',
     icon: 'i-lucide-check-circle'
   })
@@ -307,13 +310,13 @@ function print() {
                     {{ row.quantity }} {{ row.unit }}
                   </td>
                   <td class="py-2 pe-3 text-right tabular-nums whitespace-nowrap">
-                    {{ npr(row.rate ?? 0) }}
+                    {{ money(row.rate ?? 0) }}
                   </td>
                   <td class="py-2 pe-3 text-right tabular-nums">
                     {{ row.discount ? `${row.discount}%` : '' }}
                   </td>
                   <td class="py-2 text-right tabular-nums whitespace-nowrap">
-                    {{ npr(lineAmount(row)) }}
+                    {{ money(lineAmount(row)) }}
                   </td>
                 </tr>
               </tbody>
@@ -325,54 +328,54 @@ function print() {
               Subtotal
             </dt>
             <dd class="text-right">
-              {{ npr(amounts.subtotal) }}
+              {{ money(amounts.subtotal) }}
             </dd>
             <template v-if="amounts.discount">
               <dt class="text-muted">
                 Discount
               </dt>
               <dd class="text-right">
-                -{{ npr(amounts.discount) }}
+                -{{ money(amounts.discount) }}
               </dd>
             </template>
             <dt class="text-muted">
               Taxable amount
             </dt>
             <dd class="text-right">
-              {{ npr(amounts.taxable) }}
+              {{ money(amounts.taxable) }}
             </dd>
             <template v-if="amounts.nonTaxable">
               <dt class="text-muted">
                 Non-taxable amount
               </dt>
               <dd class="text-right">
-                {{ npr(amounts.nonTaxable) }}
+                {{ money(amounts.nonTaxable) }}
               </dd>
             </template>
             <dt class="text-muted">
               VAT {{ VAT_RATE * 100 }}%
             </dt>
             <dd class="text-right">
-              {{ npr(amounts.vat) }}
+              {{ money(amounts.vat) }}
             </dd>
             <dt class="pt-2 border-t border-default font-semibold text-highlighted">
               Total
             </dt>
             <dd class="pt-2 border-t border-default text-right font-semibold text-highlighted">
-              {{ npr(amounts.total) }}
+              {{ money(amounts.total) }}
             </dd>
             <template v-if="amounts.paid">
               <dt class="text-muted">
                 Paid
               </dt>
               <dd class="text-right">
-                -{{ npr(amounts.paid) }}
+                -{{ money(amounts.paid) }}
               </dd>
               <dt class="font-medium text-highlighted">
                 Balance due
               </dt>
               <dd class="text-right font-medium text-highlighted">
-                {{ npr(amounts.due) }}
+                {{ money(amounts.due) }}
               </dd>
             </template>
           </dl>
@@ -404,19 +407,19 @@ function print() {
                 Total
               </dt>
               <dd class="text-right">
-                {{ npr(amounts.total) }}
+                {{ money(amounts.total) }}
               </dd>
               <dt class="text-muted">
                 Paid
               </dt>
               <dd class="text-right">
-                {{ npr(amounts.paid) }}
+                {{ money(amounts.paid) }}
               </dd>
               <dt class="font-medium text-highlighted">
                 Balance due
               </dt>
               <dd class="text-right font-medium text-highlighted">
-                {{ invoice.status === 'Void' ? npr(0) : npr(amounts.due) }}
+                {{ invoice.status === 'Void' ? money(0) : money(amounts.due) }}
               </dd>
             </dl>
             <!-- Also in the top bar: here it sits next to the balance it pays. -->
@@ -452,7 +455,7 @@ function print() {
                     {{ formatDate(payment.date) }}
                     <span class="text-muted">· {{ payment.method }}</span>
                   </span>
-                  <span class="tabular-nums">{{ npr(payment.amount) }}</span>
+                  <span class="tabular-nums">{{ money(payment.amount) }}</span>
                 </li>
               </ul>
             </div>
@@ -463,7 +466,7 @@ function print() {
       <UModal
         v-model:open="paymentOpen"
         :title="`Record payment for ${id}`"
-        :description="`${npr(amounts.due)} is due.`"
+        :description="`${money(amounts.due)} is due.`"
       >
         <template #body>
           <UForm
@@ -486,7 +489,8 @@ function print() {
                 :step="0.01"
                 :increment="false"
                 :decrement="false"
-                :format-options="{ style: 'currency', currency: 'NPR', currencyDisplay: 'narrowSymbol' }"
+                :format-options="formatOptions"
+                :locale="locale"
                 autofocus
                 class="w-full"
               />
@@ -569,7 +573,7 @@ function print() {
             variant="subtle"
             icon="i-lucide-triangle-alert"
             title="This invoice has payments"
-            :description="`Refund the ${npr(amounts.paid)} received before voiding it.`"
+            :description="`Refund the ${money(amounts.paid)} received before voiding it.`"
           />
           <UForm
             v-else

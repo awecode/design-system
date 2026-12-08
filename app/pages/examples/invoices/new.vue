@@ -23,6 +23,8 @@ usePageSeo({
 const toast = useToast()
 const route = useRoute()
 const { invoices, create } = useExampleInvoices()
+// Rates and amounts in this form are in the business currency. Saving stores them in US dollars.
+const { symbol, locale, toDisplay, fromDisplay, formatDisplay } = useExampleCurrency()
 
 // Duplicate: /examples/invoices/new?from=INV-0025 starts from that invoice's party and lines.
 const source = invoices.value.find(i => i.id === route.query.from)
@@ -72,8 +74,8 @@ function initialState() {
     date: today(getLocalTimeZone()) as CalendarDate | undefined,
     paymentMethod: source?.paymentMethod ?? 'Pay later' as typeof invoicePaymentMethods[number],
     discountType: source?.discountType ?? 'Percent' as typeof discountTypes[number],
-    discountValue: source?.discountValue as number | undefined,
-    rows: reactive(source ? source.rows.map(r => ({ ...r, key: nextRowKey++ })) : [emptyRow()]) as InvoiceRow[],
+    discountValue: (source?.discountType === 'Amount' && source.discountValue !== undefined ? toDisplay(source.discountValue) : source?.discountValue) as number | undefined,
+    rows: reactive(source ? source.rows.map(r => ({ ...r, rate: r.rate === undefined ? undefined : toDisplay(r.rate), key: nextRowKey++ })) : [emptyRow()]) as InvoiceRow[],
     remarks: source?.remarks ?? ''
   }
 }
@@ -98,7 +100,7 @@ function onItemChange(row: InvoiceRow, value: string) {
   const product = invoiceProducts.find(p => p.value === value)
   if (!product) return
   row.unit = product.unit
-  row.rate = product.rate
+  row.rate = toDisplay(product.rate)
   row.tax = product.tax
   row.quantity ??= 1
 }
@@ -106,7 +108,8 @@ function onItemChange(row: InvoiceRow, value: string) {
 // Items sold in packs, such as rice by the sack, let you pick the unit. The rate follows it.
 function onUnitChange(row: InvoiceRow, unit: string) {
   row.unit = unit
-  row.rate = productUnits(row.item).find(u => u.value === unit)?.rate
+  const rate = productUnits(row.item).find(u => u.value === unit)?.rate
+  row.rate = rate === undefined ? undefined : toDisplay(rate)
 }
 
 // New party popup. Fields follow Awecount's party form.
@@ -191,13 +194,13 @@ async function save(event: FormSubmitEvent<Schema>) {
     date: event.data.date.toString(),
     paymentMethod: event.data.paymentMethod,
     discountType: event.data.discountType,
-    discountValue: event.data.discountValue,
-    rows: state.rows.map(r => ({ ...r })),
+    discountValue: event.data.discountType === 'Amount' && event.data.discountValue !== undefined ? fromDisplay(event.data.discountValue) : event.data.discountValue,
+    rows: state.rows.map(r => ({ ...r, rate: r.rate === undefined ? undefined : fromDisplay(r.rate) })),
     remarks: event.data.remarks
   })
   toast.add({
     title: saveMode === 'issue' ? 'Invoice issued' : 'Draft saved',
-    description: `${invoice.id} · ${invoice.partyName} · ${formatCurrency(totals.value.total, 'NPR')}`,
+    description: `${invoice.id} · ${invoice.partyName} · ${formatDisplay(totals.value.total)}`,
     color: 'success',
     icon: 'i-lucide-check-circle'
   })
@@ -390,7 +393,7 @@ defineShortcuts({
                     <span class="after:content-['*'] after:ms-0.5 after:text-error">Qty</span>
                   </th>
                   <th class="font-medium pb-2 pe-2 w-36">
-                    <span class="after:content-['*'] after:ms-0.5 after:text-error">Rate (Rs)</span>
+                    <span class="after:content-['*'] after:ms-0.5 after:text-error">Rate ({{ symbol }})</span>
                   </th>
                   <th class="font-medium pb-2 pe-2 w-24">
                     Disc. %
@@ -469,6 +472,7 @@ defineShortcuts({
                           :increment="false"
                           :decrement="false"
                           :format-options="{ minimumFractionDigits: 2, maximumFractionDigits: 2 }"
+                          :locale="locale"
                           aria-required="true"
                           :aria-label="`Rate for item ${index + 1}`"
                           class="w-full"
@@ -501,7 +505,7 @@ defineShortcuts({
                       />
                     </td>
                     <td class="pt-4.5 group-first/item:pt-1.5 pb-1 pe-2 text-right tabular-nums text-highlighted">
-                      {{ formatCurrency(lineAmount(row), 'NPR') }}
+                      {{ formatDisplay(lineAmount(row)) }}
                     </td>
                     <td class="pt-3 group-first/item:pt-0 pb-1">
                       <UTooltip text="Remove item">
@@ -570,6 +574,7 @@ defineShortcuts({
                 <UInputNumber
                   id="discount-value"
                   v-model="state.discountValue"
+                  :locale="locale"
                   :min="0"
                   :increment="false"
                   :decrement="false"
@@ -599,7 +604,7 @@ defineShortcuts({
                 Subtotal
               </dt>
               <dd class="tabular-nums">
-                {{ formatCurrency(totals.subtotal, 'NPR') }}
+                {{ formatDisplay(totals.subtotal) }}
               </dd>
             </div>
             <div
@@ -610,7 +615,7 @@ defineShortcuts({
                 Discount
               </dt>
               <dd class="tabular-nums">
-                −{{ formatCurrency(totals.discount, 'NPR') }}
+                −{{ formatDisplay(totals.discount) }}
               </dd>
             </div>
             <div class="flex justify-between">
@@ -618,7 +623,7 @@ defineShortcuts({
                 Taxable amount
               </dt>
               <dd class="tabular-nums">
-                {{ formatCurrency(totals.taxable, 'NPR') }}
+                {{ formatDisplay(totals.taxable) }}
               </dd>
             </div>
             <div
@@ -629,7 +634,7 @@ defineShortcuts({
                 Non-taxable amount
               </dt>
               <dd class="tabular-nums">
-                {{ formatCurrency(totals.nonTaxable, 'NPR') }}
+                {{ formatDisplay(totals.nonTaxable) }}
               </dd>
             </div>
             <div class="flex justify-between">
@@ -637,13 +642,13 @@ defineShortcuts({
                 VAT (13%)
               </dt>
               <dd class="tabular-nums">
-                {{ formatCurrency(totals.vat, 'NPR') }}
+                {{ formatDisplay(totals.vat) }}
               </dd>
             </div>
             <div class="flex justify-between border-t border-default pt-2 font-semibold text-highlighted">
               <dt>Total</dt>
               <dd class="tabular-nums">
-                {{ formatCurrency(totals.total, 'NPR') }}
+                {{ formatDisplay(totals.total) }}
               </dd>
             </div>
           </dl>

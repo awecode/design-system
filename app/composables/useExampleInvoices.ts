@@ -24,12 +24,12 @@ export const invoiceParties = [
 ]
 
 export const invoiceProducts = [
-  { value: 'laptop', label: 'Laptop 14"', unit: 'pcs', rate: 85000, tax: 'VAT' as RowTax },
-  { value: 'monitor', label: 'Monitor 24"', unit: 'pcs', rate: 22500, tax: 'VAT' as RowTax },
-  { value: 'keyboard', label: 'Wireless keyboard', unit: 'pcs', rate: 3200, tax: 'VAT' as RowTax },
-  { value: 'cable', label: 'Network cable', unit: 'm', rate: 45, tax: 'VAT' as RowTax, packs: [{ unit: 'roll', size: 305 }] },
-  { value: 'support', label: 'Installation and support', unit: 'hr', rate: 1500, tax: 'VAT' as RowTax },
-  { value: 'rice', label: 'Rice (basmati)', unit: 'kg', rate: 180, tax: 'None' as RowTax, packs: [{ unit: 'sack', size: 25 }] }
+  { value: 'laptop', label: 'Laptop 14"', unit: 'pcs', rate: 650, tax: 'VAT' as RowTax },
+  { value: 'monitor', label: 'Monitor 24"', unit: 'pcs', rate: 170, tax: 'VAT' as RowTax },
+  { value: 'keyboard', label: 'Wireless keyboard', unit: 'pcs', rate: 24, tax: 'VAT' as RowTax },
+  { value: 'cable', label: 'Network cable', unit: 'm', rate: 0.35, tax: 'VAT' as RowTax, packs: [{ unit: 'roll', size: 305 }] },
+  { value: 'support', label: 'Installation and support', unit: 'hr', rate: 12, tax: 'VAT' as RowTax },
+  { value: 'rice', label: 'Rice (basmati)', unit: 'kg', rate: 1.35, tax: 'None' as RowTax, packs: [{ unit: 'sack', size: 25 }] }
 ]
 
 // Units an item sells in: its base unit, then any packs. A pack's rate is the base rate times its size.
@@ -215,7 +215,7 @@ function createSeed(): Invoice[] {
       paymentMethod: 'Pay later',
       discountType: 'Amount',
       rows: [seedRow(1, 'monitor', 4), seedRow(2, 'keyboard', 4)],
-      payments: [{ date: daysAgo(4), amount: 50000, method: 'Bank transfer' }]
+      payments: [{ date: daysAgo(4), amount: 375, method: 'Bank transfer' }]
     },
     {
       id: n(2),
@@ -226,7 +226,7 @@ function createSeed(): Invoice[] {
       paymentMethod: 'Cash',
       discountType: 'Percent',
       rows: [seedRow(1, 'rice', 50), seedRow(2, 'keyboard', 1)],
-      payments: [{ date: daysAgo(15), amount: 12616, method: 'Cash' }]
+      payments: [{ date: daysAgo(15), amount: 94.62, method: 'Cash' }]
     },
     {
       id: n(1),

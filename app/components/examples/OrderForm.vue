@@ -23,12 +23,15 @@ usePageSeo({
   description: 'Order form with validation, split save button, saving state, and an unsaved-changes warning.'
 })
 
+// The total is entered in the business currency and stored in US dollars.
+const { toDisplay, fromDisplay, money, formatOptions, locale } = useExampleCurrency()
+
 const schema = z.object({
   customer: z.string().trim().min(1, 'Enter the customer name'),
   email: z.email('Enter an email address like name@example.com'),
   status: z.enum(orderStatuses),
   paymentStatus: z.enum(paymentStatuses),
-  total: z.number({ error: 'Enter the order total' }).positive('Total must be more than $0.00'),
+  total: z.number({ error: 'Enter the order total' }).positive(`Total must be more than ${money(0)}`),
   paymentMethod: z.enum(['card', 'bank', 'cash'], { error: 'Choose a payment method' }),
   notes: z.string().max(500, 'Notes must be 500 characters or fewer').optional(),
   sendConfirmation: z.boolean()
@@ -41,7 +44,7 @@ function initialState(): Partial<Schema> {
     email: existing?.email ?? '',
     status: existing?.status ?? 'Pending',
     paymentStatus: existing?.paymentStatus ?? 'Unpaid',
-    total: existing?.total,
+    total: existing?.total === undefined ? undefined : toDisplay(existing.total),
     // No method is right for most orders, so a new order starts with none and asks for it.
     // Pending and Unpaid above are right for almost every new order, so they are preselected.
     paymentMethod: existing?.paymentMethod,
@@ -75,7 +78,7 @@ async function onSubmit(event: FormSubmitEvent<Schema>) {
   saving.value = true
   await new Promise(resolve => setTimeout(resolve, 1000))
   const { sendConfirmation, ...data } = event.data
-  const order = save({ ...data, id: existing?.id })
+  const order = save({ ...data, total: fromDisplay(data.total), id: existing?.id })
   saving.value = false
 
   toast.add({
@@ -176,7 +179,7 @@ const statusItems = orderStatuses.map(s => ({ label: s, value: s, icon: orderSta
         </UFormField>
 
         <UFormField
-          label="Total ($)"
+          label="Total"
           name="total"
           required
         >
@@ -187,7 +190,8 @@ const statusItems = orderStatuses.map(s => ({ label: s, value: s, icon: orderSta
             :step="0.01"
             :increment="false"
             :decrement="false"
-            :format-options="{ style: 'currency', currency: 'USD' }"
+            :format-options="formatOptions"
+            :locale="locale"
             class="w-full"
           />
         </UFormField>
