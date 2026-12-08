@@ -17,7 +17,7 @@ if (!order.value) {
 
 usePageSeo({
   title: `${id} example`,
-  description: 'Order detail with inline status changes, undo, previous and next navigation, and a fulfillment timeline.'
+  description: 'Order detail with inline status changes, delete with undo, previous and next navigation, and a dated fulfillment timeline.'
 })
 
 // Previous and next (J and K) walk the list this order was opened from, with its search,

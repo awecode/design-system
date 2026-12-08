@@ -21,7 +21,7 @@ const examples = [
   {
     to: '/examples/orders/ORD-1048',
     label: 'Detail page',
-    description: 'Order detail with inline status changes, undo, previous and next navigation, and a fulfillment timeline.',
+    description: 'Order detail with inline status changes, delete with undo, previous and next navigation, and a dated fulfillment timeline.',
     icon: 'i-lucide-file-search'
   },
   {
