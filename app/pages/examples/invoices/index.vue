@@ -88,7 +88,7 @@ const rangeEnd = computed(() => Math.min(page.value * pageSize, filtered.value.l
 
 // Announced to screen readers when the search, view or page changes (WCAG 4.1.3).
 const resultStatus = computed(() => {
-  if (filtered.value.length) return `Showing ${rangeStart.value}–${rangeEnd.value} of ${pluralize(filtered.value.length, 'invoice', 'invoices')}`
+  if (filtered.value.length) return `Showing ${rangeStart.value} to ${rangeEnd.value} of ${pluralize(filtered.value.length, 'invoice', 'invoices')}`
   return debouncedSearch.value ? 'No invoices match your search' : currentView.value.emptyTitle
 })
 
@@ -322,7 +322,7 @@ definePageCommands('Invoices', () => [{
           aria-hidden="true"
           class="text-sm text-muted"
         >
-          Showing {{ rangeStart }}–{{ rangeEnd }} of {{ pluralize(filtered.length, 'invoice', 'invoices') }}
+          Showing {{ rangeStart }} to {{ rangeEnd }} of {{ pluralize(filtered.length, 'invoice', 'invoices') }}
         </p>
         <UPagination
           v-if="filtered.length > pageSize"

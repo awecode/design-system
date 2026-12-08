@@ -81,7 +81,7 @@ const dateBounds = computed(() => {
 })
 
 const dateLabel = computed(() => datePreset.value === 'custom' && customRange.value
-  ? formatDateRange(customRange.value.start, customRange.value.end)
+  ? formatDateRange(customRange.value.start, customRange.value.end, ' – ')
   : dateRangePresets.find(p => p.value === datePreset.value)?.label ?? '')
 
 function clearDate() {
@@ -190,7 +190,7 @@ watchEffect(() => {
 // The region is always on the page, since screen readers only read changes to one that exists.
 const resultStatus = computed(() => {
   if (loading.value) return ''
-  if (filtered.value.length) return `Showing ${rangeStart.value}–${rangeEnd.value} of ${pluralize(filtered.value.length, 'order', 'orders')}`
+  if (filtered.value.length) return `Showing ${rangeStart.value} to ${rangeEnd.value} of ${pluralize(filtered.value.length, 'order', 'orders')}`
   return hasFilters.value ? 'No orders match your filters' : currentView.value.emptyTitle
 })
 const rows = computed(() => sorted.value.slice((page.value - 1) * pageSize, page.value * pageSize))
@@ -737,7 +737,7 @@ defineShortcuts({
           aria-hidden="true"
           class="text-sm text-muted"
         >
-          Showing {{ rangeStart }}–{{ rangeEnd }} of {{ pluralize(filtered.length, 'order', 'orders') }}
+          Showing {{ rangeStart }} to {{ rangeEnd }} of {{ pluralize(filtered.length, 'order', 'orders') }}
         </p>
         <UPagination
           v-if="filtered.length > pageSize"

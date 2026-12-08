@@ -41,7 +41,7 @@ function selectRange(value: { start?: DateValue, end?: DateValue } | null | unde
   open.value = false
 }
 
-const rangeLabel = computed(() => range.value ? formatDateRange(range.value.start, range.value.end) : 'Pick dates')
+const rangeLabel = computed(() => range.value ? formatDateRange(range.value.start, range.value.end, ' – ') : 'Pick dates')
 
 // Two months side by side only where they fit.
 const twoMonths = useMediaQuery('(min-width: 640px)')
