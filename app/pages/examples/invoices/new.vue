@@ -230,7 +230,8 @@ defineShortcuts({
     role="main"
   >
     <template #header>
-      <UDashboardNavbar>
+      <!-- The breadcrumb is navigation, so the title is a plain div. The page's h1 is in the body. -->
+      <UDashboardNavbar :as="{ title: 'div' }">
         <template #leading>
           <UDashboardSidebarCollapse />
         </template>
@@ -241,6 +242,10 @@ defineShortcuts({
     </template>
 
     <template #body>
+      <!-- The top bar already shows the page name, so the heading is for screen readers only. -->
+      <h1 class="sr-only">
+        New invoice
+      </h1>
       <!-- Wider than other forms (max-w-3xl): the line items table needs the room. -->
       <UForm
         ref="form"

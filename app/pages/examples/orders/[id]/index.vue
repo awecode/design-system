@@ -113,7 +113,8 @@ defineShortcuts({ meta_backspace: deleteOrder })
     role="main"
   >
     <template #header>
-      <UDashboardNavbar>
+      <!-- The breadcrumb is navigation, so the title is a plain div. The page's h1 is in the body. -->
+      <UDashboardNavbar :as="{ title: 'div' }">
         <template #leading>
           <UDashboardSidebarCollapse />
         </template>
@@ -181,21 +182,22 @@ defineShortcuts({ meta_backspace: deleteOrder })
       >
         <div class="space-y-8 min-w-0">
           <div>
-            <h2 class="text-2xl font-semibold text-highlighted">
-              {{ order.id }}
-            </h2>
-            <p class="mt-1 text-sm text-muted">
+            <!-- The top bar already shows the order number, so the heading is for screen readers only. -->
+            <h1 class="sr-only">
+              Order {{ order.id }}
+            </h1>
+            <p class="text-sm text-muted">
               Placed by {{ order.customer }} on {{ formatDate(order.date) }}
             </p>
           </div>
 
           <section aria-labelledby="summary-heading">
-            <h3
+            <h2
               id="summary-heading"
               class="text-sm font-medium text-highlighted mb-3"
             >
               Summary
-            </h3>
+            </h2>
             <dl class="grid grid-cols-2 sm:grid-cols-3 gap-4 text-sm">
               <div>
                 <dt class="text-muted">
@@ -225,12 +227,12 @@ defineShortcuts({ meta_backspace: deleteOrder })
           </section>
 
           <section aria-labelledby="notes-heading">
-            <h3
+            <h2
               id="notes-heading"
               class="text-sm font-medium text-highlighted mb-3"
             >
               Notes
-            </h3>
+            </h2>
             <p
               v-if="order.notes"
               class="text-sm whitespace-pre-line"
@@ -252,12 +254,12 @@ defineShortcuts({ meta_backspace: deleteOrder })
           </section>
 
           <section aria-labelledby="fulfillment-heading">
-            <h3
+            <h2
               id="fulfillment-heading"
               class="text-sm font-medium text-highlighted mb-3"
             >
               Fulfillment
-            </h3>
+            </h2>
             <UTimeline
               :items="timeline"
               :default-value="timelineStep"
@@ -302,9 +304,9 @@ defineShortcuts({ meta_backspace: deleteOrder })
           <USeparator />
 
           <div>
-            <h3 class="text-sm font-medium text-highlighted mb-3">
+            <h2 class="text-sm font-medium text-highlighted mb-3">
               Customer
-            </h3>
+            </h2>
             <UUser
               :name="order.customer"
               :description="order.email"

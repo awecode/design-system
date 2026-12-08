@@ -108,7 +108,8 @@ const statusItems = orderStatuses.map(s => ({ label: s, value: s, icon: orderSta
     role="main"
   >
     <template #header>
-      <UDashboardNavbar>
+      <!-- The breadcrumb is navigation, so the title is a plain div. The page's h1 is in the body. -->
+      <UDashboardNavbar :as="{ title: 'div' }">
         <template #leading>
           <UDashboardSidebarCollapse />
         </template>
@@ -125,6 +126,10 @@ const statusItems = orderStatuses.map(s => ({ label: s, value: s, icon: orderSta
     </template>
 
     <template #body>
+      <!-- The top bar already shows the page name, so the heading is for screen readers only. -->
+      <h1 class="sr-only">
+        {{ title }}
+      </h1>
       <UForm
         ref="form"
         :schema="schema"

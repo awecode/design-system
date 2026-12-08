@@ -99,7 +99,8 @@ function print() {
     role="main"
   >
     <template #header>
-      <UDashboardNavbar>
+      <!-- The breadcrumb is navigation, so the title is a plain div. The page's h1 is in the body. -->
+      <UDashboardNavbar :as="{ title: 'div' }">
         <template #leading>
           <UDashboardSidebarCollapse />
         </template>
@@ -139,6 +140,10 @@ function print() {
         v-if="invoice"
         class="grid xl:grid-cols-[minmax(0,1fr)_18rem] gap-8 w-full max-w-6xl"
       >
+        <!-- The top bar already shows the invoice number, so the heading is for screen readers only. -->
+        <h1 class="sr-only">
+          Invoice {{ id }}
+        </h1>
         <!-- The document: what the customer receives and what Print outputs. -->
         <article
           data-print-area
@@ -389,9 +394,9 @@ function print() {
           <template v-if="invoice.payments.length">
             <USeparator />
             <div>
-              <h3 class="text-sm font-medium text-highlighted mb-3">
+              <h2 class="text-sm font-medium text-highlighted mb-3">
                 Payments
-              </h3>
+              </h2>
               <ul class="space-y-2 text-sm">
                 <li
                   v-for="(payment, index) in invoice.payments"
