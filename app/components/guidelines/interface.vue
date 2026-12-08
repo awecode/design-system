@@ -402,7 +402,7 @@ const handleSignUp = () => {
           </h4>
           <ul class="text-sm text-muted space-y-2 list-disc pl-5">
             <li>Mark every required field with an asterisk after its label, including selects and radios that start with a value. The asterisk means the field can't be left empty.</li>
-            <li>It is recommended to mark optional fields with a quiet "Optional" hint on the right of the label.</li>
+            <li>It is recommended to mark optional fields with a quiet "Optional" hint on the right of the label. On settings rows, where the label sits beside the field, and above short fields, put it right after the label instead, so it stays next to the label it belongs to.</li>
             <li>In a grid of inputs under column headers, such as invoice line items, mark the column header.</li>
           </ul>
         </UCard>

@@ -82,6 +82,7 @@ defineShortcuts({
         name="name"
         label="Business name"
         required
+        :ui="{ labelWrapper: 'justify-start gap-2' }"
         class="flex max-sm:flex-col justify-between items-start gap-4"
       >
         <UInput
@@ -96,6 +97,7 @@ defineShortcuts({
         label="Logo"
         hint="Optional"
         description="PNG or JPG, at least 256 × 256 pixels."
+        :ui="{ labelWrapper: 'justify-start gap-2' }"
         class="flex max-sm:flex-col justify-between items-start gap-4"
       >
         <UFileUpload
@@ -124,6 +126,7 @@ defineShortcuts({
         label="Email"
         hint="Optional"
         description="Customers reply to this address."
+        :ui="{ labelWrapper: 'justify-start gap-2' }"
         class="flex max-sm:flex-col justify-between items-start gap-4"
       >
         <UInput
@@ -138,6 +141,7 @@ defineShortcuts({
         name="phone"
         label="Phone"
         hint="Optional"
+        :ui="{ labelWrapper: 'justify-start gap-2' }"
         class="flex max-sm:flex-col justify-between items-start gap-4"
       >
         <UInput
@@ -152,6 +156,7 @@ defineShortcuts({
         name="address"
         label="Address"
         hint="Optional"
+        :ui="{ labelWrapper: 'justify-start gap-2' }"
         class="flex max-sm:flex-col justify-between items-start gap-4"
       >
         <UInput
@@ -166,6 +171,7 @@ defineShortcuts({
         label="PAN"
         hint="Optional"
         description="Permanent Account Number, printed on tax invoices."
+        :ui="{ labelWrapper: 'justify-start gap-2' }"
         class="flex max-sm:flex-col justify-between items-start gap-4"
       >
         <UInput
@@ -179,6 +185,7 @@ defineShortcuts({
         name="fiscalYearStart"
         label="Fiscal year starts"
         required
+        :ui="{ labelWrapper: 'justify-start gap-2' }"
         class="flex max-sm:flex-col justify-between items-start gap-4"
       >
         <USelect
@@ -191,6 +198,7 @@ defineShortcuts({
       <UFormField
         label="Currency"
         description="Can't be changed after the first invoice."
+        :ui="{ labelWrapper: 'justify-start gap-2' }"
         class="flex max-sm:flex-col justify-between items-start gap-4"
       >
         <USelect

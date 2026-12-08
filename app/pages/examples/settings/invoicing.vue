@@ -72,6 +72,7 @@ defineShortcuts({
         name="prefix"
         label="Number prefix"
         hint="Optional"
+        :ui="{ labelWrapper: 'justify-start gap-2' }"
         class="flex max-sm:flex-col justify-between items-start gap-4"
       >
         <UInput
@@ -86,6 +87,7 @@ defineShortcuts({
         label="Next number"
         required
         :description="`The next invoice will be ${nextInvoice}.`"
+        :ui="{ labelWrapper: 'justify-start gap-2' }"
         class="flex max-sm:flex-col justify-between items-start gap-4"
       >
         <UInputNumber
@@ -100,6 +102,7 @@ defineShortcuts({
         label="Payment due"
         required
         description="Counted from the invoice date."
+        :ui="{ labelWrapper: 'justify-start gap-2' }"
         class="flex max-sm:flex-col justify-between items-start gap-4"
       >
         <USelect
@@ -115,6 +118,7 @@ defineShortcuts({
         hint="Optional"
         description="Printed at the bottom of every invoice."
         :help="`${state.terms?.length ?? 0}/500 characters`"
+        :ui="{ labelWrapper: 'justify-start gap-2' }"
         class="flex max-sm:flex-col justify-between items-start gap-4"
       >
         <UTextarea

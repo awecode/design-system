@@ -719,6 +719,7 @@ defineShortcuts({
               label="Tax identification number"
               name="taxId"
               hint="Optional"
+              :ui="{ labelWrapper: 'justify-start gap-2' }"
               help="PAN or VAT number"
             >
               <UInput
