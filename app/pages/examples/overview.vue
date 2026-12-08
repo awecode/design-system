@@ -104,7 +104,7 @@ const rangeText = computed(() => {
   return formatDateRange(dayToIso(start), dayToIso(end))
 })
 
-interface Bucket { label: string, title: string, count: number, invoiced: number, partial?: boolean }
+interface Bucket { label: string, title: string, count: number, invoiced: number, partial?: boolean, previous?: number }
 
 const granularity = computed(() => dateRangeGranularity(resolved.value.current))
 const hourFormat = new Intl.DateTimeFormat('en-US', { hour: 'numeric', timeZone: 'UTC' })
@@ -115,7 +115,7 @@ const fullMonth = new Intl.DateTimeFormat('en-US', { month: 'long', year: 'numer
 
 // Buckets for the chart and table: hours, days or months (see dateRangeGranularity).
 // The bucket that contains the current time is partial.
-const buckets = computed<Bucket[]>(() => {
+const currentBuckets = computed<Bucket[]>(() => {
   const { start, end } = resolved.value.current
   const { day: today, hour } = now.value
 
@@ -157,6 +157,33 @@ const buckets = computed<Bucket[]>(() => {
   return result
 })
 
+// The same buckets in the range before, matched by position, for the comparison line.
+// They are whole hours, days or months, clipped to that range like the current ones.
+const buckets = computed<Bucket[]>(() => {
+  const previous = resolved.value.previous
+  if (!previous) return currentBuckets.value
+  const first = new Date(dayToIso(previous.start))
+  return currentBuckets.value.map((bucket, i) => {
+    let list: { amount: number }[]
+    if (granularity.value === 'hour') {
+      list = invoicesOn(previous.start, 23).filter(inv => inv.hour === i)
+    } else if (granularity.value === 'day') {
+      list = previous.start + i <= previous.end ? invoicesOn(previous.start + i) : []
+    } else {
+      const monthStart = Date.UTC(first.getUTCFullYear(), first.getUTCMonth() + i, 1) / (24 * 60 * 60 * 1000)
+      const monthEnd = Date.UTC(first.getUTCFullYear(), first.getUTCMonth() + i + 1, 0) / (24 * 60 * 60 * 1000)
+      list = monthStart <= previous.end ? invoicesIn({ start: Math.max(monthStart, previous.start), end: Math.min(monthEnd, previous.end) }) : []
+    }
+    return { ...bucket, previous: summarize(list).invoiced }
+  })
+})
+
+// The earlier range's name, from the comparison label: "vs previous 30 days" becomes "Previous 30 days".
+const comparedWith = computed(() => {
+  const period = resolved.value.compareLabel?.replace(/^vs (the )?/, '')
+  return period && `${period.charAt(0).toUpperCase()}${period.slice(1)}`
+})
+
 const npr = (value: number) => formatCurrency(value, 'NPR', 0)
 const compactNpr = new Intl.NumberFormat('en-IN', { notation: 'compact', maximumFractionDigits: 1 })
 
@@ -173,8 +200,7 @@ const kpis = computed(() => {
   const before = previous ? totals(invoicesIn(previous, untilHour)) : undefined
   // Under each value: the change, or a note when there is nothing to compare with.
   // A change from zero has no honest percentage, so it says the earlier period had none.
-  const period = resolved.value.compareLabel?.replace(/^vs (the )?/, '') ?? ''
-  const noneBefore = `${period.charAt(0).toUpperCase()}${period.slice(1)}: none`
+  const noneBefore = `${comparedWith.value}: none`
   const since = `Since ${formatDate(dayToIso(EARLIEST))}`
   const compare = (key: 'count' | 'invoiced' | 'average') => {
     if (!before) return { note: since }
@@ -191,9 +217,11 @@ const kpis = computed(() => {
 })
 const percent = new Intl.NumberFormat('en-US', { style: 'percent', maximumFractionDigits: 1, signDisplay: 'exceptZero' })
 
-// Chart: one series, so the card title names it and no legend is needed.
+// Chart: the range, with the range before as a muted line so the trend has something to be read against.
+// The legend names both. All time has no range before, so it shows one line and no legend.
 const x = (_: Bucket, i: number) => i
 const y = (b: Bucket) => b.invoiced
+const yPrevious = (b: Bucket) => b.previous
 // Straight segments: smoothing would suggest values between the points that aren't in the data.
 const curveType = CurveType.Linear
 // A bucket in progress would read as a sudden drop, so the line into it is dashed.
@@ -208,15 +236,18 @@ const xTickValues = computed(() => {
 })
 const xTickFormat = (i: number) => buckets.value[i]?.label ?? ''
 const yTickFormat = (v: number) => `Rs ${compactNpr.format(v)}`
-const tooltip = (b: Bucket) => `<p class="text-xs text-muted">${b.title}</p><p class="font-medium tabular-nums">${npr(b.invoiced)}</p><p class="text-xs text-muted">${pluralize(b.count, 'invoice', 'invoices')}</p>`
+const tooltip = (b: Bucket) => `<p class="text-xs text-muted">${b.title}</p><p class="font-medium tabular-nums">${npr(b.invoiced)}</p><p class="text-xs text-muted">${pluralize(b.count, 'invoice', 'invoices')}</p>${b.previous === undefined ? '' : `<p class="mt-1 text-xs text-muted">${comparedWith.value}: <span class="tabular-nums">${npr(b.previous)}</span></p>`}`
 
 // The same data as a table, for screen readers and anyone who wants exact numbers.
 const showTable = ref(false)
-const tableColumns: TableColumn<Bucket>[] = [
+const tableColumns = computed<TableColumn<Bucket>[]>(() => [
   { accessorKey: 'title', header: () => ({ hour: 'Hour', day: 'Date', month: 'Month' })[granularity.value] },
   { accessorKey: 'count', header: 'Invoices', meta: { class: { th: 'text-right', td: 'text-right tabular-nums' } } },
-  { accessorKey: 'invoiced', header: 'Invoiced', cell: ({ row }) => npr(row.original.invoiced), meta: { class: { th: 'text-right', td: 'text-right tabular-nums' } } }
-]
+  { accessorKey: 'invoiced', header: 'Invoiced', cell: ({ row }) => npr(row.original.invoiced), meta: { class: { th: 'text-right', td: 'text-right tabular-nums' } } },
+  ...(comparedWith.value
+    ? [{ accessorKey: 'previous', header: comparedWith.value, cell: ({ row }) => npr(row.original.previous ?? 0), meta: { class: { th: 'text-right', td: 'text-right tabular-nums' } } } satisfies TableColumn<Bucket>]
+    : [])
+])
 
 // Lists use the real invoices in the store, so they link to pages that exist.
 const { invoices } = useExampleInvoices()
@@ -310,6 +341,19 @@ const recentPayments = computed(() => invoices.value
                 <p class="text-sm text-muted">
                   {{ rangeText }}, by {{ granularity }}. Sample data.
                 </p>
+                <!-- Names the two lines. Hidden from screen readers with the chart, since the table has the same columns. -->
+                <ul
+                  v-if="comparedWith && !showTable"
+                  aria-hidden="true"
+                  class="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted"
+                >
+                  <li class="flex items-center gap-1.5">
+                    <span class="h-0.5 w-4 rounded-full bg-primary" />{{ rangeText }}
+                  </li>
+                  <li class="flex items-center gap-1.5">
+                    <span class="h-0.5 w-4 rounded-full bg-(--ui-text-dimmed)" />{{ comparedWith }}
+                  </li>
+                </ul>
               </div>
               <UButton
                 :icon="showTable ? 'i-lucide-chart-area' : 'i-lucide-table'"
@@ -339,6 +383,14 @@ const recentPayments = computed(() => invoices.value
               class="overview-chart"
               aria-hidden="true"
             >
+              <VisLine
+                v-if="comparedWith"
+                :x="x"
+                :y="yPrevious"
+                color="var(--ui-text-dimmed)"
+                :line-width="1.5"
+                :curve-type="curveType"
+              />
               <VisArea
                 :x="x"
                 :y="y"
