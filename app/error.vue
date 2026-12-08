@@ -75,9 +75,10 @@ const actions = computed<ButtonProps[]>(() => {
 <template>
   <UApp>
     <DefineContent>
+      <!-- In the panel it fills the body. On the site it keeps its own height, the screen below the header. -->
       <UError
         :error="{ statusMessage: title, message }"
-        class="flex-1 min-h-0 py-12"
+        :class="inExamples ? 'flex-1 min-h-0 py-12' : 'py-12 px-4'"
         :ui="{ message: 'max-w-xl', links: 'w-full' }"
       >
         <template
