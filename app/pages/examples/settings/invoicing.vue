@@ -46,6 +46,7 @@ defineShortcuts({
 <template>
   <UForm
     ref="form"
+    novalidate
     :schema="schema"
     :state="state"
     :validate-on="['change', 'input']"
@@ -93,6 +94,7 @@ defineShortcuts({
       >
         <UInputNumber
           v-model="state.nextNumber"
+          aria-required="true"
           :min="1"
           class="w-full sm:w-40"
         />
@@ -108,6 +110,7 @@ defineShortcuts({
       >
         <USelect
           v-model="state.dueDays"
+          required
           :items="dueDayOptions"
           class="w-full sm:w-72"
         />

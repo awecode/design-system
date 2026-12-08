@@ -423,6 +423,7 @@ function print() {
         <template #body>
           <UForm
             id="payment-form"
+            novalidate
             :schema="paymentSchema"
             :state="paymentState"
             class="space-y-4"
@@ -435,6 +436,7 @@ function print() {
             >
               <UInputNumber
                 v-model="paymentState.amount"
+                aria-required="true"
                 :min="0"
                 :step="0.01"
                 :increment="false"
@@ -450,7 +452,10 @@ function print() {
                 name="date"
                 required
               >
-                <DatePicker v-model="paymentState.date" />
+                <DatePicker
+                  v-model="paymentState.date"
+                  required
+                />
               </UFormField>
               <UFormField
                 label="Payment method"
@@ -459,6 +464,7 @@ function print() {
               >
                 <USelect
                   v-model="paymentState.method"
+                  required
                   :items="[...receiptMethods]"
                   class="w-full"
                 />
@@ -501,6 +507,7 @@ function print() {
           <UForm
             v-else
             id="void-form"
+            novalidate
             :schema="voidSchema"
             :state="voidState"
             @submit="voidInvoice"
@@ -512,6 +519,7 @@ function print() {
             >
               <UTextarea
                 v-model="voidState.reason"
+                aria-required="true"
                 :rows="2"
                 autoresize
                 autofocus

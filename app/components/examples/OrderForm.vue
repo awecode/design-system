@@ -136,6 +136,7 @@ const statusItems = orderStatuses.map(s => ({ label: s, value: s, icon: orderSta
       </h1>
       <UForm
         ref="form"
+        novalidate
         :schema="schema"
         :state="state"
         :validate-on="['change', 'input']"
@@ -151,6 +152,7 @@ const statusItems = orderStatuses.map(s => ({ label: s, value: s, icon: orderSta
         >
           <UInput
             v-model="state.customer"
+            aria-required="true"
             autofocus
             autocomplete="off"
             class="w-full"
@@ -163,6 +165,7 @@ const statusItems = orderStatuses.map(s => ({ label: s, value: s, icon: orderSta
         >
           <UInput
             v-model="state.email"
+            aria-required="true"
             type="email"
             autocomplete="off"
             class="w-full"
@@ -176,6 +179,7 @@ const statusItems = orderStatuses.map(s => ({ label: s, value: s, icon: orderSta
         >
           <UInputNumber
             v-model="state.total"
+            aria-required="true"
             :min="0"
             :step="0.01"
             :increment="false"
@@ -194,6 +198,7 @@ const statusItems = orderStatuses.map(s => ({ label: s, value: s, icon: orderSta
           >
             <USelect
               v-model="state.status"
+              required
               :items="statusItems"
               :icon="state.status ? orderStatusMeta[state.status].icon : undefined"
               class="w-full"
@@ -206,6 +211,7 @@ const statusItems = orderStatuses.map(s => ({ label: s, value: s, icon: orderSta
           >
             <USelect
               v-model="state.paymentStatus"
+              required
               :items="[...paymentStatuses]"
               class="w-full"
             />
@@ -219,6 +225,7 @@ const statusItems = orderStatuses.map(s => ({ label: s, value: s, icon: orderSta
         >
           <URadioGroup
             v-model="state.paymentMethod"
+            required
             :items="[...paymentMethods]"
             orientation="horizontal"
           />

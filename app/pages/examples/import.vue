@@ -253,6 +253,7 @@ function preview(field: ProductField, value: string) {
               >
                 <div class="w-full sm:w-72">
                   <USelect
+                    :required="field.required"
                     :model-value="mapping[field.key] ?? -1"
                     :items="columnItems"
                     class="w-full"

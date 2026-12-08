@@ -250,6 +250,7 @@ defineShortcuts({
       <!-- Wider than other forms (max-w-3xl): the line items table needs the room. -->
       <UForm
         ref="form"
+        novalidate
         :schema="schema"
         :state="state"
         :validate-on="['change', 'input']"
@@ -298,6 +299,7 @@ defineShortcuts({
               <USelectMenu
                 v-model="state.party"
                 v-model:open="partyMenuOpen"
+                aria-required="true"
                 :items="parties"
                 value-key="value"
                 placeholder="Select a party"
@@ -321,7 +323,10 @@ defineShortcuts({
             name="date"
             required
           >
-            <DatePicker v-model="state.date" />
+            <DatePicker
+              v-model="state.date"
+              required
+            />
           </UFormField>
           <UFormField
             label="Payment method"
@@ -330,6 +335,7 @@ defineShortcuts({
           >
             <USelect
               v-model="state.paymentMethod"
+              required
               :items="[...invoicePaymentMethods]"
               class="w-full"
             />
@@ -400,6 +406,7 @@ defineShortcuts({
                           :items="invoiceProducts"
                           value-key="value"
                           placeholder="Select an item"
+                          aria-required="true"
                           :aria-label="`Item ${index + 1}`"
                           class="w-full"
                           @update:model-value="value => onItemChange(row, value as string)"
@@ -414,6 +421,7 @@ defineShortcuts({
                             :min="0"
                             :increment="false"
                             :decrement="false"
+                            aria-required="true"
                             :aria-label="row.unit ? `Quantity for item ${index + 1} in ${row.unit}` : `Quantity for item ${index + 1}`"
                             class="w-full"
                           />
@@ -445,6 +453,7 @@ defineShortcuts({
                           :increment="false"
                           :decrement="false"
                           :format-options="{ minimumFractionDigits: 2, maximumFractionDigits: 2 }"
+                          aria-required="true"
                           :aria-label="`Rate for item ${index + 1}`"
                           class="w-full"
                         />
@@ -470,6 +479,7 @@ defineShortcuts({
                       <USelect
                         v-model="row.tax"
                         :items="[...rowTaxes]"
+                        required
                         :aria-label="`Tax for item ${index + 1}`"
                         class="w-full"
                       />
@@ -661,6 +671,7 @@ defineShortcuts({
           <!-- Autofill is off: these are another business's details, so the browser shouldn't offer the user's own. -->
           <UForm
             id="new-party-form"
+            novalidate
             :schema="partySchema"
             :state="partyState"
             class="space-y-4"
@@ -673,6 +684,7 @@ defineShortcuts({
             >
               <UInput
                 v-model="partyState.name"
+                aria-required="true"
                 autofocus
                 autocomplete="off"
                 class="w-full"

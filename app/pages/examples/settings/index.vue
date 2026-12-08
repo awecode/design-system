@@ -55,6 +55,7 @@ defineShortcuts({
 <template>
   <UForm
     ref="form"
+    novalidate
     :schema="schema"
     :state="state"
     :validate-on="['change', 'input']"
@@ -87,6 +88,7 @@ defineShortcuts({
       >
         <UInput
           v-model="state.name"
+          aria-required="true"
           autocomplete="organization"
           class="w-full sm:w-72"
         />
@@ -190,6 +192,7 @@ defineShortcuts({
       >
         <USelect
           v-model="state.fiscalYearStart"
+          required
           :items="fiscalYearStarts"
           class="w-full sm:w-72"
         />

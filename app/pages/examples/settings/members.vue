@@ -196,6 +196,7 @@ async function sendInvite(event: FormSubmitEvent<InviteSchema>) {
       <template #body>
         <UForm
           id="invite-form"
+          novalidate
           :schema="inviteSchema"
           :state="invite"
           class="space-y-4"
@@ -208,6 +209,7 @@ async function sendInvite(event: FormSubmitEvent<InviteSchema>) {
           >
             <UInput
               v-model="invite.email"
+              aria-required="true"
               type="email"
               autocomplete="off"
               autofocus
@@ -221,6 +223,7 @@ async function sendInvite(event: FormSubmitEvent<InviteSchema>) {
           >
             <USelect
               v-model="invite.role"
+              required
               :items="roleItems"
               class="w-full"
             />
