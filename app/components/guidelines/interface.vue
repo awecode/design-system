@@ -189,7 +189,7 @@ const handleSignUp = () => {
             Modals vs. slideovers
           </h4>
           <p class="text-sm text-muted mb-4">
-            Use a modal for a quick confirmation or a simple input, such as renaming something. Use a slideover for a longer task tied to the page, such as viewing or editing one record, when keeping the list in view helps people keep their place. Both block the page behind them, so the task must make sense on its own. Use a page for a long or multi-step task. Never open a dialog from inside a dialog, and open dialogs only in response to something the person did.
+            Use a modal for a quick confirmation or a simple input, such as renaming something. Use a slideover for a longer task tied to the page, such as viewing or editing one record, when keeping the list in view helps people keep their place. Both block the page behind them, so the task must make sense on its own. Use a page for a long or multi-step task. In a multi-step task, going back keeps everything entered. If a change to an earlier step would throw away later work, ask first. Never open a dialog from inside a dialog, and open dialogs only in response to something the person did.
           </p>
           <div class="flex flex-wrap gap-2">
             <UModal

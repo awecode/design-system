@@ -66,6 +66,41 @@ const rows = ref<ProductRow[]>([])
 const editable = ref(new Set<string>())
 const errors = computed(() => validateRows(rows.value))
 
+// Going back keeps the fixes made on Review. Only a change to the column matching reads the
+// rows again from the file, and that asks first when it would throw fixes away.
+let reviewedMapping = ''
+let builtRows = ''
+const discardOpen = ref(false)
+// Continue stays enabled: a click with required fields unmatched shows their errors instead.
+const matchTried = ref(false)
+
+function continueToReview() {
+  if (missingFields.value.length) {
+    matchTried.value = true
+    const first = productFields.find(f => f.required && (mapping[f.key] ?? -1) < 0)!
+    document.getElementById(`match-${first.key}`)?.focus()
+    return
+  }
+  if (!rows.value.length) return startReview()
+  if (JSON.stringify(mapping) === reviewedMapping) {
+    step.value = 2
+    return
+  }
+  if (JSON.stringify(rows.value) !== builtRows) discardOpen.value = true
+  else startReview()
+}
+
+function keepFixes() {
+  Object.assign(mapping, JSON.parse(reviewedMapping))
+  discardOpen.value = false
+  step.value = 2
+}
+
+function discardFixes() {
+  discardOpen.value = false
+  startReview()
+}
+
 function startReview() {
   rows.value = dataRows.value.map((row, index) => {
     const values = Object.fromEntries(productFields.map(f => [f.key, (mapping[f.key] ?? -1) < 0 ? '' : (row[mapping[f.key]!] ?? '').trim()]))
@@ -74,6 +109,8 @@ function startReview() {
   editable.value = new Set([...validateRows(rows.value)].flatMap(([line, rowErrors]) => Object.keys(rowErrors).map(key => `${line}:${key}`)))
   errorLines.value = new Set(errors.value.keys())
   view.value = errors.value.size ? 'errors' : 'all'
+  reviewedMapping = JSON.stringify(mapping)
+  builtRows = JSON.stringify(rows.value)
   step.value = 2
 }
 
@@ -124,6 +161,7 @@ function startOver() {
   fileName.value = ''
   rows.value = []
   skipped.value = []
+  matchTried.value = false
   step.value = 0
 }
 
@@ -248,11 +286,13 @@ function preview(field: ProductField, value: string) {
                 :description="field.help"
                 :required="field.required"
                 :hint="field.required ? undefined : 'Optional'"
+                :error="matchTried && field.required && (mapping[field.key] ?? -1) < 0 ? `Choose the column for ${field.label}` : false"
                 :ui="{ labelWrapper: 'justify-start gap-2' }"
                 class="flex max-sm:flex-col justify-between items-start gap-4"
               >
                 <div class="w-full sm:w-72">
                   <USelect
+                    :id="`match-${field.key}`"
                     :required="field.required"
                     :model-value="mapping[field.key] ?? -1"
                     :items="columnItems"
@@ -283,8 +323,7 @@ function preview(field: ProductField, value: string) {
             <UButton
               label="Continue"
               trailing-icon="i-lucide-arrow-right"
-              :disabled="missingFields.length > 0"
-              @click="startReview"
+              @click="continueToReview"
             />
             <UButton
               label="Choose another file"
@@ -292,12 +331,6 @@ function preview(field: ProductField, value: string) {
               variant="ghost"
               @click="startOver"
             />
-            <p
-              v-if="missingFields.length"
-              class="text-sm text-muted"
-            >
-              Choose a column for {{ missingFields.join(', ') }}.
-            </p>
           </div>
         </section>
 
@@ -430,6 +463,28 @@ function preview(field: ProductField, value: string) {
           />
         </section>
       </div>
+
+      <UModal
+        v-model:open="discardOpen"
+        title="Discard your fixes?"
+        :description="`Changing the column matching reads the rows again from ${fileName}, so the cells you fixed go back to the file's values. Keep fixes puts the matching back as it was.`"
+      >
+        <template #footer>
+          <div class="flex justify-end gap-2 w-full">
+            <UButton
+              label="Keep fixes"
+              color="neutral"
+              variant="ghost"
+              @click="keepFixes"
+            />
+            <UButton
+              label="Discard fixes"
+              color="error"
+              @click="discardFixes"
+            />
+          </div>
+        </template>
+      </UModal>
 
       <ExamplesUnsavedChangesModal
         :dirty="inProgress"
