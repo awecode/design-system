@@ -519,7 +519,7 @@ function print() {
         <template #footer>
           <div class="flex justify-end gap-2 w-full">
             <UButton
-              label="Cancel"
+              label="Keep invoice"
               color="neutral"
               variant="ghost"
               @click="voidOpen = false"
