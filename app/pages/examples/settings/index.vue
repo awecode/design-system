@@ -171,7 +171,7 @@ defineShortcuts({
         <UInput
           v-model="state.pan"
           inputmode="numeric"
-          class="w-full sm:w-72 tabular-nums"
+          class="w-full sm:w-40 tabular-nums"
         />
       </UFormField>
       <USeparator />

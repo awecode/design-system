@@ -91,7 +91,7 @@ defineShortcuts({
         <UInputNumber
           v-model="state.nextNumber"
           :min="1"
-          class="w-full sm:w-72"
+          class="w-full sm:w-40"
         />
       </UFormField>
       <USeparator />

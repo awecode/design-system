@@ -46,7 +46,7 @@ export function useExampleSettings() {
 
   const invoicing = useState('example-settings-invoicing', () => ({
     prefix: 'INV-',
-    nextNumber: 13,
+    nextNumber: 26,
     dueDays: 30,
     terms: 'Goods once sold are not returnable. Please pay within the due date.'
   }))

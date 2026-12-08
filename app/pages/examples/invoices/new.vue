@@ -112,7 +112,8 @@ const partySchema = z.object({
   address: z.string().optional(),
   contact: z.string().optional(),
   email: z.union([z.email('Enter an email address like name@example.com'), z.literal('')]).optional(),
-  taxId: z.string().regex(/^\d{9}$/, 'PAN is 9 digits').or(z.literal('')).optional()
+  // Spaces and dashes are removed before the check, as on the settings page.
+  taxId: z.string().transform(value => value.replace(/[\s-]/g, '')).pipe(z.string().regex(/^\d{9}$/, 'PAN is 9 digits').or(z.literal(''))).optional()
 })
 type PartySchema = z.output<typeof partySchema>
 
@@ -657,6 +658,7 @@ defineShortcuts({
         title="New party"
       >
         <template #body>
+          <!-- Autofill is off: these are another business's details, so the browser shouldn't offer the user's own. -->
           <UForm
             id="new-party-form"
             :schema="partySchema"
@@ -672,6 +674,7 @@ defineShortcuts({
               <UInput
                 v-model="partyState.name"
                 autofocus
+                autocomplete="off"
                 class="w-full"
               />
             </UFormField>
@@ -682,6 +685,7 @@ defineShortcuts({
             >
               <UInput
                 v-model="partyState.address"
+                autocomplete="off"
                 class="w-full"
               />
             </UFormField>
@@ -694,6 +698,7 @@ defineShortcuts({
                 <UInput
                   v-model="partyState.contact"
                   type="tel"
+                  autocomplete="off"
                   class="w-full"
                 />
               </UFormField>
@@ -705,6 +710,7 @@ defineShortcuts({
                 <UInput
                   v-model="partyState.email"
                   type="email"
+                  autocomplete="off"
                   class="w-full"
                 />
               </UFormField>
@@ -718,7 +724,8 @@ defineShortcuts({
               <UInput
                 v-model="partyState.taxId"
                 inputmode="numeric"
-                class="w-full"
+                autocomplete="off"
+                class="w-full sm:w-40 tabular-nums"
               />
             </UFormField>
           </UForm>
