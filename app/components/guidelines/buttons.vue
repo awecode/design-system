@@ -29,7 +29,7 @@ const saveOptions = [
           Primary vs. secondary actions
         </h4>
         <p class="text-sm text-muted mb-4 flex-grow">
-          Establish a clear visual hierarchy by restricting interfaces to a single primary action per view or form. Use the <code class="bg-muted/20 px-1 py-0.5 rounded font-mono text-xs">solid</code> primary variant to draw focus to the main objective, and relegate all alternative actions to <code class="bg-muted/20 px-1 py-0.5 rounded font-mono text-xs">outline</code> or <code class="bg-muted/20 px-1 py-0.5 rounded font-mono text-xs">soft</code> secondary variants.
+          Establish a clear visual hierarchy by restricting interfaces to a single primary action per view or form. Use the <code class="bg-muted/20 px-1 py-0.5 rounded font-mono text-xs">solid</code> primary variant to draw focus to the main objective, and use <code class="bg-muted/20 px-1 py-0.5 rounded font-mono text-xs">outline</code> or <code class="bg-muted/20 px-1 py-0.5 rounded font-mono text-xs">soft</code> secondary variants for all other actions.
         </p>
         <div class="border-t border-default pt-4 flex gap-3">
           <UButton
@@ -55,7 +55,7 @@ const saveOptions = [
           The ghost variant
         </h4>
         <p class="text-sm text-muted mb-4 flex-grow">
-          Utilize the <code class="bg-muted/20 px-1 py-0.5 rounded font-mono text-xs">ghost</code> variant for actions of low importance, such as "Cancel", "Back", or "Skip". This reduces visual clutter while ensuring the action remains accessible without competing with primary or secondary objectives.
+          Use the <code class="bg-muted/20 px-1 py-0.5 rounded font-mono text-xs">ghost</code> variant for actions of low importance, such as "Cancel", "Back", or "Skip". This reduces visual clutter while ensuring the action remains accessible without competing with primary or secondary objectives.
         </p>
         <div class="border-t border-default pt-4 flex items-center gap-3">
           <UButton
@@ -81,7 +81,7 @@ const saveOptions = [
           Split buttons & dropdowns
         </h4>
         <p class="text-sm text-muted mb-4 flex-grow">
-          Use split buttons when you have more than two related tasks. They keep the primary action instantly accessible, while grouping alternatives in a dropdown. The main button triggers the default action (e.g., “Save”), and the chevron opens less common options.
+          Use split buttons when you have more than two related tasks. They keep the primary action instantly accessible, while grouping alternatives in a dropdown. The main button triggers the default action (such as “Save”), and the chevron opens less common options.
         </p>
         <div class="border-t border-default pt-4 flex gap-3">
           <UFieldGroup>

@@ -152,7 +152,7 @@ function copyToClipboard(text: string, id: string) {
           Typography
         </h3>
         <div class="text-sm text-muted space-y-3">
-          <p>Our typographic scale is designed for readability and clear hierarchy, utilizing three primary font families:</p>
+          <p>Our typographic scale is designed for readability and clear hierarchy, using three primary font families:</p>
           <ul class="list-disc list-inside space-y-1">
             <li>
               <strong>UI, content & app headings: </strong>

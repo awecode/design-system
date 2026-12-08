@@ -18,7 +18,7 @@
           Date & time formats
         </h3>
         <p class="text-sm text-muted">
-          Always display absolute dates using the <code class="bg-muted/20 px-1 py-0.5 rounded">MMM D, YYYY</code> format (e.g., Oct 5, 2024, with no leading zero) instead of numeric structures like <code class="bg-muted/20 px-1 py-0.5 rounded">MM/DD/YYYY</code> to prevent regional confusion. Relative timestamps (e.g., "2 hours ago") can be mixed alongside this standard for recent events. Forms can use the ISO format (<code class="bg-muted/20 px-1 py-0.5 rounded">YYYY-MM-DD</code>) for easier typing.
+          Always display absolute dates using the <code class="bg-muted/20 px-1 py-0.5 rounded">MMM D, YYYY</code> format (for example, Oct 5, 2024, with no leading zero) instead of numeric structures like <code class="bg-muted/20 px-1 py-0.5 rounded">MM/DD/YYYY</code> to prevent regional confusion. Relative timestamps, such as "2 hours ago", can be mixed alongside this standard for recent events. Forms can use the ISO format (<code class="bg-muted/20 px-1 py-0.5 rounded">YYYY-MM-DD</code>) for easier typing.
         </p>
         <p class="text-sm text-muted mt-2">
           Write ranges with "to" in text: "Nov 5 to Dec 4, 2026", "Showing 1 to 20 of 24". Use a dash only in tight labels, such as a filter button or chip.
@@ -39,7 +39,7 @@
           Currency formatting
         </h3>
         <p class="text-sm text-muted">
-          Standardize currency displays with the symbol immediately preceding the amount and comma separators for thousands. Include exactly two decimal places for exact financial values (e.g., <code class="bg-muted/20 px-1 py-0.5 rounded">$1,000.00</code>), and drop the decimals only in high-level, whole-number summaries (e.g., <code class="bg-muted/20 px-1 py-0.5 rounded">$1,000</code>). NPR and INR may use lakh and crore grouping, as in <code class="bg-muted/20 px-1 py-0.5 rounded">Rs 1,23,456.00</code>.
+          Standardize currency displays with the symbol immediately preceding the amount and comma separators for thousands. Include exactly two decimal places for exact financial values (for example, <code class="bg-muted/20 px-1 py-0.5 rounded">$1,000.00</code>), and drop the decimals only in high-level, whole-number summaries (for example, <code class="bg-muted/20 px-1 py-0.5 rounded">$1,000</code>). NPR and INR may use lakh and crore grouping, as in <code class="bg-muted/20 px-1 py-0.5 rounded">Rs 1,23,456.00</code>.
         </p>
       </UCard>
 
@@ -52,7 +52,7 @@
           Capitalization and punctuation
         </h3>
         <p class="text-sm text-muted">
-          Strictly utilize <strong>Sentence case</strong> for modern, conversational interfaces. Apply this to all buttons, menus, form labels, and headings (e.g., "Create new project"). Reserve Title Case for proper nouns, brand names, and the page title.
+          Use <strong>Sentence case</strong> for modern, conversational interfaces. Apply this to all buttons, menus, form labels, and headings, such as "Create new project". Reserve Title Case for proper nouns, brand names, and the page title.
         </p>
         <p class="text-sm text-muted mt-2">
           Use the ellipsis character (…), not three dots, as in "Saving…" or "Search…".
@@ -78,6 +78,7 @@
         </h3>
         <ul class="text-sm text-muted space-y-2 list-disc pl-5">
           <li>Use plain words and short sentences. Use positive contractions, such as "it's" and "you're", but write negatives in full, such as "cannot" and "do not". They are easier to read for people whose first language is not English. No exclamation marks.</li>
+          <li>Write "for example" or "such as", not "e.g.". Screen readers may read "e.g." as a word, and not everyone knows what it means.</li>
           <li>Use the same word for the same thing everywhere.</li>
           <li>Use American English spelling, such as "canceled", not "cancelled".</li>
         </ul>
