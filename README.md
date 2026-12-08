@@ -1,6 +1,6 @@
 # Awecode design system
 
-Guidelines, configuration and example pages for back-office apps built with [Nuxt UI](https://ui.nuxt.com).
+Guidelines, configuration and example pages for back-office apps.
 
 - [Guidelines](https://awecode.com/design-system/guidelines): color, typography, layout, writing, interaction, components, feedback and accessibility.
 - [Examples](https://awecode.com/design-system/examples): working pages, such as a data table, forms, an invoice, settings and an import wizard. Three color themes can be tried there.
