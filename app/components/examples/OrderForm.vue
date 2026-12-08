@@ -173,7 +173,7 @@ const statusItems = orderStatuses.map(s => ({ label: s, value: s, icon: orderSta
         </UFormField>
 
         <UFormField
-          label="Total"
+          label="Total ($)"
           name="total"
           required
         >
@@ -185,7 +185,6 @@ const statusItems = orderStatuses.map(s => ({ label: s, value: s, icon: orderSta
             :increment="false"
             :decrement="false"
             :format-options="{ style: 'currency', currency: 'USD' }"
-            placeholder="$0.00"
             class="w-full"
           />
         </UFormField>
