@@ -5,7 +5,7 @@
         Awecode Design System
       </h1>
       <p class="mt-4 text-xl text-muted max-w-3xl mx-auto">
-        The single source of truth for building consistent, beautiful digital experiences at Awecode.
+        Human interface guidelines, patterns and working examples for building Awecode apps, plus the configuration and agent skills to apply them.
       </p>
       <div class="mt-8 flex flex-wrap justify-center gap-4">
         <UButton

@@ -18,7 +18,7 @@ useHead({
 })
 
 // The home page's title and description, and the fallback for any page without its own.
-const description = 'The official design system documentation for Awecode. Guidelines, components, and resources for building consistent, beautiful digital experiences.'
+const description = 'Human interface guidelines, patterns and working examples for building Awecode apps, plus the configuration and agent skills to apply them.'
 useSeoMeta({
   description,
   ogTitle: siteName,
