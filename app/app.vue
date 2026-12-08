@@ -25,7 +25,9 @@ defineShortcuts({ meta_z: () => undo() })
 </script>
 
 <template>
-  <UApp :toaster="{ position: 'top-right' }">
+  <!-- Toasts sit at the bottom right, away from the page header's buttons. A bar that floats at the
+       bottom of the page (data-floating-bar) lifts them above it, so neither covers the other. -->
+  <UApp :toaster="{ ui: { viewport: '[body:has([data-floating-bar])_&]:bottom-18' } }">
     <!-- Tells screen reader users the new page title after each client-side navigation. -->
     <NuxtRouteAnnouncer />
     <NuxtLayout>

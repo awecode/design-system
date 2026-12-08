@@ -601,7 +601,7 @@ const handleSignUp = () => {
             /> Alerts & notifications
           </h4>
           <p class="text-sm text-muted mb-3">
-            Use top-right <strong>toasts</strong> for short feedback on an action. Use inline <strong>alerts</strong> (the <code>outline</code> variant) for persistent, page-level issues or warnings that require user resolution.
+            Use bottom-right <strong>toasts</strong> for short feedback on an action. They stay clear of the page header's buttons, and sit above a bar that floats at the bottom, such as bulk actions. Use inline <strong>alerts</strong> (the <code>outline</code> variant) for persistent, page-level issues or warnings that require user resolution.
           </p>
           <ul class="text-sm text-muted space-y-2 list-disc pl-5 mb-4">
             <li><strong>Three kinds of toast.</strong> A plain confirmation closes after 5 seconds. A confirmation with Undo stays until it is dismissed, and <kbd class="font-mono text-xs">⌘Z</kbd> runs the latest Undo from anywhere outside a text field. A failure stays, offers Retry, and is used only when nothing on the page can show the error.</li>

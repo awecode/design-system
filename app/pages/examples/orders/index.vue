@@ -760,6 +760,7 @@ defineShortcuts({
         <div
           role="group"
           aria-label="Bulk actions"
+          data-floating-bar
           class="pointer-events-auto flex flex-wrap items-center justify-center gap-0.5 sm:gap-1 rounded-md border border-default bg-default p-1 shadow-lg"
         >
           <span class="ps-2 text-sm text-highlighted tabular-nums whitespace-nowrap">{{ selectedIds.length }} selected</span>
