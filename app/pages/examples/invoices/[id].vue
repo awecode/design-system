@@ -107,18 +107,32 @@ function print() {
         <template #title>
           <UBreadcrumb :items="[{ label: 'Invoices', to: '/examples/invoices' }, { label: id }]" />
         </template>
+        <!-- Status right after the title, and the one main action on the right, so both show on arrival.
+             Phones have no room beside the breadcrumb, so the status opens the page body there instead. -->
+        <template #trailing>
+          <UBadge
+            v-if="invoice"
+            :label="amounts.state"
+            :color="invoiceStateColors[amounts.state]"
+            variant="subtle"
+            class="max-sm:hidden"
+          />
+        </template>
         <template #right>
           <UTooltip
             text="Print"
             :kbds="['meta', 'p']"
           >
+            <!-- Small screens: icon only -->
             <UButton
               icon="i-lucide-printer"
-              label="Print"
+              aria-label="Print"
               color="neutral"
               variant="outline"
               @click="print"
-            />
+            >
+              <span class="hidden md:inline">Print</span>
+            </UButton>
           </UTooltip>
           <UDropdownMenu
             :items="moreActions"
@@ -131,6 +145,22 @@ function print() {
               variant="ghost"
             />
           </UDropdownMenu>
+          <UButton
+            v-if="invoice?.status === 'Draft'"
+            icon="i-lucide-send"
+            aria-label="Issue invoice"
+            @click="issue"
+          >
+            <span class="hidden md:inline">Issue invoice</span>
+          </UButton>
+          <UButton
+            v-else-if="invoice?.status === 'Issued' && amounts.due > 0"
+            icon="i-lucide-banknote"
+            aria-label="Record payment"
+            @click="openPayment"
+          >
+            <span class="hidden md:inline">Record payment</span>
+          </UButton>
         </template>
       </UDashboardNavbar>
     </template>
@@ -144,6 +174,12 @@ function print() {
         <h1 class="sr-only">
           Invoice {{ id }}
         </h1>
+        <UBadge
+          :label="amounts.state"
+          :color="invoiceStateColors[amounts.state]"
+          variant="subtle"
+          class="sm:hidden justify-self-start"
+        />
         <!-- The document: what the customer receives and what Print outputs. -->
         <article
           data-print-area
@@ -346,15 +382,10 @@ function print() {
         </article>
 
         <aside
-          aria-label="Invoice status and payments"
+          aria-label="Payment summary"
           class="space-y-6"
         >
           <div class="space-y-3">
-            <UBadge
-              :label="amounts.state"
-              :color="invoiceStateColors[amounts.state]"
-              variant="subtle"
-            />
             <dl class="grid grid-cols-2 gap-y-1.5 text-sm tabular-nums">
               <dt class="text-muted">
                 Total
@@ -375,20 +406,6 @@ function print() {
                 {{ invoice.status === 'Void' ? npr(0) : npr(amounts.due) }}
               </dd>
             </dl>
-            <UButton
-              v-if="invoice.status === 'Draft'"
-              label="Issue invoice"
-              icon="i-lucide-send"
-              block
-              @click="issue"
-            />
-            <UButton
-              v-else-if="invoice.status === 'Issued' && amounts.due > 0"
-              label="Record payment"
-              icon="i-lucide-banknote"
-              block
-              @click="openPayment"
-            />
           </div>
 
           <template v-if="invoice.payments.length">

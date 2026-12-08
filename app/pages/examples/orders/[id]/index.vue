@@ -129,7 +129,20 @@ defineShortcuts({ meta_backspace: deleteOrder })
         <template #title>
           <UBreadcrumb :items="[{ label: 'Orders', to: listContext.path }, { label: id }]" />
         </template>
+        <!-- Status right after the title, so it shows on arrival. Phones have no room beside the
+             breadcrumb, so the status opens the page body there instead. -->
+        <template #trailing>
+          <UBadge
+            v-if="order"
+            :label="order.status"
+            :icon="orderStatusMeta[order.status].icon"
+            :color="orderStatusMeta[order.status].color"
+            variant="outline"
+            class="max-sm:hidden"
+          />
+        </template>
         <template #right>
+          <!-- Phones hide previous and next, so the breadcrumb has room. The list is one tap away. -->
           <UTooltip
             text="Previous order"
             :kbds="singleKeys.kbds(['K'])"
@@ -139,6 +152,7 @@ defineShortcuts({ meta_backspace: deleteOrder })
               aria-label="Previous order"
               color="neutral"
               variant="ghost"
+              class="max-sm:hidden"
               :to="previous ? `/examples/orders/${previous.id}` : undefined"
               :disabled="!previous"
             />
@@ -152,6 +166,7 @@ defineShortcuts({ meta_backspace: deleteOrder })
               aria-label="Next order"
               color="neutral"
               variant="ghost"
+              class="max-sm:hidden"
               :to="next ? `/examples/orders/${next.id}` : undefined"
               :disabled="!next"
             />
@@ -160,13 +175,16 @@ defineShortcuts({ meta_backspace: deleteOrder })
             text="Edit order"
             :kbds="singleKeys.kbds(['E'])"
           >
+            <!-- Small screens: icon only -->
             <UButton
               :to="`/examples/orders/${id}/edit`"
               icon="i-lucide-pencil"
-              label="Edit"
+              aria-label="Edit order"
               color="neutral"
               variant="outline"
-            />
+            >
+              <span class="hidden md:inline">Edit</span>
+            </UButton>
           </UTooltip>
           <UDropdownMenu
             :items="moreActions"
@@ -194,6 +212,13 @@ defineShortcuts({ meta_backspace: deleteOrder })
             <h1 class="sr-only">
               Order {{ order.id }}
             </h1>
+            <UBadge
+              :label="order.status"
+              :icon="orderStatusMeta[order.status].icon"
+              :color="orderStatusMeta[order.status].color"
+              variant="outline"
+              class="sm:hidden mb-2"
+            />
             <p class="text-sm text-muted">
               Placed by {{ order.customer }} on {{ formatDate(order.date) }}
             </p>
