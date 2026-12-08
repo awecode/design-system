@@ -83,7 +83,8 @@ function voidInvoice(event: FormSubmitEvent<z.output<typeof voidSchema>>) {
 }
 
 const moreActions = computed<DropdownMenuItem[][]>(() => [
-  [{ label: 'Duplicate', icon: 'i-lucide-copy', to: `/examples/invoices/new?from=${id}` }],
+  // Phones have no room for the Print button in the top bar, so it is here instead.
+  [{ label: 'Print', icon: 'i-lucide-printer', kbds: ['meta', 'p'], class: 'sm:hidden', onSelect: print }, { label: 'Duplicate', icon: 'i-lucide-copy', to: `/examples/invoices/new?from=${id}` }],
   ...(invoice.value?.status === 'Issued' ? [[{ label: 'Void invoice', icon: 'i-lucide-ban', color: 'error' as const, onSelect: openVoid }]] : [])
 ])
 
@@ -108,14 +109,15 @@ function print() {
           <UBreadcrumb :items="[{ label: 'Invoices', to: '/examples/invoices' }, { label: id }]" />
         </template>
         <!-- Status right after the title, and the one main action on the right, so both show on arrival.
-             Phones have no room beside the breadcrumb, so the status opens the page body there instead. -->
+             Phones keep only the status and the "…" menu here: Print moves into the menu, and the main
+             action is in the payment summary, which comes first there. -->
         <template #trailing>
           <UBadge
             v-if="invoice"
             :label="amounts.state"
             :color="invoiceStateColors[amounts.state]"
             variant="subtle"
-            class="max-sm:hidden"
+            class="ms-1.5"
           />
         </template>
         <template #right>
@@ -123,12 +125,13 @@ function print() {
             text="Print"
             :kbds="['meta', 'p']"
           >
-            <!-- Small screens: icon only -->
+            <!-- Tablets: icon only. Phones: in the "…" menu. -->
             <UButton
               icon="i-lucide-printer"
               aria-label="Print"
               color="neutral"
               variant="outline"
+              class="max-sm:hidden"
               @click="print"
             >
               <span class="hidden md:inline">Print</span>
@@ -149,6 +152,7 @@ function print() {
             v-if="invoice?.status === 'Draft'"
             icon="i-lucide-send"
             aria-label="Issue invoice"
+            class="max-sm:hidden"
             @click="issue"
           >
             <span class="hidden md:inline">Issue invoice</span>
@@ -157,6 +161,7 @@ function print() {
             v-else-if="invoice?.status === 'Issued' && amounts.due > 0"
             icon="i-lucide-banknote"
             aria-label="Record payment"
+            class="max-sm:hidden"
             @click="openPayment"
           >
             <span class="hidden md:inline">Record payment</span>
@@ -174,12 +179,6 @@ function print() {
         <h1 class="sr-only">
           Invoice {{ id }}
         </h1>
-        <UBadge
-          :label="amounts.state"
-          :color="invoiceStateColors[amounts.state]"
-          variant="subtle"
-          class="sm:hidden justify-self-start"
-        />
         <!-- The document: what the customer receives and what Print outputs. -->
         <article
           data-print-area
@@ -381,9 +380,10 @@ function print() {
           </p>
         </article>
 
+        <!-- Phones show the summary first, so the balance and the next step are in view on arrival. -->
         <aside
           aria-label="Payment summary"
-          class="space-y-6"
+          class="space-y-6 max-sm:order-first"
         >
           <div class="space-y-3">
             <dl class="grid grid-cols-2 gap-y-1.5 text-sm tabular-nums">
@@ -406,6 +406,21 @@ function print() {
                 {{ invoice.status === 'Void' ? npr(0) : npr(amounts.due) }}
               </dd>
             </dl>
+            <!-- Also in the top bar: here it sits next to the balance it pays. -->
+            <UButton
+              v-if="invoice.status === 'Draft'"
+              label="Issue invoice"
+              icon="i-lucide-send"
+              block
+              @click="issue"
+            />
+            <UButton
+              v-else-if="invoice.status === 'Issued' && amounts.due > 0"
+              label="Record payment"
+              icon="i-lucide-banknote"
+              block
+              @click="openPayment"
+            />
           </div>
 
           <template v-if="invoice.payments.length">

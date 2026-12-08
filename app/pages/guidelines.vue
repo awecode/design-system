@@ -23,7 +23,7 @@
       </h2>
 
       <p class="text-sm text-muted max-w-4xl mb-4">
-        These guidelines are base recommendations for consistency and predictability. You can use custom styling for application-specific requirements.
+        These guidelines are base recommendations for consistency and predictability. You can use custom styling for application-specific requirements. If something fits logically in a place and helps people there, put it there, even if no guideline here asks for it.
       </p>
 
       <div class="space-y-12">
