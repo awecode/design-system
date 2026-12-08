@@ -570,6 +570,7 @@ const handleSignUp = () => {
           </h4>
           <ul class="text-sm text-muted space-y-2 list-disc pl-5">
             <li>Do not limit length with <code class="bg-muted/20 px-1 py-0.5 rounded font-mono text-xs">maxlength</code>. It silently cuts off pasted text, so a wrong value is saved without a warning. Check the length on submit and say what is expected, such as "PAN is 9 digits".</li>
+            <li>For long text with a limit, show a count only from 75% of the limit: "125 characters remaining", then "23 characters too many" next to the error. Never stop typing at the limit, and read the count to screen readers only when typing pauses.</li>
             <li>Accept the spaces and dashes people type or paste in numbers and codes, and remove them before checking.</li>
             <li>For numbers that are not amounts, such as PAN or phone numbers, use a text field with <code class="bg-muted/20 px-1 py-0.5 rounded font-mono text-xs">inputmode="numeric"</code> so phones show the number keypad.</li>
             <li>Hide increase and decrease arrows on amounts.</li>

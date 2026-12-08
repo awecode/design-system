@@ -18,6 +18,7 @@ type Schema = z.output<typeof schema>
 
 const form = useTemplateRef<Form<typeof schema>>('form')
 const state = reactive<Partial<Schema>>({ ...invoicing.value })
+const { message: termsCount, announcement: termsAnnouncement } = useCharacterCount(() => state.terms, 500)
 
 const isDirty = computed(() => JSON.stringify(state) !== JSON.stringify(invoicing.value))
 const saving = ref(false)
@@ -117,7 +118,7 @@ defineShortcuts({
         label="Terms"
         hint="Optional"
         description="Printed at the bottom of every invoice."
-        :help="`${state.terms?.length ?? 0}/500 characters`"
+        :help="termsCount"
         :ui="{ labelWrapper: 'justify-start gap-2' }"
         class="flex max-sm:flex-col justify-between items-start gap-4"
       >
@@ -127,7 +128,16 @@ defineShortcuts({
           autoresize
           class="w-full sm:w-72"
         />
+        <!-- The error replaces the help, so it carries the count too. -->
+        <template #error="{ error }">
+          {{ error }}
+          <span class="block">{{ termsCount }}</span>
+        </template>
       </UFormField>
+      <span
+        role="status"
+        class="sr-only"
+      >{{ termsAnnouncement }}</span>
     </UPageCard>
 
     <ExamplesUnsavedChangesModal :dirty="isDirty" />

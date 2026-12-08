@@ -50,6 +50,8 @@ function initialState(): Partial<Schema> {
 const form = useTemplateRef<Form<typeof schema>>('form')
 const state = reactive(initialState())
 
+const { message: notesCount, announcement: notesAnnouncement } = useCharacterCount(() => state.notes, 500)
+
 // Unsaved changes: compare against the last saved snapshot.
 const snapshot = ref(JSON.stringify(state))
 const isDirty = computed(() => JSON.stringify(state) !== snapshot.value)
@@ -226,7 +228,7 @@ const statusItems = orderStatuses.map(s => ({ label: s, value: s, icon: orderSta
           label="Notes"
           name="notes"
           hint="Optional"
-          :help="`${state.notes?.length ?? 0}/500 characters`"
+          :help="notesCount"
         >
           <UTextarea
             v-model="state.notes"
@@ -235,7 +237,16 @@ const statusItems = orderStatuses.map(s => ({ label: s, value: s, icon: orderSta
             placeholder="Delivery instructions, gift message, and so on"
             class="w-full"
           />
+          <!-- The error replaces the help, so it carries the count too. -->
+          <template #error="{ error }">
+            {{ error }}
+            <span class="block">{{ notesCount }}</span>
+          </template>
         </UFormField>
+        <span
+          role="status"
+          class="sr-only"
+        >{{ notesAnnouncement }}</span>
 
         <USwitch
           v-model="state.sendConfirmation"
