@@ -77,7 +77,7 @@ defineShortcuts({
         <UInput
           v-model="state.prefix"
           autocomplete="off"
-          class="w-full sm:w-72"
+          class="w-full sm:w-40"
         />
       </UFormField>
       <USeparator />

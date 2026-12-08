@@ -415,7 +415,7 @@ const handleSignUp = () => {
             /> Form layout
           </h4>
           <ul class="text-sm text-muted space-y-2 list-disc pl-5">
-            <li>One column by default. Put fields side by side only when they describe one thing, such as order status and payment status.</li>
+            <li>One column by default. Put fields side by side only when they describe one thing, are related, or are similar, such as order status and payment status, or contact number and email.</li>
             <li>Labels go above fields. Settings pages are the exception: label on the left, field on the right.</li>
             <li>Make each field about as wide as its expected answer. For example, a PAN field is narrower than an address.</li>
             <li>Use placeholders only for format examples, never as the label.</li>
