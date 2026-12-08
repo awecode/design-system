@@ -15,6 +15,14 @@ export default defineNuxtConfig({
 
   css: ['~/assets/css/main.css'],
 
+  // The public address. Canonical links and the sitemap use it, so search engines index
+  // awecode.com/design-system and never the worker's own address.
+  runtimeConfig: {
+    public: {
+      siteUrl: 'https://awecode.com'
+    }
+  },
+
   routeRules: {
     '/': { prerender: true }
   },

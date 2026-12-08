@@ -1,7 +1,13 @@
 <script setup>
+// Canonical address of each page, without the query string, so filtered and paged lists count as one page.
+const config = useRuntimeConfig()
+const route = useRoute()
+const canonical = computed(() => config.public.siteUrl + config.app.baseURL + route.path.slice(1))
+
 useHead({
   link: [
-    { rel: 'icon', href: `${useRuntimeConfig().app.baseURL}favicon.ico` }
+    { rel: 'icon', href: `${config.app.baseURL}favicon.ico` },
+    { rel: 'canonical', href: canonical }
   ],
   htmlAttrs: {
     lang: 'en'
@@ -16,6 +22,7 @@ useSeoMeta({
   description,
   ogTitle: title,
   ogDescription: description,
+  ogUrl: canonical,
   twitterCard: 'summary_large_image'
 })
 
