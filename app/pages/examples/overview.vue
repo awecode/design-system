@@ -217,7 +217,7 @@ const kpis = computed(() => {
 })
 const percent = new Intl.NumberFormat('en-US', { style: 'percent', maximumFractionDigits: 1, signDisplay: 'exceptZero' })
 
-// Chart: the range, with the range before as a muted line so the trend has something to be read against.
+// Chart: the range, with the range before as a faint line (halfway between the two border colors) so the trend has something to be read against.
 // The legend names both. All time has no range before, so it shows one line and no legend.
 const x = (_: Bucket, i: number) => i
 const y = (b: Bucket) => b.invoiced
@@ -351,7 +351,7 @@ const recentPayments = computed(() => invoices.value
                     <span class="h-0.5 w-4 rounded-full bg-primary" />{{ rangeText }}
                   </li>
                   <li class="flex items-center gap-1.5">
-                    <span class="h-0.5 w-4 rounded-full bg-(--ui-text-dimmed)" />{{ comparedWith }}
+                    <span class="h-0.5 w-4 rounded-full bg-[color-mix(in_oklch,var(--ui-border-accented),var(--ui-border))]" />{{ comparedWith }}
                   </li>
                 </ul>
               </div>
@@ -387,7 +387,7 @@ const recentPayments = computed(() => invoices.value
                 v-if="comparedWith"
                 :x="x"
                 :y="yPrevious"
-                color="var(--ui-text-dimmed)"
+                color="color-mix(in oklch, var(--ui-border-accented), var(--ui-border))"
                 :line-width="1.5"
                 :curve-type="curveType"
               />
