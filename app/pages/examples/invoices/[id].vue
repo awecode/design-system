@@ -2,7 +2,7 @@
 import type { DropdownMenuItem, FormSubmitEvent } from '@nuxt/ui'
 import { getLocalTimeZone, today, type CalendarDate } from '@internationalized/date'
 import { z } from 'zod'
-import { invoiceAmounts, invoiceProducts, invoiceStateColors, lineAmount, receiptModes, VAT_RATE } from '~/composables/useExampleInvoices'
+import { invoiceAmounts, invoiceProducts, invoiceStateColors, lineAmount, receiptMethods, VAT_RATE } from '~/composables/useExampleInvoices'
 
 definePageMeta({ layout: 'dashboard' })
 
@@ -38,13 +38,13 @@ const paymentSchema = computed(() => z.object({
     .positive('Amount must be more than Rs 0.00')
     .max(amounts.value.due, `Amount cannot be more than the amount due (${npr(amounts.value.due)})`),
   date: z.custom<CalendarDate>(value => !!value, 'Pick the payment date'),
-  mode: z.enum(receiptModes)
+  method: z.enum(receiptMethods)
 }))
 type PaymentSchema = z.output<typeof paymentSchema.value>
-const paymentState = shallowReactive<{ amount?: number, date?: CalendarDate, mode: typeof receiptModes[number] }>({ mode: 'Cash' })
+const paymentState = shallowReactive<{ amount?: number, date?: CalendarDate, method: typeof receiptMethods[number] }>({ method: 'Cash' })
 
 function openPayment() {
-  Object.assign(paymentState, { amount: amounts.value.due, date: today(getLocalTimeZone()), mode: 'Cash' })
+  Object.assign(paymentState, { amount: amounts.value.due, date: today(getLocalTimeZone()), method: 'Cash' })
   paymentOpen.value = true
 }
 
@@ -54,7 +54,7 @@ onMounted(() => {
 })
 
 function recordPayment(event: FormSubmitEvent<PaymentSchema>) {
-  invoice.value!.payments.push({ amount: event.data.amount, date: event.data.date.toString(), mode: event.data.mode })
+  invoice.value!.payments.push({ amount: event.data.amount, date: event.data.date.toString(), method: event.data.method })
   paymentOpen.value = false
   toast.add({
     title: 'Payment recorded',
@@ -185,7 +185,7 @@ function print() {
                 <dt class="text-muted">
                   Payment method
                 </dt>
-                <dd>{{ invoice.paymentMode }}</dd>
+                <dd>{{ invoice.paymentMethod }}</dd>
               </dl>
             </div>
           </header>
@@ -400,7 +400,7 @@ function print() {
                 >
                   <span>
                     {{ formatDate(payment.date) }}
-                    <span class="text-muted">· {{ payment.mode }}</span>
+                    <span class="text-muted">· {{ payment.method }}</span>
                   </span>
                   <span class="tabular-nums">{{ npr(payment.amount) }}</span>
                 </li>
@@ -449,12 +449,12 @@ function print() {
               </UFormField>
               <UFormField
                 label="Payment method"
-                name="mode"
+                name="method"
                 required
               >
                 <USelect
-                  v-model="paymentState.mode"
-                  :items="[...receiptModes]"
+                  v-model="paymentState.method"
+                  :items="[...receiptMethods]"
                   class="w-full"
                 />
               </UFormField>

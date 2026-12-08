@@ -5,7 +5,7 @@ import type { BadgeProps } from '@nuxt/ui'
 
 export const VAT_RATE = 0.13
 
-export const paymentModes = ['Credit', 'Cash', 'Bank transfer'] as const
+export const invoicePaymentMethods = ['Pay later', 'Cash', 'Bank transfer'] as const
 export const discountTypes = ['Percent', 'Amount'] as const
 export const rowTaxes = [
   { value: 'VAT', label: 'VAT 13%' },
@@ -97,13 +97,13 @@ export function calculateInvoice(rows: InvoiceRow[], discountType: DiscountType,
 export const invoiceStatuses = ['Draft', 'Issued', 'Void'] as const
 export type InvoiceStatus = typeof invoiceStatuses[number]
 
-export const receiptModes = ['Cash', 'Bank transfer'] as const
-export type ReceiptMode = typeof receiptModes[number]
+export const receiptMethods = ['Cash', 'Bank transfer'] as const
+export type ReceiptMethod = typeof receiptMethods[number]
 
 export interface InvoicePayment {
   date: string
   amount: number
-  mode: ReceiptMode
+  method: ReceiptMethod
 }
 
 export interface Invoice {
@@ -112,7 +112,7 @@ export interface Invoice {
   partyName: string
   address?: string
   date: string
-  paymentMode: typeof paymentModes[number]
+  paymentMethod: typeof invoicePaymentMethods[number]
   discountType: DiscountType
   discountValue?: number
   rows: InvoiceRow[]
@@ -164,7 +164,7 @@ function createSeed(): Invoice[] {
       partyName: 'Himalayan Traders Pvt. Ltd.',
       address: 'New Road, Kathmandu',
       date: daysAgo(2),
-      paymentMode: 'Credit',
+      paymentMethod: 'Pay later',
       discountType: 'Percent',
       discountValue: 5,
       rows: [
@@ -182,10 +182,10 @@ function createSeed(): Invoice[] {
       partyName: 'Everest Supplies',
       address: 'Lakeside, Pokhara',
       date: daysAgo(9),
-      paymentMode: 'Credit',
+      paymentMethod: 'Pay later',
       discountType: 'Amount',
       rows: [seedRow(1, 'monitor', 4), seedRow(2, 'keyboard', 4)],
-      payments: [{ date: daysAgo(4), amount: 50000, mode: 'Bank transfer' }]
+      payments: [{ date: daysAgo(4), amount: 50000, method: 'Bank transfer' }]
     },
     {
       id: 'INV-0002',
@@ -193,10 +193,10 @@ function createSeed(): Invoice[] {
       partyName: 'Kathmandu Cafe',
       address: 'Thamel, Kathmandu',
       date: daysAgo(15),
-      paymentMode: 'Cash',
+      paymentMethod: 'Cash',
       discountType: 'Percent',
       rows: [seedRow(1, 'rice', 50), seedRow(2, 'keyboard', 1)],
-      payments: [{ date: daysAgo(15), amount: 12616, mode: 'Cash' }]
+      payments: [{ date: daysAgo(15), amount: 12616, method: 'Cash' }]
     },
     {
       id: 'INV-0001',
@@ -204,7 +204,7 @@ function createSeed(): Invoice[] {
       partyName: 'Annapurna Mart',
       address: 'Bhairahawa, Rupandehi',
       date: daysAgo(21),
-      paymentMode: 'Credit',
+      paymentMethod: 'Pay later',
       discountType: 'Percent',
       rows: [seedRow(1, 'laptop', 1)],
       payments: [],

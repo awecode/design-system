@@ -468,7 +468,7 @@ const recentPayments = computed(() => invoices.value
                   </ULink>
                   <span class="ms-2 text-highlighted">{{ payment.partyName }}</span>
                   <p class="text-muted">
-                    {{ payment.mode }}, {{ formatDate(payment.date) }}
+                    {{ payment.method }}, {{ formatDate(payment.date) }}
                   </p>
                 </div>
                 <p class="font-medium tabular-nums text-highlighted shrink-0">

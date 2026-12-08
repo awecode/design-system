@@ -8,7 +8,7 @@ import {
   invoiceParties,
   invoiceProducts,
   lineAmount,
-  paymentModes,
+  invoicePaymentMethods,
   productUnits,
   rowTaxes,
   type InvoiceRow
@@ -47,7 +47,7 @@ const schema = z.object({
   party: z.string({ error: 'Select a party' }).min(1, 'Select a party'),
   address: z.string().optional(),
   date: z.custom<CalendarDate>(value => !!value, 'Pick the invoice date'),
-  paymentMode: z.enum(paymentModes),
+  paymentMethod: z.enum(invoicePaymentMethods),
   discountType: z.enum(discountTypes),
   discountValue: z.number().min(0, 'Discount cannot be negative').optional(),
   rows: z.array(rowSchema).min(1, 'Add at least one item'),
@@ -67,7 +67,7 @@ function initialState() {
     party: source ? invoiceParties.find(p => p.label === source.partyName)?.value : undefined as string | undefined,
     address: source?.address ?? '',
     date: today(getLocalTimeZone()) as CalendarDate | undefined,
-    paymentMode: source?.paymentMode ?? 'Credit' as typeof paymentModes[number],
+    paymentMethod: source?.paymentMethod ?? 'Pay later' as typeof invoicePaymentMethods[number],
     discountType: source?.discountType ?? 'Percent' as typeof discountTypes[number],
     discountValue: source?.discountValue as number | undefined,
     rows: reactive(source ? source.rows.map(r => ({ ...r, key: nextRowKey++ })) : [emptyRow()]) as InvoiceRow[],
@@ -172,7 +172,7 @@ async function onSubmit(event: FormSubmitEvent<Schema>) {
     partyName: parties.value.find(p => p.value === event.data.party)?.label ?? '',
     address: event.data.address,
     date: event.data.date.toString(),
-    paymentMode: event.data.paymentMode,
+    paymentMethod: event.data.paymentMethod,
     discountType: event.data.discountType,
     discountValue: event.data.discountValue,
     rows: state.rows.map(r => ({ ...r })),
@@ -319,12 +319,12 @@ defineShortcuts({
           </UFormField>
           <UFormField
             label="Payment method"
-            name="paymentMode"
+            name="paymentMethod"
             required
           >
             <USelect
-              v-model="state.paymentMode"
-              :items="[...paymentModes]"
+              v-model="state.paymentMethod"
+              :items="[...invoicePaymentMethods]"
               class="w-full"
             />
           </UFormField>
