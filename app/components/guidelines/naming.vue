@@ -48,7 +48,7 @@
           <div class="grid grid-cols-2 gap-4 text-sm">
             <div class="border border-default p-3 rounded-md shadow-sm">
               <p class="text-xs text-muted mb-1 uppercase tracking-wider font-semibold">
-                Logo Imagery
+                Logo imagery
               </p>
               <p class="font-mono font-medium">
                 AWECODE
@@ -56,7 +56,7 @@
             </div>
             <div class="bg-background border border-default p-3 rounded-md shadow-sm">
               <p class="text-xs text-muted mb-1 uppercase tracking-wider font-semibold">
-                Domains & Email
+                Domains and email
               </p>
               <p class="font-mono font-medium">
                 awecode.com

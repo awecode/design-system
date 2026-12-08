@@ -9,7 +9,9 @@
     "postinstall": "nuxt prepare",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
-    "typecheck": "nuxt typecheck"
+    "typecheck": "nuxt typecheck",
+    "skills": "node scripts/build-skills.mjs",
+    "skills:check": "node scripts/build-skills.mjs --check"
   },
   "dependencies": {
     "@iconify-json/lucide": "^1.2.165",

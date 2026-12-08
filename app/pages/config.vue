@@ -344,7 +344,7 @@ const tailwindThemeCss = `@import "tailwindcss";
 const nuxtAppConfig = `export default defineAppConfig({
   ui: {
     colors: {
-      primary: 'awecode',
+      primary: 'primary',
       neutral: 'stone'
     },
     // Compact table rows: the default padding leaves only a few rows per screen.
