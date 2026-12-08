@@ -659,6 +659,8 @@ const handleSignUp = () => {
           </p>
           <ul class="text-sm text-muted space-y-2 list-disc pl-5">
             <li><strong>Every error page says</strong> what happened, whether it's the person's fault, and what to do next. The main button is that next step.</li>
+            <li><strong>Keep the app around the error.</strong> Show 404, 403 and 500 inside the normal layout, with its sidebar and header, so people can carry on from there. Offline and maintenance pages stand alone, because the app itself can't load.</li>
+            <li><strong>Lead with plain words, not a status code.</strong> The headline says what happened, such as Page not found. The only code people see is the 500 reference they quote to support.</li>
             <li><strong>404, page not found:</strong> say it may have been moved or deleted, offer a search started with words from the broken address, and offer "Go to dashboard" and "Go back".</li>
             <li><strong>403, no access:</strong> show who is signed in and their role, offer "Request access" (which changes to "Access requested" once sent), and offer "Switch account".</li>
             <li><strong>500, server error:</strong> say "It's not something you did", offer "Try again", and show a reference code people can copy and quote to support, with a "Contact support" link.</li>

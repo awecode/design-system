@@ -1,13 +1,20 @@
 <script setup lang="ts">
 import type { ButtonProps } from '@nuxt/ui'
-import { useClipboard } from '@vueuse/core'
+import { createReusableTemplate, useClipboard } from '@vueuse/core'
 
 // Demo of full-page error states. Each one says what happened, whether it is the person's fault,
 // and what they can do next. The real app would render these from error.vue.
+// 404, 403 and 500 keep the app around them so people can carry on. Offline and maintenance
+// stand alone, because the app itself can't load.
+const bareTypes = ['offline', 'maintenance']
 definePageMeta({
-  layout: false,
-  validate: route => ['404', '403', '500', 'offline', 'maintenance'].includes(String(route.params.type))
+  layout: 'dashboard',
+  validate: route => ['404', '403', '500', 'offline', 'maintenance'].includes(String(route.params.type)),
+  middleware: to => setPageLayout(['offline', 'maintenance'].includes(String(to.params.type)) ? false : 'dashboard')
 })
+
+// The same content renders inside the dashboard panel or on a bare page.
+const [DefineContent, ReuseContent] = createReusableTemplate()
 
 const route = useRoute()
 const router = useRouter()
@@ -63,6 +70,8 @@ const { groups } = useExampleSearch()
 
 // The route's validate guarantees a match.
 const page = computed(() => pages.find(p => p.key === route.params.type)!)
+// The page root wraps both shapes. On the dashboard it is "contents", so the panel sits in the layout as if unwrapped.
+const bare = computed(() => bareTypes.includes(page.value.key))
 
 useSeoMeta({ title: () => `${page.value.title} example` })
 
@@ -109,95 +118,113 @@ const actions = computed<ButtonProps[]>(() => {
 </script>
 
 <template>
-  <div class="min-h-svh flex flex-col px-4">
-    <UError
-      :error="{ statusMessage: page.title, message: page.message }"
-      class="flex-1 min-h-0 py-12"
-      :ui="{ message: 'max-w-xl', links: 'w-full' }"
-    >
-      <template #statusCode>
-        {{ page.label }}
-      </template>
-
-      <template
-        v-if="page.key === '404'"
-        #message
+  <div :class="bare ? 'min-h-svh flex flex-col px-4' : 'contents'">
+    <DefineContent>
+      <UError
+        :error="{ statusMessage: page.title, message: page.message }"
+        class="flex-1 min-h-0 py-12"
+        :ui="{ message: 'max-w-xl', links: 'w-full' }"
       >
-        {{ page.message }}
-        <span class="mt-3 block text-sm">
-          Address: <code class="text-default break-all">{{ missingPath }}</code>
-        </span>
-      </template>
-
-      <template
-        v-else-if="page.key === '500'"
-        #message
-      >
-        {{ page.message }}
-        <span class="mt-3 flex items-center justify-center gap-1 text-sm">
-          Reference: <code class="text-default">{{ reference }}</code>
-          <UTooltip text="Copy reference">
-            <UButton
-              icon="i-lucide-copy"
-              color="neutral"
-              variant="ghost"
-              size="xs"
-              aria-label="Copy reference"
-              @click="copyReference"
-            />
-          </UTooltip>
-        </span>
-      </template>
-
-      <template #links>
-        <div class="w-full flex flex-col items-center gap-6">
-          <template v-if="page.key === '404'">
-            <label
-              for="not-found-search"
-              class="sr-only"
-            >Search</label>
-            <UCommandPalette
-              v-model:search-term="searchTerm"
-              :groups="groups"
-              :input="{ id: 'not-found-search' }"
-              placeholder="Search pages, orders and invoices…"
-              class="w-full max-w-xl max-h-80 text-left border border-default rounded-lg"
-            />
-          </template>
-          <div class="flex flex-wrap items-center justify-center gap-3">
-            <UButton
-              v-for="action in actions"
-              :key="action.label"
-              size="lg"
-              v-bind="action"
-            />
-          </div>
-        </div>
-      </template>
-    </UError>
-
-    <!-- Demo only: moves between the error states. -->
-    <nav
-      aria-label="Error page examples"
-      class="py-6 flex flex-col items-center gap-3 text-sm"
-    >
-      <div class="flex flex-wrap justify-center gap-x-4 gap-y-2">
-        <ULink
-          v-for="item in pages"
-          :key="item.key"
-          :to="`/examples/errors/${item.key}`"
-          :aria-current="item.key === page.key ? 'page' : undefined"
-          :class="item.key === page.key ? 'text-highlighted font-medium' : 'text-muted hover:text-default'"
+        <template
+          v-if="page.key === '404'"
+          #message
         >
-          {{ item.label }}
-        </ULink>
-      </div>
-      <ULink
-        to="/examples"
-        class="text-muted hover:text-default"
+          {{ page.message }}
+          <span class="mt-3 block text-sm">
+            Address: <code class="text-default break-all">{{ missingPath }}</code>
+          </span>
+        </template>
+
+        <template
+          v-else-if="page.key === '500'"
+          #message
+        >
+          {{ page.message }}
+          <span class="mt-3 flex items-center justify-center gap-1 text-sm">
+            Reference: <code class="text-default">{{ reference }}</code>
+            <UTooltip text="Copy reference">
+              <UButton
+                icon="i-lucide-copy"
+                color="neutral"
+                variant="ghost"
+                size="xs"
+                aria-label="Copy reference"
+                @click="copyReference"
+              />
+            </UTooltip>
+          </span>
+        </template>
+
+        <template #links>
+          <div class="w-full flex flex-col items-center gap-6">
+            <template v-if="page.key === '404'">
+              <label
+                for="not-found-search"
+                class="sr-only"
+              >Search</label>
+              <UCommandPalette
+                v-model:search-term="searchTerm"
+                :groups="groups"
+                :input="{ id: 'not-found-search' }"
+                placeholder="Search pages, orders and invoices…"
+                class="w-full max-w-xl max-h-80 text-left border border-default rounded-lg"
+              />
+            </template>
+            <div class="flex flex-wrap items-center justify-center gap-3">
+              <UButton
+                v-for="action in actions"
+                :key="action.label"
+                size="lg"
+                v-bind="action"
+              />
+            </div>
+          </div>
+        </template>
+      </UError>
+
+      <!-- Demo only: moves between the error states. -->
+      <nav
+        aria-label="Error page examples"
+        class="py-6 flex flex-col items-center gap-3 text-sm"
       >
-        All examples
-      </ULink>
-    </nav>
+        <div class="flex flex-wrap justify-center gap-x-4 gap-y-2">
+          <ULink
+            v-for="item in pages"
+            :key="item.key"
+            :to="`/examples/errors/${item.key}`"
+            :aria-current="item.key === page.key ? 'page' : undefined"
+            :class="item.key === page.key ? 'text-highlighted font-medium' : 'text-muted hover:text-default'"
+          >
+            {{ item.label }}
+          </ULink>
+        </div>
+        <ULink
+          to="/examples"
+          class="text-muted hover:text-default"
+        >
+          All examples
+        </ULink>
+      </nav>
+    </DefineContent>
+
+    <ReuseContent v-if="bare" />
+
+    <UDashboardPanel
+      v-else
+      id="error"
+      role="main"
+    >
+      <template #header>
+        <UDashboardNavbar>
+          <template #leading>
+            <UDashboardSidebarCollapse />
+          </template>
+        </UDashboardNavbar>
+      </template>
+
+      <template #body>
+        <ReuseContent />
+      </template>
+    </UDashboardPanel>
   </div>
 </template>
