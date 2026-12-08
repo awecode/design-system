@@ -17,17 +17,17 @@ const inExamples = computed(() => route.path.startsWith('/examples'))
 const notFound = computed(() => props.error.statusCode === 404)
 
 // A record page says which record is missing, such as "Invoice INV-9999 not found".
-// Unknown addresses get Nuxt's "Page not found: /path", which becomes the plain title.
+// Unknown addresses get "Page not found: /path" (the server capitalizes it), which becomes the plain title.
 const title = computed(() => {
   if (!notFound.value) return 'Something went wrong'
   const message = props.error.statusMessage
-  return message && !message.startsWith('Page not found') ? message : 'Page not found'
+  return message && !message.toLowerCase().startsWith('page not found') ? message : 'Page not found'
 })
 const message = computed(() => {
-  if (!notFound.value) return 'We could not load this page. It is not something you did. Try again in a moment.'
+  if (!notFound.value) return 'We could not load this page. It is not something you did. Try again in a moment, and if it keeps happening, contact support.'
   return inExamples.value
     ? 'This page does not exist, or it was moved or deleted. Search for what you were looking for, or go back to the dashboard.'
-    : 'This page does not exist, or it was moved or deleted. Search for what you were looking for, or go back to the home page.'
+    : 'This page does not exist, or it was moved or deleted. Search for what you were looking for, or go to the design system home.'
 })
 
 useSeoMeta({ title })
@@ -64,10 +64,16 @@ const siteGroups: CommandPaletteGroup<CommandPaletteItem>[] = [{
 const groups = computed(() => inExamples.value ? exampleGroups.value : siteGroups)
 
 const actions = computed<ButtonProps[]>(() => {
-  if (!notFound.value) return [{ label: 'Try again', onClick: () => reloadNuxtApp() }]
+  // No reference code: the site has no error logging, and a code nobody can look up would mislead.
+  if (!notFound.value) {
+    return [
+      { label: 'Try again', onClick: () => reloadNuxtApp() },
+      { label: 'Contact support', color: 'neutral', variant: 'outline', to: 'https://github.com/awecode/design-system/issues/new', target: '_blank' }
+    ]
+  }
   const home: ButtonProps = inExamples.value
     ? { label: 'Go to dashboard', to: '/examples/overview' }
-    : { label: 'Go to home page', to: '/' }
+    : { label: 'Go to design system home', to: '/' }
   return [home, { label: 'Go back', color: 'neutral', variant: 'outline', onClick: () => router.back() }]
 })
 </script>
