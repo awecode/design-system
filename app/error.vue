@@ -47,7 +47,6 @@ const siteGroups: CommandPaletteGroup<CommandPaletteItem>[] = [{
     { label: 'Guidelines', icon: 'i-lucide-book-open', to: '/guidelines' },
     { label: 'Skills', icon: 'i-lucide-lightbulb', to: '/skills' },
     { label: 'Configuration', icon: 'i-lucide-settings', to: '/config' },
-    { label: 'Kitchen sink', icon: 'i-lucide-component', to: '/kitchen-sink' },
     { label: 'Examples', icon: 'i-lucide-layers', to: '/examples' }
   ]
 }, {
@@ -60,7 +59,8 @@ const siteGroups: CommandPaletteGroup<CommandPaletteItem>[] = [{
     { label: 'Settings', icon: 'i-lucide-settings', to: '/examples/settings' },
     { label: 'Import wizard', icon: 'i-lucide-file-up', to: '/examples/import' },
     { label: 'Sign-in', icon: 'i-lucide-log-in', to: '/examples/auth/sign-in' },
-    { label: 'Error pages', icon: 'i-lucide-triangle-alert', to: '/examples/errors/404' }
+    { label: 'Error pages', icon: 'i-lucide-triangle-alert', to: '/examples/errors/404' },
+    { label: 'Kitchen sink', icon: 'i-lucide-layout-grid', to: '/kitchen-sink' }
   ]
 }]
 const groups = computed(() => inExamples.value ? exampleGroups.value : siteGroups)

@@ -73,6 +73,12 @@ const examples = [
     icon: 'i-lucide-triangle-alert'
   },
   {
+    to: '/kitchen-sink',
+    label: 'Kitchen sink',
+    description: 'Nuxt UI components with our theme on one page: actions, forms, navigation, tables, overlays, and feedback.',
+    icon: 'i-lucide-layout-grid'
+  },
+  {
     // The only external card: stock components, before our patterns are applied.
     to: 'https://ui.nuxt.com/docs/components',
     label: 'Nuxt UI components',
