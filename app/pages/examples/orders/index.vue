@@ -754,22 +754,26 @@ defineShortcuts({
       <!-- Bulk actions: floats over the bottom of the panel so the table never moves when it appears -->
       <div
         v-if="selectedIds.length"
-        class="absolute inset-x-0 bottom-4 z-10 flex justify-center px-4 pointer-events-none"
+        class="absolute inset-x-0 bottom-4 z-10 flex justify-center px-2 sm:px-4 pointer-events-none"
       >
         <div
           role="group"
           aria-label="Bulk actions"
-          class="pointer-events-auto flex items-center gap-1 rounded-md border border-default bg-default p-1 shadow-lg"
+          class="pointer-events-auto flex flex-wrap items-center justify-center gap-0.5 sm:gap-1 rounded-md border border-default bg-default p-1 shadow-lg"
         >
           <span class="ps-2 text-sm text-highlighted tabular-nums whitespace-nowrap">{{ selectedIds.length }} selected</span>
+          <!-- Shorter on phones so it fits. The name says the whole thing and contains both visible labels. -->
           <UButton
             v-if="selectedIds.length < filtered.length"
-            :label="`Select all ${filtered.length}`"
+            :aria-label="`Select all ${pluralOrders(filtered.length)}`"
             color="neutral"
             variant="link"
-            class="hidden sm:inline-flex"
+            class="whitespace-nowrap"
             @click="selectAllMatching"
-          />
+          >
+            <span class="sm:hidden">All {{ filtered.length }}</span>
+            <span class="hidden sm:inline">Select all {{ filtered.length }}</span>
+          </UButton>
           <UTooltip
             text="Clear selection"
             :kbds="['escape']"
@@ -783,9 +787,11 @@ defineShortcuts({
             />
           </UTooltip>
 
+          <!-- Phones drop the divider and tighten the gaps, so the bar fits on one line at 360px.
+               Narrower screens wrap the actions onto a second line. -->
           <USeparator
             orientation="vertical"
-            class="h-5 mx-1"
+            class="h-5 mx-1 hidden sm:block"
           />
 
           <UDropdownMenu
