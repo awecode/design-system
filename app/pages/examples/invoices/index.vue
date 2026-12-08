@@ -86,7 +86,7 @@ const columns: TableColumn<Row>[] = [
   },
   {
     accessorKey: 'due',
-    header: sortableHeader<Row>('Due', 'right'),
+    header: sortableHeader<Row>('Balance due', 'right'),
     // Due only means something on issued invoices. Return null, not '': an empty string
     // renders differently on the server and the client and causes a hydration mismatch.
     cell: ({ row }) => row.original.status === 'Issued' ? npr(row.original.due) : null,

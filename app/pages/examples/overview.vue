@@ -430,7 +430,7 @@ const recentPayments = computed(() => invoices.value
                     {{ formatCurrency(invoice.due, 'NPR') }}
                   </p>
                   <p class="text-muted">
-                    due
+                    balance due
                   </p>
                 </div>
               </li>

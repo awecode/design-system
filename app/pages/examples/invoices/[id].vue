@@ -183,7 +183,7 @@ function print() {
                 </dt>
                 <dd>{{ formatDate(invoice.date) }}</dd>
                 <dt class="text-muted">
-                  Payment mode
+                  Payment method
                 </dt>
                 <dd>{{ invoice.paymentMode }}</dd>
               </dl>
@@ -364,7 +364,7 @@ function print() {
                 {{ npr(amounts.paid) }}
               </dd>
               <dt class="font-medium text-highlighted">
-                Due
+                Balance due
               </dt>
               <dd class="text-right font-medium text-highlighted">
                 {{ invoice.status === 'Void' ? npr(0) : npr(amounts.due) }}
@@ -448,7 +448,7 @@ function print() {
                 <DatePicker v-model="paymentState.date" />
               </UFormField>
               <UFormField
-                label="Received by"
+                label="Payment method"
                 name="mode"
                 required
               >

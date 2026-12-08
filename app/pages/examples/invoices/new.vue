@@ -318,7 +318,7 @@ defineShortcuts({
             <DatePicker v-model="state.date" />
           </UFormField>
           <UFormField
-            label="Payment mode"
+            label="Payment method"
             name="paymentMode"
             required
           >

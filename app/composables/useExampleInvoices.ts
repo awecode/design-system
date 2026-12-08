@@ -5,7 +5,7 @@ import type { BadgeProps } from '@nuxt/ui'
 
 export const VAT_RATE = 0.13
 
-export const paymentModes = ['Credit', 'Cash', 'Bank deposit'] as const
+export const paymentModes = ['Credit', 'Cash', 'Bank transfer'] as const
 export const discountTypes = ['Percent', 'Amount'] as const
 export const rowTaxes = [
   { value: 'VAT', label: 'VAT 13%' },
@@ -97,7 +97,7 @@ export function calculateInvoice(rows: InvoiceRow[], discountType: DiscountType,
 export const invoiceStatuses = ['Draft', 'Issued', 'Void'] as const
 export type InvoiceStatus = typeof invoiceStatuses[number]
 
-export const receiptModes = ['Cash', 'Bank deposit'] as const
+export const receiptModes = ['Cash', 'Bank transfer'] as const
 export type ReceiptMode = typeof receiptModes[number]
 
 export interface InvoicePayment {
@@ -185,7 +185,7 @@ function createSeed(): Invoice[] {
       paymentMode: 'Credit',
       discountType: 'Amount',
       rows: [seedRow(1, 'monitor', 4), seedRow(2, 'keyboard', 4)],
-      payments: [{ date: daysAgo(4), amount: 50000, mode: 'Bank deposit' }]
+      payments: [{ date: daysAgo(4), amount: 50000, mode: 'Bank transfer' }]
     },
     {
       id: 'INV-0002',
