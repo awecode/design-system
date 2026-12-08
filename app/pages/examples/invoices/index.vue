@@ -4,7 +4,10 @@ import { refDebounced } from '@vueuse/core'
 import { invoiceAmounts, invoiceStateColors, type Invoice, type InvoicePaymentState } from '~/composables/useExampleInvoices'
 
 definePageMeta({ layout: 'dashboard' })
-useSeoMeta({ title: 'Invoices example' })
+usePageSeo({
+  title: 'Invoices example',
+  description: 'Invoices with status tabs, search, sortable amounts, and links to each invoice and the invoice form.'
+})
 
 const { invoices } = useExampleInvoices()
 

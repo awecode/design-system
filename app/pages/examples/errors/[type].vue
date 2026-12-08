@@ -73,7 +73,10 @@ const page = computed(() => pages.find(p => p.key === route.params.type)!)
 // The page root wraps both shapes. On the dashboard it is "contents", so the panel sits in the layout as if unwrapped.
 const bare = computed(() => bareTypes.includes(page.value.key))
 
-useSeoMeta({ title: () => `${page.value.title} example` })
+usePageSeo({
+  title: () => `${page.value.title} example`,
+  description: 'Full-page 404, 403, 500, offline, and maintenance states that say what happened and what to do next.'
+})
 
 async function retry() {
   retrying.value = true

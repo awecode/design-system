@@ -18,7 +18,10 @@ if (!isNew && !existing) {
 }
 
 const title = isNew ? 'Create order' : `Edit ${id}`
-useSeoMeta({ title: `${title} example` })
+usePageSeo({
+  title: `${title} example`,
+  description: 'Order form with validation, split save button, saving state, and an unsaved-changes warning.'
+})
 
 const schema = z.object({
   customer: z.string().trim().min(1, 'Enter the customer name'),

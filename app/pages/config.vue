@@ -1,6 +1,11 @@
 <script setup lang="ts">
 import { useClipboard } from '@vueuse/core'
 
+usePageSeo({
+  title: 'Configuration',
+  description: 'Copy these configuration files to use the Awecode design system in your Nuxt project.'
+})
+
 const nuxtCss = `@import "tailwindcss";
 @import "@nuxt/ui";
 

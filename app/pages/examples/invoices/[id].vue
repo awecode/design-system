@@ -16,7 +16,10 @@ if (!invoice.value) {
   throw createError({ statusCode: 404, statusMessage: `Invoice ${id} not found`, fatal: true })
 }
 
-useSeoMeta({ title: `${id} example` })
+usePageSeo({
+  title: `${id} example`,
+  description: 'Read-only invoice that prints cleanly, with payments, balance due, void with a reason, and duplicate.'
+})
 
 const amounts = computed(() => invoiceAmounts(invoice.value!))
 const npr = (value: number) => formatCurrency(value, 'NPR')

@@ -1,5 +1,8 @@
 <script setup lang="ts">
-useSeoMeta({ title: 'Notification settings example' })
+usePageSeo({
+  title: 'Notification settings example',
+  description: 'Settings in tabs: forms that save together, switches that save at once, and members with roles and invitations.'
+})
 
 const toast = useToast()
 const { notifications } = useExampleSettings()

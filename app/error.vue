@@ -31,6 +31,8 @@ const message = computed(() => {
 })
 
 useSeoMeta({ title })
+// The error page renders without app.vue, so it repeats the site's title template.
+useHead({ titleTemplate: value => value ? `${value} | ${siteName}` : siteName })
 
 // The 404 search starts with the last segment's words, so a renamed or deleted record finds its neighbours.
 const searchTerm = ref(route.path.split('/').filter(Boolean).pop()?.replace(/[-_+]+/g, ' ') ?? '')

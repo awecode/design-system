@@ -4,7 +4,10 @@ import { refDebounced } from '@vueuse/core'
 import { z } from 'zod'
 import { memberRoleDescriptions, type Member, type MemberRole } from '~/composables/useExampleSettings'
 
-useSeoMeta({ title: 'Members settings example' })
+usePageSeo({
+  title: 'Members settings example',
+  description: 'Settings in tabs: forms that save together, switches that save at once, and members with roles and invitations.'
+})
 
 const toast = useToast()
 const undoToast = useUndoToast()

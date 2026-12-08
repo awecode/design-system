@@ -10,7 +10,10 @@ import { CurveType } from '@unovis/ts/types/curve'
 import { invoiceAmounts } from '~/composables/useExampleInvoices'
 
 definePageMeta({ layout: 'dashboard' })
-useSeoMeta({ title: 'Overview example' })
+usePageSeo({
+  title: 'Overview example',
+  description: 'Invoice totals for a chosen period with changes, a trend chart with a table view, and lists that need attention.'
+})
 
 // Date range, kept in the URL (?range=, plus ?from= and ?to= for a custom range) so the view
 // can be shared and survives a reload. Last 30 days is the default.

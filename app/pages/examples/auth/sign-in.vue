@@ -4,7 +4,10 @@ import { useCountdown } from '@vueuse/core'
 import { z } from 'zod'
 
 definePageMeta({ layout: 'auth' })
-useSeoMeta({ title: 'Sign in example' })
+usePageSeo({
+  title: 'Sign in example',
+  description: 'Passwordless sign-in and sign-up with an email link or code, Google, Apple, and a password with reset.'
+})
 
 const toast = useToast()
 const { members } = useExampleSettings()

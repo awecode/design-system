@@ -15,7 +15,10 @@ if (!order.value) {
   throw createError({ statusCode: 404, statusMessage: `Order ${id} not found`, fatal: true })
 }
 
-useSeoMeta({ title: `${id} example` })
+usePageSeo({
+  title: `${id} example`,
+  description: 'Order detail with inline status changes, undo, previous and next navigation, and a fulfillment timeline.'
+})
 
 // Previous and next (J and K) walk the list this order was opened from, with its search,
 // filters and sort. Opened any other way, they walk all orders, newest first.

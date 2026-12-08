@@ -15,7 +15,10 @@ import {
 } from '~/composables/useExampleInvoices'
 
 definePageMeta({ layout: 'dashboard' })
-useSeoMeta({ title: 'New invoice example' })
+usePageSeo({
+  title: 'New invoice example',
+  description: 'Invoice with editable line items, VAT, invoice discount, live totals, and draft or issue actions.'
+})
 
 const toast = useToast()
 const route = useRoute()

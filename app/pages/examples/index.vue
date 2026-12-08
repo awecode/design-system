@@ -1,4 +1,9 @@
 <script setup lang="ts">
+usePageSeo({
+  title: 'Examples',
+  description: 'Full pages built with the design system guidelines. Open one to see the patterns working together.'
+})
+
 // Add an entry here for every new example page.
 const examples = [
   {

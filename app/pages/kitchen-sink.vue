@@ -1,4 +1,9 @@
 <script setup lang="ts">
+usePageSeo({
+  title: 'Kitchen sink',
+  description: 'Preview of Nuxt UI components.'
+})
+
 const toast = useToast()
 
 const items = [{

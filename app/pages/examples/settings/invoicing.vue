@@ -3,7 +3,10 @@ import type { Form, FormSubmitEvent } from '@nuxt/ui'
 import { z } from 'zod'
 import { dueDayOptions } from '~/composables/useExampleSettings'
 
-useSeoMeta({ title: 'Invoicing settings example' })
+usePageSeo({
+  title: 'Invoicing settings example',
+  description: 'Settings in tabs: forms that save together, switches that save at once, and members with roles and invitations.'
+})
 
 const toast = useToast()
 const { invoicing } = useExampleSettings()

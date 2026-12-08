@@ -5,7 +5,10 @@ import { getLocalTimeZone, today } from '@internationalized/date'
 import { orderStatuses, orderStatusMeta, paymentMethods, paymentStatuses, paymentStatusColors, setOrderStatus, type Order, type OrderStatus, type PaymentStatus } from '~/composables/useExampleOrders'
 
 definePageMeta({ layout: 'dashboard' })
-useSeoMeta({ title: 'Orders example' })
+usePageSeo({
+  title: 'Orders example',
+  description: 'Orders list with search, status filter, pagination, row actions, loading and empty states.'
+})
 
 const { orders, remove } = useExampleOrders()
 const toast = useToast()

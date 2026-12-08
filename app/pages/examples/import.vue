@@ -15,7 +15,10 @@ import {
 } from '~/composables/useExampleProductImport'
 
 definePageMeta({ layout: 'dashboard' })
-useSeoMeta({ title: 'Import wizard example' })
+usePageSeo({
+  title: 'Import wizard example',
+  description: 'Product import in steps: upload a CSV, match columns, fix or skip rows with errors, and download skipped rows.'
+})
 
 // Steps: 0 upload, 1 match columns, 2 review, 3 done. The stepper takes the step's index.
 const step = ref(0)

@@ -1,3 +1,10 @@
+<script setup lang="ts">
+usePageSeo({
+  title: 'Guidelines',
+  description: 'The official standards for creating consistent interfaces.'
+})
+</script>
+
 <template>
   <div class="py-12 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto space-y-16">
     <!-- Header -->

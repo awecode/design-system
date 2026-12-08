@@ -3,7 +3,10 @@ import type { AuthFormField, FormSubmitEvent } from '@nuxt/ui'
 import { z } from 'zod'
 
 definePageMeta({ layout: 'auth' })
-useSeoMeta({ title: 'Reset password example' })
+usePageSeo({
+  title: 'Reset password example',
+  description: 'Passwordless sign-in and sign-up with an email link or code, Google, Apple, and a password with reset.'
+})
 
 // One field with a show button, no confirm field: a typo can be fixed through "Forgot password".
 const fields: AuthFormField[] = [

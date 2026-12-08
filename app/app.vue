@@ -4,7 +4,10 @@ const config = useRuntimeConfig()
 const route = useRoute()
 const canonical = computed(() => config.public.siteUrl + config.app.baseURL + route.path.slice(1))
 
+// Each page sets its own title and description with usePageSeo. The template adds the site name.
+
 useHead({
+  titleTemplate: title => title ? `${title} | ${siteName}` : siteName,
   link: [
     { rel: 'icon', href: `${config.app.baseURL}favicon.ico` },
     { rel: 'canonical', href: canonical }
@@ -14,16 +17,16 @@ useHead({
   }
 })
 
-const title = 'Awecode Design System'
+// The home page's title and description, and the fallback for any page without its own.
 const description = 'The official design system documentation for Awecode. Guidelines, components, and resources for building consistent, beautiful digital experiences.'
-
 useSeoMeta({
-  title,
   description,
-  ogTitle: title,
+  ogTitle: siteName,
   ogDescription: description,
-  ogUrl: canonical,
-  twitterCard: 'summary_large_image'
+  twitterCard: 'summary',
+  ogSiteName: siteName,
+  ogType: 'website',
+  ogUrl: canonical
 })
 
 // Meta+Z runs the latest Undo on any page, outside text fields.

@@ -4,7 +4,10 @@ import { useCountdown } from '@vueuse/core'
 import { z } from 'zod'
 
 definePageMeta({ layout: 'auth' })
-useSeoMeta({ title: 'Forgot password example' })
+usePageSeo({
+  title: 'Forgot password example',
+  description: 'Passwordless sign-in and sign-up with an email link or code, Google, Apple, and a password with reset.'
+})
 
 const fields: AuthFormField[] = [
   { name: 'email', type: 'email', label: 'Email', autocomplete: 'username', autofocus: true, required: true }
