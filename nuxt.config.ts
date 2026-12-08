@@ -21,6 +21,12 @@ export default defineNuxtConfig({
 
   css: ['~/assets/css/main.css'],
 
+  // The content components (the guidelines' "On this page" list and previous and next links) without Nuxt Content.
+  ui: {
+    content: true,
+    prose: false
+  },
+
   // The public address. Canonical links and the sitemap use it, so search engines index
   // awecode.com/design-system and never the worker's own address.
   runtimeConfig: {

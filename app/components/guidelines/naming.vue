@@ -1,60 +1,51 @@
 <template>
   <!-- Brand Voice & Naming -->
   <section>
-    <h2 class="text-2xl font-bold flex items-center gap-2 mb-6 pb-4">
-      <UIcon
-        name="i-lucide-type"
-        class="size-6 text-muted"
-      />
-      Brand naming & terminology
-    </h2>
+    <GuidelinesHeading
+      :level="2"
+      title="Brand naming & terminology"
+    />
 
-    <div class="grid md:grid-cols-2 gap-8">
-      <!-- Dos & Donts block -->
-      <div class="space-y-4">
-        <h3 class="text-lg font-semibold">
-          Writing the brand name
-        </h3>
-        <p class="text-muted text-sm">
+    <div class="space-y-10">
+      <GuidelinesRule title="Writing the brand name">
+        <p>
           The brand name is a proper noun and should always be written with a single upper-case 'A', accompanied by lower-case letters.
         </p>
 
-        <UAlert
-          title="Correct"
-          color="success"
-          variant="outline"
-          icon="i-lucide-check-circle-2"
-        >
-          <template #description>
-            <p class="font-mono text-sm mt-1 text-emerald-700 dark:text-emerald-400">
-              Awecode
-            </p>
-          </template>
-        </UAlert>
+        <div class="max-w-xl space-y-3">
+          <UAlert
+            title="Correct"
+            color="success"
+            variant="outline"
+            icon="i-lucide-check-circle-2"
+          >
+            <template #description>
+              <p class="font-mono text-sm mt-1 text-emerald-700 dark:text-emerald-400">
+                Awecode
+              </p>
+            </template>
+          </UAlert>
 
-        <UAlert
-          title="Incorrect"
-          color="error"
-          variant="outline"
-          icon="i-lucide-x-circle"
-        >
-          <template #description>
-            <div class="flex flex-wrap gap-4 mt-1 text-rose-700 dark:text-rose-400">
-              <span class="font-mono text-sm line-through opacity-80">awecode</span>
-              <span class="font-mono text-sm line-through opacity-80">AweCode</span>
-              <span class="font-mono text-sm line-through opacity-80">awe code</span>
-            </div>
-          </template>
-        </UAlert>
-        <div class="rounded-lg border border-default p-5 space-y-3">
-          <h3 class="text-sm font-bold flex items-center gap-2">
-            <UIcon
-              name="i-lucide-info"
-              class="size-5 text-muted"
-            />
-            Casing exceptions
-          </h3>
-          <div class="grid grid-cols-2 gap-4 text-sm mt-3">
+          <UAlert
+            title="Incorrect"
+            color="error"
+            variant="outline"
+            icon="i-lucide-x-circle"
+          >
+            <template #description>
+              <div class="flex flex-wrap gap-4 mt-1 text-rose-700 dark:text-rose-400">
+                <span class="font-mono text-sm line-through opacity-80">awecode</span>
+                <span class="font-mono text-sm line-through opacity-80">AweCode</span>
+                <span class="font-mono text-sm line-through opacity-80">awe code</span>
+              </div>
+            </template>
+          </UAlert>
+        </div>
+      </GuidelinesRule>
+
+      <GuidelinesRule title="Casing exceptions">
+        <div class="max-w-xl">
+          <div class="grid grid-cols-2 gap-4 text-sm">
             <div class="border border-default p-3 rounded-md shadow-sm">
               <p class="text-xs text-muted mb-1 uppercase tracking-wider font-semibold">
                 Logo Imagery
@@ -73,45 +64,17 @@
             </div>
           </div>
         </div>
-      </div>
+      </GuidelinesRule>
 
-      <!-- Exceptional rules & Legal Entities -->
-      <div class="space-y-6">
-        <UCard
-          class="bg-primary/5 border-primary/20"
-        >
-          <template #header>
-            <div class="flex items-center gap-2">
-              <UIcon
-                name="i-lucide-scale"
-                class="size-5 text-muted"
-              />
-              <h3 class="font-bold">
-                Legal entities
-              </h3>
-            </div>
-          </template>
-          <p class="text-sm mb-4">
-            Use these exact names on all legal papers, official letters, and financial vouchers:
-          </p>
-          <ul class="space-y-3">
-            <li class="flex items-center gap-3 text-sm font-bold bg-background/50 p-2 rounded border border-default">
-              <UIcon
-                name="i-lucide-building-2"
-                class="text-muted size-5"
-              />
-              Awecode Solutions Pvt Ltd
-            </li>
-            <li class="flex items-center gap-3 text-sm font-bold bg-background/50 p-2 rounded border border-default">
-              <UIcon
-                name="i-lucide-building"
-                class="text-muted size-5"
-              />
-              Awecode LLC
-            </li>
-          </ul>
-        </UCard>
-      </div>
+      <GuidelinesRule title="Legal entities">
+        <p>
+          Use these exact names on all legal papers, official letters, and financial vouchers:
+        </p>
+        <ul class="list-disc ps-5 space-y-1 font-medium">
+          <li>Awecode Solutions Pvt Ltd</li>
+          <li>Awecode LLC</li>
+        </ul>
+      </GuidelinesRule>
     </div>
   </section>
 </template>

@@ -35,31 +35,21 @@ function copyToClipboard(text: string, id: string) {
 <template>
   <!-- Core Visual Identity -->
   <section>
-    <h2 class="text-2xl font-bold flex items-center gap-2 mb-6 pb-4">
-      <UIcon
-        name="i-lucide-palette"
-        class="size-6 text-muted"
-      />
-      Core visual identity
-    </h2>
+    <GuidelinesHeading
+      :level="2"
+      title="Core visual identity"
+    />
 
-    <div class="grid md:grid-cols-2 gap-6">
-      <UCard>
-        <h3 class="text-lg font-bold mb-2 flex items-center gap-2">
-          <UIcon
-            name="i-lucide-swatch-book"
-            class="text-muted size-5"
-          />
-          Color palette
-        </h3>
-        <p class="text-sm text-muted mb-4">
+    <div class="space-y-10">
+      <GuidelinesRule title="Color palette">
+        <p class="mb-4">
           Our primary UI color is a warm terracotta/copper (hue ~39), in the default Awecode Terracotta theme. Two other themes change it: Balanced Blue (with info in violet, so it does not match the primary) and Neutral Black (near-black, with blue links). Three themes are available in the design system examples at <NuxtLink
             to="/examples"
             class="text-link underline"
           >awecode.com/design-system/examples</NuxtLink>. Neutral colors map exclusively to warm stone grays. Semantic colors (success, warning, error, info) communicate system state.
         </p>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-6">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-xl">
           <!-- Light Mode Preview -->
           <div class="bg-white border border-gray-200 rounded-lg p-4 space-y-4">
             <h4 class="text-xs font-bold text-gray-500 uppercase tracking-wider flex items-center gap-1.5">
@@ -144,17 +134,10 @@ function copyToClipboard(text: string, id: string) {
             </div>
           </div>
         </div>
-      </UCard>
+      </GuidelinesRule>
 
-      <UCard>
-        <h3 class="text-lg font-bold mb-2 flex items-center gap-2">
-          <UIcon
-            name="i-lucide-type"
-            class="text-muted size-5"
-          />
-          Typography
-        </h3>
-        <div class="text-sm text-muted space-y-3">
+      <GuidelinesRule title="Typography">
+        <div class="space-y-3 max-w-prose">
           <p>Our typographic scale is designed for readability and clear hierarchy, using three primary font families:</p>
           <ul class="list-disc list-inside space-y-1">
             <li>
@@ -186,29 +169,23 @@ function copyToClipboard(text: string, id: string) {
               >Fira Code</a> (Monospace)
             </li>
           </ul>
-          <p>In app interfaces, body text is <code class="bg-muted/20 px-1 py-0.5 rounded">14px</code> and headings are sans-serif in semibold (600). Docs and marketing pages use a <code class="bg-muted/20 px-1 py-0.5 rounded">16px</code> base with a <code class="bg-muted/20 px-1 py-0.5 rounded">1.5</code> line height and bold serif headings.</p>
+          <p>In app interfaces, body text is <code class="bg-muted/20 px-1 py-0.5 rounded">14px</code> and headings are sans-serif in semibold (600). Docs and marketing pages use a <code class="bg-muted/20 px-1 py-0.5 rounded">16px</code> base with a <code class="bg-muted/20 px-1 py-0.5 rounded">1.5</code> line height and semibold serif headings.</p>
         </div>
-      </UCard>
+      </GuidelinesRule>
     </div>
 
-    <!-- Configuration CTA -->
-    <div class="mt-10 p-6 rounded-xl border border-default bg-muted/20 flex flex-col sm:flex-row items-center justify-between gap-6">
-      <div class="space-y-1 text-center sm:text-left">
-        <h4 class="font-bold text-default">
-          Implementation ready
-        </h4>
-        <p class="text-sm text-muted">
-          Need to apply these brand colors and fonts to your Nuxt or Tailwind project?
-          Grab the ready-to-use theme tokens and configuration files.
-        </p>
-      </div>
+    <!-- Configuration -->
+    <div class="mt-10 space-y-3">
+      <p class="max-w-prose">
+        Need to apply these brand colors and fonts to your Nuxt or Tailwind project?
+        Grab the ready-to-use theme tokens and configuration files.
+      </p>
       <UButton
         to="/config"
         label="View configuration"
         icon="i-lucide-settings"
-        size="lg"
-        variant="subtle"
-        class="shrink-0"
+        color="neutral"
+        variant="outline"
       />
     </div>
   </section>

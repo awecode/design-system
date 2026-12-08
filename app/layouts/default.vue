@@ -7,6 +7,11 @@ const navLinks = [
   { label: 'Configuration', to: '/config' }
 ]
 
+// On phones, the menu also lists the guideline pages under Guidelines.
+const mobileLinks = navLinks.map(link => link.to === '/guidelines'
+  ? { ...link, defaultOpen: true, children: [{ label: 'Overview', to: '/guidelines', exact: true }, ...guidelinePages.map(page => ({ label: page.title, to: `/guidelines/${page.slug}` }))] }
+  : link)
+
 // The same theme setting as the example app's user menu, for the docs pages and the kitchen sink.
 const { theme, setTheme } = useTheme()
 const themeItems = computed<DropdownMenuItem[]>(() => themes.map(option => ({
@@ -86,7 +91,7 @@ const themeItems = computed<DropdownMenuItem[]>(() => themes.map(option => ({
 
       <template #body>
         <UNavigationMenu
-          :items="navLinks"
+          :items="mobileLinks"
           orientation="vertical"
           aria-label="Main"
           class="-mx-2.5"

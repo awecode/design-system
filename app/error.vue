@@ -50,6 +50,10 @@ const siteGroups: CommandPaletteGroup<CommandPaletteItem>[] = [{
     { label: 'Examples', icon: 'i-lucide-layers', to: '/examples' }
   ]
 }, {
+  id: 'guidelines',
+  label: 'Guidelines',
+  items: guidelinePages.map(page => ({ label: page.title, icon: page.icon, to: `/guidelines/${page.slug}` }))
+}, {
   id: 'examples',
   label: 'Examples',
   items: [

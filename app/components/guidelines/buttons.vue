@@ -13,25 +13,17 @@ const saveOptions = [
 <template>
   <!-- Buttons & CTAs -->
   <section class="space-y-6">
-    <h3 class="text-xl font-bold mb-4 pb-2">
-      Buttons & calls to action (CTAs)
-    </h3>
-    <div class="grid md:grid-cols-2 gap-6">
+    <GuidelinesHeading
+      :level="2"
+      title="Buttons & calls to action (CTAs)"
+    />
+    <div class="space-y-10">
       <!-- Primary vs Secondary -->
-      <UCard
-        class="flex flex-col"
-      >
-        <h4 class="font-bold mb-2 flex items-center gap-2">
-          <UIcon
-            name="i-lucide-mouse-pointer-click"
-            class="text-muted size-5"
-          />
-          Primary vs. secondary actions
-        </h4>
-        <p class="text-sm text-muted mb-4 flex-grow">
+      <GuidelinesRule title="Primary vs. secondary actions">
+        <p class="mb-4 flex-grow">
           Establish a clear visual hierarchy by restricting interfaces to a single primary action per view or form. Use the <code class="bg-muted/20 px-1 py-0.5 rounded font-mono text-xs">solid</code> primary variant to draw focus to the main objective, and use <code class="bg-muted/20 px-1 py-0.5 rounded font-mono text-xs">outline</code> or <code class="bg-muted/20 px-1 py-0.5 rounded font-mono text-xs">soft</code> secondary variants for all other actions.
         </p>
-        <div class="border-t border-default pt-4 flex gap-3">
+        <div class="rounded-md border border-default p-4 flex gap-3">
           <UButton
             label="Save changes"
           />
@@ -41,23 +33,14 @@ const saveOptions = [
             variant="outline"
           />
         </div>
-      </UCard>
+      </GuidelinesRule>
 
       <!-- Ghost Variant -->
-      <UCard
-        class="flex flex-col"
-      >
-        <h4 class="font-bold mb-2 flex items-center gap-2">
-          <UIcon
-            name="i-lucide-ghost"
-            class="text-muted size-5"
-          />
-          The ghost variant
-        </h4>
-        <p class="text-sm text-muted mb-4 flex-grow">
+      <GuidelinesRule title="The ghost variant">
+        <p class="mb-4 flex-grow">
           Use the <code class="bg-muted/20 px-1 py-0.5 rounded font-mono text-xs">ghost</code> variant for actions of low importance, such as "Cancel", "Back", or "Skip". This reduces visual clutter while ensuring the action remains accessible without competing with primary or secondary objectives.
         </p>
-        <div class="border-t border-default pt-4 flex items-center gap-3">
+        <div class="rounded-md border border-default p-4 flex items-center gap-3">
           <UButton
             label="Send request"
           />
@@ -67,23 +50,14 @@ const saveOptions = [
             variant="ghost"
           />
         </div>
-      </UCard>
+      </GuidelinesRule>
 
       <!-- Dropdown Actions -->
-      <UCard
-        class="flex flex-col"
-      >
-        <h4 class="font-bold mb-2 flex items-center gap-2">
-          <UIcon
-            name="i-lucide-chevron-down-square"
-            class="text-muted size-5"
-          />
-          Split buttons & dropdowns
-        </h4>
-        <p class="text-sm text-muted mb-4 flex-grow">
+      <GuidelinesRule title="Split buttons & dropdowns">
+        <p class="mb-4 flex-grow">
           Use split buttons when you have more than two related tasks. They keep the primary action instantly accessible, while grouping alternatives in a dropdown. The main button triggers the default action (such as “Save”), and the chevron opens less common options.
         </p>
-        <div class="border-t border-default pt-4 flex gap-3">
+        <div class="rounded-md border border-default p-4 flex gap-3">
           <UFieldGroup>
             <UButton label="Save changes" />
 
@@ -98,23 +72,14 @@ const saveOptions = [
             </UDropdownMenu>
           </UFieldGroup>
         </div>
-      </UCard>
+      </GuidelinesRule>
 
       <!-- Icon Buttons -->
-      <UCard
-        class="flex flex-col"
-      >
-        <h4 class="font-bold mb-2 flex items-center gap-2">
-          <UIcon
-            name="i-lucide-sparkles"
-            class="text-muted size-5"
-          />
-          Icons within buttons
-        </h4>
-        <p class="text-sm text-muted mb-4 flex-grow">
+      <GuidelinesRule title="Icons within buttons">
+        <p class="mb-4 flex-grow">
           Enhance button scannability by including a leading or trailing icon, but avoid overusing them. When using a standalone icon button without a label, always pair it with a tooltip and an <code class="bg-muted/20 px-1 py-0.5 rounded font-mono text-xs">aria-label</code> for accessibility.
         </p>
-        <div class="border-t border-default pt-4 flex gap-3 items-center">
+        <div class="rounded-md border border-default p-4 flex gap-3 items-center">
           <UButton
             label="Download"
             icon="i-lucide-download"
@@ -126,7 +91,7 @@ const saveOptions = [
             variant="outline"
           />
         </div>
-      </UCard>
+      </GuidelinesRule>
     </div>
   </section>
 </template>

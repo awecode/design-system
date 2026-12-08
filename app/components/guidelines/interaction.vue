@@ -46,35 +46,22 @@ function onCommand(item: { label?: string }) {
   <div class="space-y-12">
     <!-- Density & restraint -->
     <section>
-      <h3 class="text-xl font-bold mb-4 pb-2">
-        Density & restraint
-      </h3>
-      <div class="grid md:grid-cols-2 gap-6">
-        <UCard>
-          <h4 class="font-bold mb-2 flex items-center gap-2">
-            <UIcon
-              name="i-lucide-rows-3"
-              class="text-muted size-5"
-            />
-            Information density
-          </h4>
-          <p class="text-sm text-muted">
+      <GuidelinesHeading
+        :level="2"
+        title="Density & restraint"
+      />
+      <div class="space-y-10">
+        <GuidelinesRule title="Information density">
+          <p>
             Keep screens compact by how you lay them out, not by resizing components. Use Nuxt UI's default component sizes (tables use the compact row padding from the shared <code class="bg-muted/20 px-1 py-0.5 rounded">app.config.ts</code>), and get density from layout choices: single-line table rows, secondary details in <code class="bg-muted/20 px-1 py-0.5 rounded">text-muted</code> next to the main value instead of on a new line, no cards nested inside cards, and no large heading above app content when the top bar already shows the page title.
           </p>
-        </UCard>
+        </GuidelinesRule>
 
-        <UCard>
-          <h4 class="font-bold mb-2 flex items-center gap-2">
-            <UIcon
-              name="i-lucide-palette"
-              class="text-muted size-5"
-            />
-            Color restraint
-          </h4>
-          <p class="text-sm text-muted mb-4">
+        <GuidelinesRule title="Color restraint">
+          <p class="mb-4">
             Interface chrome is neutral: backgrounds, borders, navigation, and icons use the neutral scale. Color is reserved for meaning: the one primary action in a view, status, priority, and errors. Do not tint whole sections, and do not use the primary color for decoration such as heading icons or borders.
           </p>
-          <div class="border-t border-default pt-4 flex items-center gap-2">
+          <div class="rounded-md border border-default p-4 flex items-center gap-2">
             <UButton label="Create order" />
             <UButton
               label="Export"
@@ -88,20 +75,13 @@ function onCommand(item: { label?: string }) {
               aria-label="Display options"
             />
           </div>
-        </UCard>
+        </GuidelinesRule>
 
-        <UCard>
-          <h4 class="font-bold mb-2 flex items-center gap-2">
-            <UIcon
-              name="i-lucide-circle-dot"
-              class="text-muted size-5"
-            />
-            Status indicators
-          </h4>
-          <p class="text-sm text-muted mb-4">
+        <GuidelinesRule title="Status indicators">
+          <p class="mb-4">
             Show a status as an outlined badge with a leading icon, so it reads without relying on color. Use the same icon for the same stage across every workflow: dashed circle for not started, empty circle for to do, dotted circle for in progress, check for done, and cross for canceled.
           </p>
-          <div class="border-t border-default pt-4 flex flex-wrap gap-2">
+          <div class="rounded-md border border-default p-4 flex flex-wrap gap-2">
             <UBadge
               v-for="status in statuses"
               :key="status.label"
@@ -111,41 +91,28 @@ function onCommand(item: { label?: string }) {
               variant="outline"
             />
           </div>
-        </UCard>
+        </GuidelinesRule>
 
-        <UCard>
-          <h4 class="font-bold mb-2 flex items-center gap-2">
-            <UIcon
-              name="i-lucide-zap"
-              class="text-muted size-5"
-            />
-            Motion
-          </h4>
-          <p class="text-sm text-muted">
+        <GuidelinesRule title="Motion">
+          <p>
             Interactions should feel instant. Rely on the transitions built into Nuxt UI components and do not add custom animations on top of them. Never hold back a response, navigation, or toast to let an animation finish.
           </p>
-        </UCard>
+        </GuidelinesRule>
       </div>
     </section>
 
     <!-- Keyboard -->
     <section>
-      <h3 class="text-xl font-bold mb-4 pb-2">
-        Keyboard first
-      </h3>
-      <div class="grid md:grid-cols-2 gap-6">
-        <UCard>
-          <h4 class="font-bold mb-2 flex items-center gap-2">
-            <UIcon
-              name="i-lucide-keyboard"
-              class="text-muted size-5"
-            />
-            Shortcuts for frequent actions
-          </h4>
-          <p class="text-sm text-muted mb-4">
+      <GuidelinesHeading
+        :level="2"
+        title="Keyboard first"
+      />
+      <div class="space-y-10">
+        <GuidelinesRule title="Shortcuts for frequent actions">
+          <p class="mb-4">
             Every frequent action gets a shortcut. Use single keys for global actions and a <UKbd value="G" />-then-key sequence for navigation. Shortcuts never fire while the user is typing in a field. People can turn single-key shortcuts off in the user menu, because speech input users dictate words that would trigger them (WCAG 2.1.4). While they are off, hide their hints too. Shortcuts with <UKbd value="meta" /> always work. Give every single-key shortcut a matching command in the command menu, so it stays reachable when single keys are off. In a real app, save the on/off choice with the user's preferences so it follows them to every device. A shortcut is never the only way to do something: every shortcut also has a button, a menu item or a command menu entry.
           </p>
-          <ul class="border-t border-default pt-4 text-sm space-y-2">
+          <ul class="rounded-md border border-default p-4 text-sm space-y-2">
             <li class="flex items-center justify-between">
               <span class="text-muted">Command menu</span><span class="flex gap-1"><UKbd value="meta" /><UKbd value="K" /></span>
             </li>
@@ -165,20 +132,13 @@ function onCommand(item: { label?: string }) {
               <span class="text-muted">Close the top layer</span><UKbd value="escape" />
             </li>
           </ul>
-        </UCard>
+        </GuidelinesRule>
 
-        <UCard>
-          <h4 class="font-bold mb-2 flex items-center gap-2">
-            <UIcon
-              name="i-lucide-eye"
-              class="text-muted size-5"
-            />
-            Discoverable shortcuts
-          </h4>
-          <p class="text-sm text-muted mb-4">
+        <GuidelinesRule title="Discoverable shortcuts">
+          <p class="mb-4">
             Show the shortcut wherever the action appears: in button tooltips, in menu items, and in the command menu. People learn shortcuts by seeing them next to the action they already use.
           </p>
-          <div class="border-t border-default pt-4 flex items-center gap-2">
+          <div class="rounded-md border border-default p-4 flex items-center gap-2">
             <UTooltip
               text="Create order"
               :kbds="['C']"
@@ -197,17 +157,10 @@ function onCommand(item: { label?: string }) {
               />
             </UDropdownMenu>
           </div>
-        </UCard>
+        </GuidelinesRule>
 
-        <UCard>
-          <h4 class="font-bold mb-2 flex items-center gap-2">
-            <UIcon
-              name="i-lucide-command"
-              class="text-muted size-5"
-            />
-            Command menu
-          </h4>
-          <p class="text-sm text-muted mb-4">
+        <GuidelinesRule title="Command menu">
+          <p class="mb-4">
             Every app has a command menu on <UKbd value="meta" /> <UKbd value="K" /> that searches pages and actions. List actions for the current page and selection first, then navigation.
           </p>
           <div class="border border-default rounded-md overflow-hidden">
@@ -218,17 +171,10 @@ function onCommand(item: { label?: string }) {
               @update:model-value="onCommand"
             />
           </div>
-        </UCard>
+        </GuidelinesRule>
 
-        <UCard>
-          <h4 class="font-bold mb-2 flex items-center gap-2">
-            <UIcon
-              name="i-lucide-mouse-pointer-2"
-              class="text-muted size-5"
-            />
-            Context menus
-          </h4>
-          <p class="text-sm text-muted mb-4">
+        <GuidelinesRule title="Context menus">
+          <p class="mb-4">
             Right-clicking a row or card opens the same actions as its <UIcon
               name="i-lucide-ellipsis"
               class="align-middle"
@@ -239,7 +185,7 @@ function onCommand(item: { label?: string }) {
               Right-click here
             </div>
           </UContextMenu>
-        </UCard>
+        </GuidelinesRule>
       </div>
     </section>
   </div>

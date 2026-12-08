@@ -3,6 +3,13 @@
 const paths = [
   '/',
   '/guidelines',
+  '/guidelines/foundations',
+  '/guidelines/writing',
+  '/guidelines/interaction',
+  '/guidelines/components',
+  '/guidelines/feedback',
+  '/guidelines/accessibility',
+  '/guidelines/technology',
   '/skills',
   '/config',
   '/kitchen-sink',
