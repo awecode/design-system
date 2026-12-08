@@ -23,6 +23,11 @@
         <p class="text-sm text-muted mt-2">
           Write ranges with "to" in text: "Nov 5 to Dec 4, 2026", "Showing 1 to 20 of 24". Use a dash only in tight labels, such as a filter button or chip.
         </p>
+        <ul class="text-sm text-muted list-disc pl-5 mt-2 space-y-1">
+          <li>Write times as "2:00 PM", with a space and a capital PM. Chart axes can shorten them to "2 PM".</li>
+          <li>A relative time, such as "2 hours ago", always lets people see the exact date and time, such as "Dec 8, 2026, 2:14 PM", without needing to hover.</li>
+          <li>Name the time zone when people may be somewhere else, such as "back by 2:00 PM Nepal time".</li>
+        </ul>
       </UCard>
 
       <UCard>
