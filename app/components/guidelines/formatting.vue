@@ -69,6 +69,19 @@
           Always use proper pluralization. For example, use <code class="bg-muted/20 px-1 py-0.5 rounded">1 person</code> and <code class="bg-muted/20 px-1 py-0.5 rounded">0 people</code>. For words like "company", do not simply append "s"; use the correct plural, such as "companies". Only use the singular form exclusively for the count of 1. Use the plural form for 0, negative values, and indeterminate values.
         </p>
       </UCard>
+      <UCard>
+        <h3 class="font-bold mb-2 flex items-center gap-2">
+          <UIcon
+            name="i-lucide-hash"
+            class="text-muted"
+          /> Codes and IDs
+        </h3>
+        <ul class="text-sm text-muted space-y-2 list-disc pl-5">
+          <li>Show codes people copy, type or read out, such as a reference code to quote to support, in the mono font. In it, <code class="bg-muted/20 px-1 py-0.5 rounded">I l 1</code> and <code class="bg-muted/20 px-1 py-0.5 rounded">O 0</code> look different.</li>
+          <li>Generated codes leave out characters that look alike: <code class="bg-muted/20 px-1 py-0.5 rounded">I l 1 O 0</code>.</li>
+          <li>IDs made of a fixed prefix and a number, such as ORD-1048, stay in the normal font, since only digits change.</li>
+        </ul>
+      </UCard>
       <UCard class="md:col-span-2">
         <h3 class="font-bold mb-2 flex items-center gap-2">
           <UIcon
