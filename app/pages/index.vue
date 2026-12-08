@@ -62,7 +62,7 @@ const moreLinks = [
         variant="subtle"
         :links="[
           {
-            label: 'Start a Project with Awecode',
+            label: 'Start a project with Awecode',
             to: 'https://awecode.com/contact',
             target: '_blank',
             icon: 'i-lucide-message-circle',

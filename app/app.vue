@@ -23,7 +23,12 @@ useSeoMeta({
   description,
   ogTitle: siteName,
   ogDescription: description,
-  twitterCard: 'summary',
+  // One share image for every page: the logo, "Design System" and the site's address.
+  ogImage: `${config.public.siteUrl}${config.app.baseURL}og-image.png`,
+  ogImageWidth: 1200,
+  ogImageHeight: 630,
+  ogImageAlt: 'Awecode Design System: human interface guidelines, patterns and working examples for building Awecode apps.',
+  twitterCard: 'summary_large_image',
   ogSiteName: siteName,
   ogType: 'website',
   ogUrl: canonical
