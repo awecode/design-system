@@ -12,8 +12,9 @@ const toast = useToast()
 const undoToast = useUndoToast()
 
 // Simulated initial fetch: show the table loading state, never an empty state, while pending.
+// 1.5 seconds puts it in the 1 to 10 second range, where a skeleton belongs.
 const loading = ref(true)
-onMounted(() => setTimeout(() => (loading.value = false), 800))
+onMounted(() => setTimeout(() => (loading.value = false), 1500))
 
 // Sub-lists, kept in the URL (?view=) so back/forward and shared links work.
 const views = [

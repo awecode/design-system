@@ -54,7 +54,7 @@ const openAsyncModal = () => {
         Data loading & processing
       </h3>
       <p class="text-sm text-muted max-w-4xl mb-2">
-        Match the feedback to the wait:
+        Match the feedback to how long the wait usually is on a slow connection, not on your own machine:
       </p>
       <ul class="text-sm text-muted max-w-4xl list-disc ps-5 space-y-1">
         <li><strong>Under about 1 second:</strong> no indicator. The result itself is the feedback, and a spinner would only flash.</li>
