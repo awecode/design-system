@@ -1,10 +1,11 @@
 <script setup lang="ts">
 import type { DropdownMenuItem } from '@nuxt/ui'
 
-// Signed-in user at the bottom of the sidebar: account email, appearance, shortcuts, and sign out.
+// Signed-in user at the bottom of the sidebar: account email, appearance, theme, shortcuts, and sign out.
 defineProps<{ collapsed?: boolean }>()
 
 const colorMode = useColorMode()
+const { theme, setTheme } = useTheme()
 const singleKeys = useSingleKeyShortcuts()
 
 const user = { name: 'Sita Sharma', email: 'sita@example.com' }
@@ -29,6 +30,18 @@ const items = computed<DropdownMenuItem[][]>(() => [[
       // Keep the menu open so the change can be seen and undone.
       event.preventDefault()
       colorMode.preference = mode.value
+    }
+  }))
+}, {
+  label: 'Theme',
+  icon: 'i-lucide-palette',
+  children: themes.map(option => ({
+    label: option.label,
+    type: 'checkbox' as const,
+    checked: theme.value === option.value,
+    onSelect(event: Event) {
+      event.preventDefault()
+      setTheme(option.value)
     }
   }))
 }, {

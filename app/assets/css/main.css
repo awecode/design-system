@@ -73,6 +73,46 @@
 }
 
 /*
+ * Links use text-link, not text-primary, so a theme can give links their own color.
+ * By default they match the primary color.
+ */
+@theme inline {
+  --color-link: var(--ui-link);
+}
+
+:root {
+  --ui-link: var(--ui-primary);
+}
+
+/*
+ * Themes. Awecode Terracotta is the default above. The other two change only the
+ * primary, link and info colors, set by data-theme on <html>. Light mode uses the
+ * 600 or 700 shade and dark mode the 400 shade, as the defaults above do.
+ */
+
+/* Balanced Blue: info moves to violet so status badges do not look like the primary color. */
+:root[data-theme="blue"] {
+  --ui-primary: var(--color-blue-600);
+  --ui-info: var(--color-violet-700);
+}
+
+:root.dark[data-theme="blue"] {
+  --ui-primary: var(--color-blue-400);
+  --ui-info: var(--color-violet-400);
+}
+
+/* Neutral Black: near-black main actions (white in dark mode) and blue links. */
+:root[data-theme="neutral"] {
+  --ui-primary: var(--ui-color-neutral-900);
+  --ui-link: var(--color-blue-600);
+}
+
+:root.dark[data-theme="neutral"] {
+  --ui-primary: var(--ui-color-neutral-100);
+  --ui-link: var(--color-blue-400);
+}
+
+/*
  * Print area: when a page has an element with [data-print-area], printing
  * (the Print button or Ctrl+P) outputs only that element, on white paper in
  * light colors. Everything else is hidden and the dashboard's fixed-height,

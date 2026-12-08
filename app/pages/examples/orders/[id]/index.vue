@@ -276,7 +276,7 @@ defineShortcuts({ meta_backspace: deleteOrder })
               No notes.
               <ULink
                 :to="`/examples/orders/${id}/edit`"
-                class="text-primary underline"
+                class="text-link underline"
               >
                 Add a note
               </ULink>

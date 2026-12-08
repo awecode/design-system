@@ -190,7 +190,7 @@ async function finish(event: FormSubmitEvent<z.output<typeof nameSchema>>) {
     <template #password-hint>
       <ULink
         to="/examples/auth/forgot-password"
-        class="text-primary font-medium hover:underline"
+        class="text-link font-medium hover:underline"
       >Forgot password?</ULink>
     </template>
 
@@ -209,7 +209,7 @@ async function finish(event: FormSubmitEvent<z.output<typeof nameSchema>>) {
       <div class="flex flex-col gap-1">
         <ULink
           as="button"
-          class="text-primary font-medium hover:underline"
+          class="text-link font-medium hover:underline"
           @click="usePassword(step !== 'password')"
         >
           {{ step === 'password' ? 'Continue with email instead' : 'Sign in with a password' }}
@@ -264,13 +264,13 @@ async function finish(event: FormSubmitEvent<z.output<typeof nameSchema>>) {
           <ULink
             as="button"
             :disabled="resendWait > 0"
-            class="text-primary font-medium hover:underline tabular-nums"
+            class="text-link font-medium hover:underline tabular-nums"
             @click="resend"
           >{{ resendLabel }}</ULink>
           or
           <ULink
             as="button"
-            class="text-primary font-medium hover:underline"
+            class="text-link font-medium hover:underline"
             @click="startOver"
           >use a different email</ULink>.
         </span>
@@ -279,7 +279,7 @@ async function finish(event: FormSubmitEvent<z.output<typeof nameSchema>>) {
           <!-- Stands in for the link in the email. -->
           <ULink
             as="button"
-            class="text-primary font-medium hover:underline"
+            class="text-link font-medium hover:underline"
             @click="signedIn"
           >Open the sign-in link</ULink>
         </span>

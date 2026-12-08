@@ -22,7 +22,7 @@
           Ensure all UI elements meet <NuxtLink
             to="https://www.w3.org/TR/WCAG22/#contrast-minimum"
             target="_blank"
-            class="text-primary underline"
+            class="text-link underline"
           >WCAG 2.2 AA</NuxtLink> contrast requirements, maintaining a minimum contrast ratio of 4.5:1 for normal text and 3:1 for large text and UI components in both light and dark modes.
         </p>
         <p class="text-sm text-muted mt-3">

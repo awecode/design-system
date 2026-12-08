@@ -317,7 +317,7 @@ const handleSignUp = () => {
               <ULink
                 to="#"
                 raw
-                class="font-medium text-primary hover:underline"
+                class="font-medium text-link hover:underline"
                 @click.prevent
               >
                 {{ row.original.name }}

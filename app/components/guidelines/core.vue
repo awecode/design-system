@@ -53,7 +53,7 @@ function copyToClipboard(text: string, id: string) {
           Color palette
         </h3>
         <p class="text-sm text-muted mb-4">
-          Our primary UI color is a warm terracotta/copper (hue ~39). Neutral colors map exclusively to warm stone grays. Semantic colors (success, warning, error, info) communicate system state.
+          Our primary UI color is a warm terracotta/copper (hue ~39), in the default Awecode Terracotta theme. Two other themes change it: Balanced Blue (with info in violet, so it does not match the primary) and Neutral Black (near-black, with blue links). Neutral colors map exclusively to warm stone grays. Semantic colors (success, warning, error, info) communicate system state.
         </p>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-6">
@@ -159,11 +159,11 @@ function copyToClipboard(text: string, id: string) {
               <a
                 href="https://fonts.google.com/specimen/Fira+Sans"
                 target="_blank"
-                class="text-primary underline"
+                class="text-link underline"
               >Fira Sans</a> (Sans-serif), with <a
                 href="https://fonts.google.com/specimen/Mukta"
                 target="_blank"
-                class="text-primary underline"
+                class="text-link underline"
               >Mukta</a> for Nepali (Devanagari)
             </li>
             <li class="font-serif">
@@ -171,7 +171,7 @@ function copyToClipboard(text: string, id: string) {
               <a
                 href="https://fonts.google.com/specimen/Source+Serif+4"
                 target="_blank"
-                class="text-primary underline"
+                class="text-link underline"
               >Source Serif 4</a> (Serif, semibold)
             </li>
             <li class="font-mono">
@@ -179,7 +179,7 @@ function copyToClipboard(text: string, id: string) {
               <a
                 href="https://fonts.google.com/specimen/Fira+Code"
                 target="_blank"
-                class="text-primary underline"
+                class="text-link underline"
               >Fira Code</a> (Monospace)
             </li>
           </ul>

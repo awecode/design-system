@@ -452,7 +452,7 @@ const recentPayments = computed(() => invoices.value
                 </h2>
                 <ULink
                   to="/examples/invoices?view=unpaid"
-                  class="text-sm text-primary underline"
+                  class="text-sm text-link underline"
                 >
                   View all unpaid invoices
                 </ULink>
@@ -471,7 +471,7 @@ const recentPayments = computed(() => invoices.value
                   <ULink
                     :to="`/examples/invoices/${invoice.id}`"
                     raw
-                    class="font-medium text-primary hover:underline"
+                    class="font-medium text-link hover:underline"
                   >
                     {{ invoice.id }}
                   </ULink>
@@ -517,7 +517,7 @@ const recentPayments = computed(() => invoices.value
                   <ULink
                     :to="`/examples/invoices/${payment.invoiceId}`"
                     raw
-                    class="font-medium text-primary hover:underline"
+                    class="font-medium text-link hover:underline"
                   >
                     {{ payment.invoiceId }}
                   </ULink>

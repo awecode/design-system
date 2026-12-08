@@ -10,7 +10,13 @@ export default defineNuxtConfig({
   },
 
   app: {
-    baseURL: '/design-system/'
+    baseURL: '/design-system/',
+    head: {
+      // Applies the stored color theme before the page paints (see composables/useTheme.ts).
+      script: [{
+        innerHTML: `try{var t=localStorage.getItem('awecode-theme');if(t==='blue'||t==='neutral')document.documentElement.dataset.theme=t}catch(e){}`
+      }]
+    }
   },
 
   css: ['~/assets/css/main.css'],

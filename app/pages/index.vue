@@ -40,7 +40,7 @@ const moreLinks = [
           :key="link.to"
           :to="link.to"
           :target="link.external ? '_blank' : undefined"
-          class="text-sm font-medium text-muted hover:text-primary flex items-center gap-2 transition-colors group"
+          class="text-sm font-medium text-muted hover:text-link flex items-center gap-2 transition-colors group"
         >
           <UIcon
             :name="link.icon"

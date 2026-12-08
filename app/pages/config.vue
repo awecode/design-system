@@ -78,6 +78,46 @@ const nuxtCss = `@import "tailwindcss";
   --ui-text-dimmed: var(--ui-color-neutral-400);
   /* Control borders at exactly 3:1 on the dark background (the default is 1.70:1). */
   --ui-border-accented: oklch(50.8% 0.013 58.071);
+}
+
+/*
+ * Links use text-link, not text-primary, so a theme can give links their own color.
+ * By default they match the primary color.
+ */
+@theme inline {
+  --color-link: var(--ui-link);
+}
+
+:root {
+  --ui-link: var(--ui-primary);
+}
+
+/*
+ * Themes. Awecode Terracotta is the default above. The other two change only the
+ * primary, link and info colors, set by data-theme on <html>. Light mode uses the
+ * 600 or 700 shade and dark mode the 400 shade, as the defaults above do.
+ */
+
+/* Balanced Blue: info moves to violet so status badges do not look like the primary color. */
+:root[data-theme="blue"] {
+  --ui-primary: var(--color-blue-600);
+  --ui-info: var(--color-violet-700);
+}
+
+:root.dark[data-theme="blue"] {
+  --ui-primary: var(--color-blue-400);
+  --ui-info: var(--color-violet-400);
+}
+
+/* Neutral Black: near-black main actions (white in dark mode) and blue links. */
+:root[data-theme="neutral"] {
+  --ui-primary: var(--ui-color-neutral-900);
+  --ui-link: var(--color-blue-600);
+}
+
+:root.dark[data-theme="neutral"] {
+  --ui-primary: var(--ui-color-neutral-100);
+  --ui-link: var(--color-blue-400);
 }`
 
 const tailwindThemeCss = `@import "tailwindcss";
@@ -91,7 +131,7 @@ const tailwindThemeCss = `@import "tailwindcss";
   --card-foreground: oklch(0.2174 0.0019 106.5582);
   --popover: oklch(1.0000 0 0);
   --popover-foreground: oklch(0.2593 0.0110 99.3258);
-  --primary: oklch(0.6082 0.0835 38.9098);
+  --primary: oklch(0.517 0.072 37.14);
   --primary-foreground: oklch(1.0000 0 0);
   --secondary: oklch(0.9210 0.0081 98.8864);
   --secondary-foreground: oklch(0.4266 0.0098 99.0797);
@@ -103,7 +143,7 @@ const tailwindThemeCss = `@import "tailwindcss";
   --destructive-foreground: oklch(1.0000 0 0);
   --border: oklch(0.8822 0.0042 91.4510);
   --input: oklch(0.6530 0.0085 98.9207);
-  --ring: oklch(0.6082 0.0835 38.9098);
+  --ring: oklch(0.517 0.072 37.14);
   --chart-1: oklch(0.5446 0.0775 44.1554);
   --chart-2: oklch(0.7314 0.0952 292.9291);
   --chart-3: oklch(0.8729 0.0168 91.5683);
@@ -147,7 +187,7 @@ const tailwindThemeCss = `@import "tailwindcss";
   --popover: oklch(0.3085 0.0035 106.6039);
   --popover-foreground: oklch(0.9186 0.0013 106.4256);
   --primary: oklch(0.6678 0.0785 38.6005);
-  --primary-foreground: oklch(1.0000 0 0);
+  --primary-foreground: oklch(0.2174 0.0019 106.5582);
   --secondary: oklch(0.9793 0.0029 84.5589);
   --secondary-foreground: oklch(0.3085 0.0035 106.6039);
   --muted: oklch(0.2213 0.0038 106.7070);
@@ -201,6 +241,7 @@ const tailwindThemeCss = `@import "tailwindcss";
   --color-popover-foreground: var(--popover-foreground);
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
+  --color-link: var(--link);
   --color-secondary: var(--secondary);
   --color-secondary-foreground: var(--secondary-foreground);
   --color-muted: var(--muted);
@@ -245,6 +286,42 @@ const tailwindThemeCss = `@import "tailwindcss";
   --shadow-2xl: var(--shadow-2xl);
 }
 
+/*
+ * Links use text-link, not text-primary, so a theme can give links their own color.
+ * By default they match the primary color.
+ */
+:root {
+  --link: var(--primary);
+}
+
+/*
+ * Themes. Awecode Terracotta is the default above. The other two change only the
+ * primary and link colors, set by data-theme on <html>. Balanced Blue: if you show
+ * an info status in blue, make it violet so it does not look like the primary color.
+ */
+:root[data-theme="blue"] {
+  --primary: oklch(54.6% 0.245 262.881);
+  --ring: oklch(54.6% 0.245 262.881);
+}
+
+:root.dark[data-theme="blue"] {
+  --primary: oklch(70.7% 0.165 254.624);
+  --ring: oklch(70.7% 0.165 254.624);
+}
+
+/* Neutral Black: near-black main actions (white in dark mode) and blue links. */
+:root[data-theme="neutral"] {
+  --primary: oklch(21.6% 0.006 56.043);
+  --ring: oklch(21.6% 0.006 56.043);
+  --link: oklch(54.6% 0.245 262.881);
+}
+
+:root.dark[data-theme="neutral"] {
+  --primary: oklch(97% 0.001 106.424);
+  --ring: oklch(97% 0.001 106.424);
+  --link: oklch(70.7% 0.165 254.624);
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;
@@ -281,6 +358,9 @@ const nuxtAppConfig = `export default defineAppConfig({
 
 // Nuxt Fonts loads only weights 400 and 700 by default, but Nuxt UI also uses 500 and 600.
 const nuxtConfig = `export default defineNuxtConfig({
+  // Color theme: leave this out for Awecode Terracotta, or set 'blue' (Balanced Blue) or 'neutral' (Neutral Black).
+  // app: { head: { htmlAttrs: { 'data-theme': 'blue' } } },
+
   fonts: {
     families: [
       { name: 'Fira Sans', weights: [400, 500, 600, 700] },
@@ -324,9 +404,9 @@ const configs: Record<string, any[]> = {
     },
     {
       file: 'nuxt.config.ts',
-      description: 'Font weights and the Devanagari subset',
+      description: 'Font weights, the Devanagari subset, and the color theme',
       content: nuxtConfig,
-      instructions: 'Merge the fonts option into nuxt.config.ts.'
+      instructions: 'Merge the fonts option into nuxt.config.ts. To use Balanced Blue or Neutral Black, uncomment the app line and set the theme.'
     },
     {
       file: 'app.config.ts',

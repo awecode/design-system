@@ -1,9 +1,24 @@
-<script setup>
+<script setup lang="ts">
+import type { DropdownMenuItem } from '@nuxt/ui'
+
 const navLinks = [
   { label: 'Guidelines', to: '/guidelines' },
   { label: 'Examples', to: '/examples' },
   { label: 'Configuration', to: '/config' }
 ]
+
+// The same theme setting as the example app's user menu, for the docs pages and the kitchen sink.
+const { theme, setTheme } = useTheme()
+const themeItems = computed<DropdownMenuItem[]>(() => themes.map(option => ({
+  label: option.label,
+  type: 'checkbox' as const,
+  checked: theme.value === option.value,
+  onSelect(event: Event) {
+    // Keep the menu open so the change can be seen and undone.
+    event.preventDefault()
+    setTheme(option.value)
+  }
+})))
 </script>
 
 <template>
@@ -35,6 +50,17 @@ const navLinks = [
       />
 
       <template #right>
+        <UDropdownMenu :items="themeItems">
+          <UTooltip text="Theme">
+            <UButton
+              icon="i-lucide-palette"
+              aria-label="Theme"
+              color="neutral"
+              variant="ghost"
+            />
+          </UTooltip>
+        </UDropdownMenu>
+
         <UColorModeButton />
 
         <UButton
@@ -88,6 +114,7 @@ const navLinks = [
             to="https://ui.nuxt.com"
             target="_blank"
             variant="link"
+            class="text-link"
           >
             Nuxt UI
           </UButton>

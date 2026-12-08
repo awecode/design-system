@@ -244,7 +244,7 @@ definePageCommands('Invoices', () => [{
           <ULink
             :to="`/examples/invoices/${row.original.id}`"
             raw
-            class="font-medium text-primary hover:underline"
+            class="font-medium text-link hover:underline"
           >
             {{ row.original.id }}
           </ULink>

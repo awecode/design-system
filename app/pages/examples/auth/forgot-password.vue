@@ -55,7 +55,7 @@ function resend() {
     <template #footer>
       <ULink
         to="/examples/auth/sign-in"
-        class="text-primary font-medium hover:underline"
+        class="text-link font-medium hover:underline"
       >Back to sign in</ULink>
     </template>
   </UAuthForm>
@@ -88,13 +88,13 @@ function resend() {
       <ULink
         as="button"
         :disabled="resendWait > 0"
-        class="text-primary font-medium hover:underline tabular-nums"
+        class="text-link font-medium hover:underline tabular-nums"
         @click="resend"
       >{{ resendLabel }}</ULink>.
     </p>
     <ULink
       to="/examples/auth/sign-in"
-      class="text-sm text-primary font-medium hover:underline"
+      class="text-sm text-link font-medium hover:underline"
     >Back to sign in</ULink>
   </div>
 </template>

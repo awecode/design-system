@@ -627,7 +627,7 @@ defineShortcuts({
             <ULink
               :to="`/examples/orders/${row.original.id}`"
               raw
-              class="font-medium text-primary hover:underline"
+              class="font-medium text-link hover:underline"
             >
               {{ row.original.id }}
             </ULink>

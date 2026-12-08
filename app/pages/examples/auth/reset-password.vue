@@ -102,7 +102,7 @@ async function onSubmit(_event: FormSubmitEvent<Schema>) {
     <template #footer>
       <ULink
         to="/examples/auth/sign-in"
-        class="text-primary font-medium hover:underline"
+        class="text-link font-medium hover:underline"
       >Back to sign in</ULink>
     </template>
   </UAuthForm>
