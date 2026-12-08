@@ -25,6 +25,9 @@
             class="text-primary underline"
           >WCAG 2.2 AA</NuxtLink> contrast requirements, maintaining a minimum contrast ratio of 4.5:1 for normal text and 3:1 for large text and UI components in both light and dark modes.
         </p>
+        <p class="text-sm text-muted mt-3">
+          <strong>Never use color alone to carry meaning.</strong> Pair it with text or an icon: status badges have a label, chart lines have a legend or direct labels, errors have a message, and destructive buttons name what they do. Red and our primary color can look alike to people with red-green color blindness.
+        </p>
       </UCard>
 
       <UCard
