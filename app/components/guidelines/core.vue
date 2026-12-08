@@ -53,7 +53,10 @@ function copyToClipboard(text: string, id: string) {
           Color palette
         </h3>
         <p class="text-sm text-muted mb-4">
-          Our primary UI color is a warm terracotta/copper (hue ~39), in the default Awecode Terracotta theme. Two other themes change it: Balanced Blue (with info in violet, so it does not match the primary) and Neutral Black (near-black, with blue links). Neutral colors map exclusively to warm stone grays. Semantic colors (success, warning, error, info) communicate system state.
+          Our primary UI color is a warm terracotta/copper (hue ~39), in the default Awecode Terracotta theme. Two other themes change it: Balanced Blue (with info in violet, so it does not match the primary) and Neutral Black (near-black, with blue links). Three themes are available in the design system examples at <NuxtLink
+            to="/examples"
+            class="text-link underline"
+          >awecode.com/design-system/examples</NuxtLink>. Neutral colors map exclusively to warm stone grays. Semantic colors (success, warning, error, info) communicate system state.
         </p>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-6">
