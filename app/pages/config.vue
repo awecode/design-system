@@ -445,7 +445,7 @@ function copyToClipboard(text: string) {
 function copyForAgent(content: string, instructions: string) {
   const text = `${content}\n\n---\nINSTRUCTIONS FOR AGENT:\n${instructions}`
   copy(text)
-  toast.add({ title: 'Copied for Agent', description: 'Included code and instructions.' })
+  toast.add({ title: 'Copied for agent', description: 'Included code and instructions.' })
 }
 </script>
 
@@ -493,7 +493,7 @@ function copyForAgent(content: string, instructions: string) {
                   icon="i-lucide-bot"
                   size="sm"
                   variant="subtle"
-                  label="Copy for Agent"
+                  label="Copy for agent"
                   @click="copyForAgent(config.content, config.instructions)"
                 />
                 <UButton
@@ -501,7 +501,7 @@ function copyForAgent(content: string, instructions: string) {
                   size="sm"
                   color="neutral"
                   variant="subtle"
-                  label="Copy Code"
+                  label="Copy code"
                   @click="copyToClipboard(config.content)"
                 />
               </div>
