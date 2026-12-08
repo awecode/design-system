@@ -119,5 +119,12 @@ function copyText(text: string, title: string) {
         </div>
       </section>
     </div>
+
+    <p class="mt-12 pt-6 border-t border-default text-sm text-muted">
+      For the rest of the stack, see <NuxtLink
+        to="https://github.com/awecode/nuxt-skills"
+        class="text-link hover:underline"
+      >nuxt-skills</NuxtLink>: skills for Awecode Nuxt projects that cover conventions, databases, auth, Cloudflare and AI.
+    </p>
   </div>
 </template>

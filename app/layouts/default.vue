@@ -4,7 +4,7 @@ import type { DropdownMenuItem } from '@nuxt/ui'
 const navLinks = [
   { label: 'Guidelines', to: '/guidelines' },
   { label: 'Examples', to: '/examples' },
-  { label: 'Configuration', to: '/config' }
+  { label: 'Skills', to: '/skills' }
 ]
 
 // On phones, the menu also lists the guideline pages under Guidelines.
