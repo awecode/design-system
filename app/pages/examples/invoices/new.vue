@@ -164,8 +164,21 @@ function saveDraft() {
   form.value?.submit()
 }
 
+// An issued invoice cannot be edited or deleted, so issuing asks first. Drafts save at once.
+const issueOpen = ref(false)
+let pending: FormSubmitEvent<Schema> | undefined
+function onSubmit(event: FormSubmitEvent<Schema>) {
+  if (saveMode === 'draft') return save(event)
+  pending = event
+  issueOpen.value = true
+}
+function confirmIssue() {
+  issueOpen.value = false
+  if (pending) save(pending)
+}
+
 // Saving opens the new invoice's page.
-async function onSubmit(event: FormSubmitEvent<Schema>) {
+async function save(event: FormSubmitEvent<Schema>) {
   saving.value = saveMode
   await new Promise(resolve => setTimeout(resolve, 1000))
   const invoice = create({
@@ -214,7 +227,7 @@ function goToField(id: string) {
 }
 
 // ⌘↵ issues the invoice from any field, per the "Keyboard first" guideline.
-// WCAG 3.3.4 is met: the form is validated first, and an issued invoice can be voided.
+// WCAG 3.3.4 is met: the form is validated first, then a dialog asks before issuing.
 defineShortcuts({
   meta_enter: {
     usingInput: true,
@@ -662,6 +675,28 @@ defineShortcuts({
           />
         </div>
       </UForm>
+
+      <UModal
+        v-model:open="issueOpen"
+        title="Issue this invoice?"
+        description="Once issued, it cannot be edited or deleted, only voided."
+      >
+        <template #footer>
+          <div class="flex justify-end gap-2 w-full">
+            <UButton
+              label="Keep editing"
+              color="neutral"
+              variant="ghost"
+              @click="issueOpen = false"
+            />
+            <UButton
+              label="Issue invoice"
+              icon="i-lucide-send"
+              @click="confirmIssue"
+            />
+          </div>
+        </template>
+      </UModal>
 
       <UModal
         v-model:open="partyOpen"

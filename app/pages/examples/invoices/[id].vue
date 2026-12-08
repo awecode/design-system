@@ -26,7 +26,13 @@ const productLabel = (value?: string) => invoiceProducts.find(p => p.value === v
 const seller = { name: 'Acme Store', address: 'Durbar Marg, Kathmandu', pan: '601234567' }
 
 // Drafts become invoices only when issued; until then they print as "Draft invoice".
+// An issued invoice cannot be edited or deleted, so issuing asks first.
+const issueOpen = ref(false)
 function issue() {
+  issueOpen.value = true
+}
+function confirmIssue() {
+  issueOpen.value = false
   invoice.value!.status = 'Issued'
   toast.add({ title: `${id} issued`, color: 'success', icon: 'i-lucide-check-circle' })
 }
@@ -520,6 +526,28 @@ function print() {
               type="submit"
               form="payment-form"
               label="Record payment"
+            />
+          </div>
+        </template>
+      </UModal>
+
+      <UModal
+        v-model:open="issueOpen"
+        :title="`Issue ${id}?`"
+        description="Once issued, it cannot be edited or deleted, only voided."
+      >
+        <template #footer>
+          <div class="flex justify-end gap-2 w-full">
+            <UButton
+              label="Keep as draft"
+              color="neutral"
+              variant="ghost"
+              @click="issueOpen = false"
+            />
+            <UButton
+              label="Issue invoice"
+              icon="i-lucide-send"
+              @click="confirmIssue"
             />
           </div>
         </template>
