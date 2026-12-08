@@ -418,6 +418,7 @@ const handleSignUp = () => {
             <li>One column by default. Put fields side by side only when they describe one thing, are related, or are similar, such as order status and payment status, or contact number and email.</li>
             <li>Labels go above fields. Settings pages are the exception: label on the left, field on the right.</li>
             <li>Make each field about as wide as its expected answer. For example, a PAN field is narrower than an address.</li>
+            <li>Preselect only a value that is right for most entries. Otherwise start empty and require a choice.</li>
             <li>Use placeholders only for format examples, never as the label.</li>
             <li>Button labels are a verb and an object, such as "Create order" or "Send invitation", not "OK" or "Submit". </li>
             <li>Button order depends on where the buttons are. On a page, they sit at the left under the form: the main button first, then secondary buttons, then Cancel. In a dialog, they sit at the right: the safe choice first, such as Cancel or Keep invoice, and the main button last.</li>

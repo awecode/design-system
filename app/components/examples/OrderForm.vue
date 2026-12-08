@@ -26,7 +26,7 @@ const schema = z.object({
   status: z.enum(orderStatuses),
   paymentStatus: z.enum(paymentStatuses),
   total: z.number({ error: 'Enter the order total' }).positive('Total must be more than $0.00'),
-  paymentMethod: z.enum(['card', 'bank', 'cash']),
+  paymentMethod: z.enum(['card', 'bank', 'cash'], { error: 'Choose a payment method' }),
   notes: z.string().max(500, 'Keep notes under 500 characters').optional(),
   sendConfirmation: z.boolean()
 })
@@ -39,7 +39,9 @@ function initialState(): Partial<Schema> {
     status: existing?.status ?? 'Pending',
     paymentStatus: existing?.paymentStatus ?? 'Unpaid',
     total: existing?.total,
-    paymentMethod: existing?.paymentMethod ?? 'card',
+    // No method is right for most orders, so a new order starts with none and asks for it.
+    // Pending and Unpaid above are right for almost every new order, so they are preselected.
+    paymentMethod: existing?.paymentMethod,
     notes: existing?.notes ?? '',
     sendConfirmation: isNew
   }
