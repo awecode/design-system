@@ -30,7 +30,7 @@ const nuxtCss = `@import "tailwindcss";
 
   /* Fonts */
   --font-sans: 'Fira Sans', 'Mukta', ui-sans-serif, sans-serif, system-ui;
-  --font-serif: 'PT Serif', ui-serif, serif;
+  --font-serif: 'Source Serif 4', ui-serif, serif;
   --font-mono: 'Fira Code', ui-monospace, monospace;
 }
 
@@ -61,10 +61,11 @@ const nuxtCss = `@import "tailwindcss";
 /*
  * App interfaces use the sans font for everything, headings included.
  * Serif headings are reserved for docs and marketing pages: add the
- * .serif-headings class to their layout wrapper.
+ * .serif-headings class to their layout wrapper. They use semibold, the
+ * only serif weight loaded, which sits closest to the sans semibold.
  */
 .serif-headings :is(h1, h2, h3) {
-  @apply font-serif;
+  @apply font-serif font-semibold;
 }
 
 /* Dark mode: keep the Nuxt UI default colors (repeated so the light overrides above don't leak in), but dimmed text one shade lighter to reach 4.5:1, and control borders at 3:1. */
@@ -117,7 +118,7 @@ const tailwindThemeCss = `@import "tailwindcss";
   --sidebar-border: oklch(0.9401 0 0);
   --sidebar-ring: oklch(0.7731 0 0);
   --font-sans: Fira Sans, Mukta, ui-sans-serif, sans-serif, system-ui;
-  --font-serif: PT Serif, ui-serif, serif;
+  --font-serif: Source Serif 4, ui-serif, serif;
   --font-mono: Fira Code, ui-monospace, monospace;
   --radius: 0.5rem;
   --shadow-x: 0;
@@ -172,7 +173,7 @@ const tailwindThemeCss = `@import "tailwindcss";
   --sidebar-border: oklch(0.9401 0 0);
   --sidebar-ring: oklch(0.7731 0 0);
   --font-sans: Fira Sans, Mukta, ui-sans-serif, sans-serif, system-ui;
-  --font-serif: PT Serif, ui-serif, serif;
+  --font-serif: Source Serif 4, ui-serif, serif;
   --font-mono: Fira Code, ui-monospace, monospace;
   --radius: 0.5rem;
   --shadow-x: 0;
@@ -256,10 +257,11 @@ const tailwindThemeCss = `@import "tailwindcss";
 /*
  * App interfaces use the sans font for everything, headings included.
  * Serif headings are reserved for docs and marketing pages: add the
- * .serif-headings class to their layout wrapper.
+ * .serif-headings class to their layout wrapper. They use semibold, the
+ * only serif weight loaded, which sits closest to the sans semibold.
  */
 .serif-headings :is(h1, h2, h3) {
-  @apply font-serif;
+  @apply font-serif font-semibold;
 }`
 
 const nuxtAppConfig = `export default defineAppConfig({
@@ -282,6 +284,8 @@ const nuxtConfig = `export default defineNuxtConfig({
   fonts: {
     families: [
       { name: 'Fira Sans', weights: [400, 500, 600, 700] },
+      // Docs and marketing headings only, always semibold.
+      { name: 'Source Serif 4', weights: [600] },
       // Devanagari only, so Latin text always uses Fira Sans. Global, because Nuxt Fonts
       // only fetches the first font in a font-family list and Mukta comes second.
       { name: 'Mukta', weights: [400, 500, 600, 700], subsets: ['devanagari'], global: true }

@@ -22,7 +22,7 @@
 
   /* Fonts. Mukta covers Devanagari (Nepali), which Fira Sans does not have. */
   --font-sans: 'Fira Sans', 'Mukta', ui-sans-serif, sans-serif, system-ui;
-  --font-serif: 'PT Serif', ui-serif, serif;
+  --font-serif: 'Source Serif 4', ui-serif, serif;
   --font-mono: 'Fira Code', ui-monospace, monospace;
 }
 
@@ -53,10 +53,11 @@
 /*
  * App interfaces use the sans font for everything, headings included.
  * Serif headings are reserved for docs and marketing pages: add the
- * .serif-headings class to their layout wrapper.
+ * .serif-headings class to their layout wrapper. They use semibold, the
+ * only serif weight loaded, which sits closest to the sans semibold.
  */
 .serif-headings :is(h1, h2, h3) {
-  @apply font-serif;
+  @apply font-serif font-semibold;
 }
 
 /* Dark mode: keep the Nuxt UI default colors (repeated so the light overrides above don't leak in), but dimmed text one shade lighter to reach 4.5:1, and control borders at 3:1. */

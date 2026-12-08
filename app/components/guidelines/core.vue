@@ -169,10 +169,10 @@ function copyToClipboard(text: string, id: string) {
             <li class="font-serif">
               <strong>Docs & marketing headings: </strong>
               <a
-                href="https://fonts.google.com/specimen/PT+Serif"
+                href="https://fonts.google.com/specimen/Source+Serif+4"
                 target="_blank"
                 class="text-primary underline"
-              >PT Serif</a> (Serif)
+              >Source Serif 4</a> (Serif, semibold)
             </li>
             <li class="font-mono">
               <strong>Data & Code: </strong>
