@@ -83,8 +83,13 @@ function voidInvoice(event: FormSubmitEvent<z.output<typeof voidSchema>>) {
 }
 
 const moreActions = computed<DropdownMenuItem[][]>(() => [
-  // Phones have no room for the Print button in the top bar, so it is here instead.
-  [{ label: 'Print', icon: 'i-lucide-printer', kbds: ['meta', 'p'], class: 'sm:hidden', onSelect: print }, { label: 'Duplicate', icon: 'i-lucide-copy', to: `/examples/invoices/new?from=${id}` }],
+  // Phones have no room for buttons in the top bar, so the main action and Print are here instead.
+  [
+    ...(invoice.value?.status === 'Draft' ? [{ label: 'Issue invoice', icon: 'i-lucide-send', class: 'sm:hidden', onSelect: issue }] : []),
+    ...(invoice.value?.status === 'Issued' && amounts.value.due > 0 ? [{ label: 'Record payment', icon: 'i-lucide-banknote', class: 'sm:hidden', onSelect: openPayment }] : []),
+    { label: 'Print', icon: 'i-lucide-printer', kbds: ['meta', 'p'], class: 'sm:hidden', onSelect: print }
+  ],
+  [{ label: 'Duplicate', icon: 'i-lucide-copy', to: `/examples/invoices/new?from=${id}` }],
   ...(invoice.value?.status === 'Issued' ? [[{ label: 'Void invoice', icon: 'i-lucide-ban', color: 'error' as const, onSelect: openVoid }]] : [])
 ])
 
@@ -109,8 +114,7 @@ function print() {
           <UBreadcrumb :items="[{ label: 'Invoices', to: '/examples/invoices' }, { label: id }]" />
         </template>
         <!-- Status right after the title, and the one main action on the right, so both show on arrival.
-             Phones keep only the status and the "…" menu here: Print moves into the menu, and the main
-             action is in the payment summary, which comes first there. -->
+             Phones keep only the status and the "…" menu here, and every action moves into the menu. -->
         <template #trailing>
           <UBadge
             v-if="invoice"
@@ -137,17 +141,6 @@ function print() {
               <span class="hidden md:inline">Print</span>
             </UButton>
           </UTooltip>
-          <UDropdownMenu
-            :items="moreActions"
-            :content="{ align: 'end' }"
-          >
-            <UButton
-              icon="i-lucide-ellipsis"
-              aria-label="More actions"
-              color="neutral"
-              variant="ghost"
-            />
-          </UDropdownMenu>
           <UButton
             v-if="invoice?.status === 'Draft'"
             icon="i-lucide-send"
@@ -166,6 +159,18 @@ function print() {
           >
             <span class="hidden md:inline">Record payment</span>
           </UButton>
+          <!-- The "…" menu goes last: it holds whatever did not fit before it. -->
+          <UDropdownMenu
+            :items="moreActions"
+            :content="{ align: 'end' }"
+          >
+            <UButton
+              icon="i-lucide-ellipsis"
+              aria-label="More actions"
+              color="neutral"
+              variant="ghost"
+            />
+          </UDropdownMenu>
         </template>
       </UDashboardNavbar>
     </template>
@@ -380,10 +385,9 @@ function print() {
           </p>
         </article>
 
-        <!-- Phones show the summary first, so the balance and the next step are in view on arrival. -->
         <aside
           aria-label="Payment summary"
-          class="space-y-6 max-sm:order-first"
+          class="space-y-6"
         >
           <div class="space-y-3">
             <dl class="grid grid-cols-2 gap-y-1.5 text-sm tabular-nums">
