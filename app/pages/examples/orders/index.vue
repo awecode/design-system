@@ -301,7 +301,7 @@ function exportSelected() {
   link.download = 'orders.csv'
   link.click()
   URL.revokeObjectURL(link.href)
-  toast.add({ title: `Exported ${pluralOrders(list.length)}`, icon: 'i-lucide-download' })
+  toast.add({ title: `${pluralOrders(list.length)} exported`, icon: 'i-lucide-download' })
 }
 
 // Delete applies immediately and offers Undo, per the "Destructive actions" guideline.

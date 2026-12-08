@@ -451,7 +451,7 @@ const recentPayments = computed(() => invoices.value
                   to="/examples/invoices?view=unpaid"
                   class="text-sm text-primary underline"
                 >
-                  View all
+                  View all unpaid invoices
                 </ULink>
               </div>
             </template>

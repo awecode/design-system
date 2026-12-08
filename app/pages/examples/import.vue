@@ -196,7 +196,7 @@ function preview(field: ProductField, value: string) {
             accept=".csv,text/csv"
             icon="i-lucide-file-spreadsheet"
             label="Drop a CSV file here"
-            :description="`or click to choose one. Up to ${MAX_ROWS.toLocaleString()} products.`"
+            :description="`or choose one. Up to ${MAX_ROWS.toLocaleString()} products.`"
             class="w-full min-h-48"
           />
 
