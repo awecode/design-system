@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { Form, FormSubmitEvent } from '@nuxt/ui'
+import type { Form, FormError, FormSubmitEvent } from '@nuxt/ui'
 import { getLocalTimeZone, today, type CalendarDate } from '@internationalized/date'
 import { z } from 'zod'
 import {
@@ -189,6 +189,29 @@ async function onSubmit(event: FormSubmitEvent<Schema>) {
   await navigateTo(`/examples/invoices/${invoice.id}`)
 }
 
+// A long form: after a failed submit, a summary at the top lists every error and takes focus.
+// It follows the live errors, so it shrinks as fields are fixed and goes once all are.
+const summaryShown = ref(false)
+const summaryRef = useTemplateRef<HTMLElement>('summary')
+async function onError() {
+  saveMode = 'issue'
+  summaryShown.value = true
+  // UForm re-enables its fields only after @error returns, so focus on the next task.
+  await new Promise(resolve => setTimeout(resolve))
+  summaryRef.value?.focus()
+}
+// Line item messages repeat on every row, so the summary says which item.
+const errors = computed(() => form.value?.getErrors() ?? [])
+function summaryMessage(error: FormError) {
+  const row = error.name?.match(/^rows\.(\d+)\./)?.[1]
+  return row === undefined ? error.message : `Item ${Number(row) + 1}: ${error.message}`
+}
+function goToField(id: string) {
+  const field = document.getElementById(id)
+  field?.scrollIntoView({ block: 'center' })
+  field?.focus({ preventScroll: true })
+}
+
 // ⌘↵ issues the invoice from any field, per the "Keyboard first" guideline.
 // WCAG 3.3.4 is met: the form is validated first, and an issued invoice can be voided.
 defineShortcuts({
@@ -226,8 +249,38 @@ defineShortcuts({
         :validate-on="['change', 'input']"
         class="w-full max-w-5xl space-y-6"
         @submit="onSubmit"
-        @error="saveMode = 'issue'; focusFirstError($event)"
+        @error="onError"
       >
+        <div
+          v-if="summaryShown && errors.length"
+          ref="summary"
+          tabindex="-1"
+          class="outline-none"
+        >
+          <UAlert
+            color="error"
+            variant="subtle"
+            icon="i-lucide-circle-alert"
+            :title="`Fix ${pluralize(errors.length, 'error', 'errors')} to save the invoice`"
+          >
+            <template #description>
+              <ul class="mt-1 space-y-1">
+                <li
+                  v-for="error in errors"
+                  :key="error.id ?? error.name"
+                >
+                  <a
+                    v-if="error.id"
+                    :href="`#${error.id}`"
+                    class="underline underline-offset-2"
+                    @click.prevent="goToField(error.id)"
+                  >{{ summaryMessage(error) }}</a>
+                  <span v-else>{{ summaryMessage(error) }}</span>
+                </li>
+              </ul>
+            </template>
+          </UAlert>
+        </div>
         <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
           <UFormField
             label="Party"

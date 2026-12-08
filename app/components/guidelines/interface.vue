@@ -434,7 +434,7 @@ const handleSignUp = () => {
             <li>Start with what to do and name the field: "Enter the business name", "Select a party".</li>
             <li>Show the expected format instead of saying "valid": "Enter an email address like name@example.com".</li>
             <li>Don't use "invalid", "required", "please" or "sorry".</li>
-            <li>On long forms, also show a short summary alert at the top on submit.</li>
+            <li>On long forms, also show a summary at the top on submit, and move focus to it. List each error as a link to its field, and say which row an error in a repeated row belongs to.</li>
           </ul>
         </UCard>
 
