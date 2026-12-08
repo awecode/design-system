@@ -138,6 +138,7 @@ const handleSignUp = () => {
             <li>It collapses to icons, with tooltips that show each page's name and shortcut. The collapse button sits at the start of each page's top bar.</li>
             <li>It can be resized by dragging its edge. Because the collapse button changes it without dragging, this meets the accessibility rule on dragging.</li>
             <li>Each page's top bar shows its title. Detail pages show a breadcrumb back to their list, such as "Orders > ORD-1048". The breadcrumb is navigation, never part of a heading, so the page's main heading, such as the record's name, sits below the top bar. When the top bar already shows that name, the heading can be visually hidden, for screen readers only. On small screens the sidebar opens as a menu.</li>
+            <li>Tabs and section links sit in one row. When they don't fit on small screens, show them as a select instead of a row that scrolls sideways, because people miss the links hidden past the edge.</li>
           </ul>
         </UCard>
 
