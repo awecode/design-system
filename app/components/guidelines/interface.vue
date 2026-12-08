@@ -436,6 +436,7 @@ const handleSignUp = () => {
             <li>Check a field when the person leaves it, clear the error as soon as it's fixed, and check everything again on submit.</li>
             <li>Start with what to do and name the field: "Enter the business name", "Select a party".</li>
             <li>Show the expected format instead of saying "valid": "Enter an email address like name@example.com".</li>
+            <li>For a length limit, say the limit is allowed: "Notes must be 500 characters or fewer", not "under 500 characters".</li>
             <li>Don't use "invalid", "required", "please" or "sorry".</li>
             <li>On long forms, also show a summary at the top on submit, and move focus to it. List each error as a link to its field, and say which row an error in a repeated row belongs to.</li>
           </ul>

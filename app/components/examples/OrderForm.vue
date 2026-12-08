@@ -27,7 +27,7 @@ const schema = z.object({
   paymentStatus: z.enum(paymentStatuses),
   total: z.number({ error: 'Enter the order total' }).positive('Total must be more than $0.00'),
   paymentMethod: z.enum(['card', 'bank', 'cash'], { error: 'Choose a payment method' }),
-  notes: z.string().max(500, 'Keep notes under 500 characters').optional(),
+  notes: z.string().max(500, 'Notes must be 500 characters or fewer').optional(),
   sendConfirmation: z.boolean()
 })
 type Schema = z.output<typeof schema>

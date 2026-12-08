@@ -81,7 +81,7 @@ export function validateRows(rows: ProductRow[]): Map<number, RowErrors> {
     const errors: RowErrors = {}
     const sku = row.sku.trim().toUpperCase()
     if (!row.name.trim()) errors.name = 'Enter a name'
-    else if (row.name.trim().length > 100) errors.name = 'Keep it under 100 characters'
+    else if (row.name.trim().length > 100) errors.name = 'Name must be 100 characters or fewer'
     if (existingSkus.includes(sku)) errors.sku = 'Already in your products'
     else if (sku && (skuCounts.get(sku) ?? 0) > 1) errors.sku = 'Used more than once in this file'
     if (!row.unit.trim()) errors.unit = 'Enter a unit'

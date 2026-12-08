@@ -51,7 +51,7 @@ const schema = z.object({
   discountType: z.enum(discountTypes),
   discountValue: z.number().min(0, 'Discount cannot be negative').optional(),
   rows: z.array(rowSchema).min(1, 'Add at least one item'),
-  remarks: z.string().max(500, 'Keep remarks under 500 characters').optional()
+  remarks: z.string().max(500, 'Remarks must be 500 characters or fewer').optional()
 })
 type Schema = z.output<typeof schema>
 
