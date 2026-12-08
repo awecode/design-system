@@ -37,7 +37,7 @@ const pages = [
     key: '403',
     label: '403',
     title: 'You do not have access to this page',
-    message: 'You\'re signed in as gita@example.com, a Member. Ask an owner or admin to give you access.'
+    message: 'You\'re signed in as gita@example.com, a member. Ask an owner or admin to give you access.'
   },
   {
     key: '500',
@@ -87,7 +87,7 @@ async function requestAccess() {
   await new Promise(resolve => setTimeout(resolve, 800))
   retrying.value = false
   accessRequested.value = true
-  toast.add({ title: 'Access requested', description: 'Sita Sharma (Owner) will get an email.', color: 'success', icon: 'i-lucide-check-circle' })
+  toast.add({ title: 'Access requested', description: 'Sita Sharma, the owner, will get an email.', color: 'success', icon: 'i-lucide-check-circle' })
 }
 
 function copyReference() {

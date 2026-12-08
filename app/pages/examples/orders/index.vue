@@ -599,7 +599,8 @@ defineShortcuts({
           :column-pinning="{ left: ['select', 'id'] }"
           :ui="{ th: 'data-[pinned=left]:bg-default', td: 'data-[pinned=left]:bg-default' }"
           :loading="loading"
-          class="shrink-0"
+          sticky
+          class="flex-1 min-h-0"
           @hover="onHover"
           @contextmenu="onContextmenu"
         >

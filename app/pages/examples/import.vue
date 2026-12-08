@@ -163,7 +163,7 @@ function preview(field: ProductField, value: string) {
     </template>
 
     <template #body>
-      <div class="w-full max-w-4xl mx-auto flex flex-col gap-8">
+      <div class="w-full max-w-4xl flex flex-col gap-8">
         <UStepper
           v-model="step"
           :items="steps"

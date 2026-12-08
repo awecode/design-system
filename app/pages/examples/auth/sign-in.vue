@@ -272,7 +272,7 @@ async function finish(event: FormSubmitEvent<z.output<typeof nameSchema>>) {
           >use a different email</ULink>.
         </span>
         <span>
-          Demo: any code works, except 000000. Five wrong codes in a row lock it.
+          Demo: any code works, except 000000. 5 wrong codes in a row lock it.
           <!-- Stands in for the link in the email. -->
           <ULink
             as="button"

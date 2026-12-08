@@ -33,7 +33,7 @@ const handleSignUp = () => {
     isSigningUp.value = false
     signUpState.agreed = false
     toast.add({
-      title: 'Congratulations!',
+      title: 'Account created',
       description: 'You have signed up.',
       color: 'success',
       icon: 'i-lucide-check-circle'
@@ -188,7 +188,7 @@ const handleSignUp = () => {
             Modals vs. slideovers
           </h4>
           <p class="text-sm text-muted mb-4">
-            Use a modal for a quick confirmation or a simple input, such as renaming something. Use a slideover for a longer task tied to the page, such as viewing or editing one record, when keeping the list in view helps people keep their place. Both block the page behind them, so the task must make sense on its own.
+            Use a modal for a quick confirmation or a simple input, such as renaming something. Use a slideover for a longer task tied to the page, such as viewing or editing one record, when keeping the list in view helps people keep their place. Both block the page behind them, so the task must make sense on its own. Use a page for a long or multi-step task. Never open a dialog from inside a dialog, and open dialogs only in response to something the person did.
           </p>
           <div class="flex flex-wrap gap-2">
             <UModal
@@ -284,7 +284,9 @@ const handleSignUp = () => {
             <li><strong>Numbers.</strong> Right-align numbers and their headers, with tabular figures, so digits line up.</li>
             <li><strong>Filters.</strong> Applied filters stay visible, each with its own remove button, plus a <strong>Clear filters</strong> button. On small screens, filters may move behind a <strong>Filters</strong> button. Then show each active filter below it as a chip with its own remove button, not just a count. Filters that apply as they change hide the results behind the panel, so its close button gives the count, such as <strong>Show 24 orders</strong>, or says <strong>No matching orders</strong>.</li>
             <li><strong>Views and filters.</strong> Use tabs for saved views, such as All, To-do and Completed. Use selects for attributes, such as status or payment.</li>
-            <li><strong>Row actions.</strong> Show one or two common actions in the row. Put the rest in the row's "…" menu.</li>
+            <li><strong>Row actions.</strong> Show one or two common actions in the row. Put the rest in the row's "…" menu. A menu never holds a single action: show that action as a button instead.</li>
+            <li><strong>Empty cells.</strong> Leave a cell blank when the value does not apply, such as the balance due on a draft. Use 0 only for a real zero, and use a word when the absence means something, such as "Not issued".</li>
+            <li><strong>Optional columns.</strong> A table with many optional columns may offer a <strong>Columns</strong> menu that says how many are hidden.</li>
             <li><strong>Long tables.</strong> When a table can be taller than the screen, keep its header in view.</li>
             <li><strong>Wide tables.</strong> When a table scrolls sideways, keep the first column (the one that names the row) in place.</li>
           </ul>

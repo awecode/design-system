@@ -53,7 +53,7 @@ const currentSection = computed({
     </template>
 
     <template #body>
-      <div class="flex flex-col gap-4 sm:gap-6 w-full lg:max-w-2xl mx-auto">
+      <div class="flex flex-col gap-4 sm:gap-6 w-full max-w-3xl">
         <NuxtPage />
       </div>
     </template>

@@ -79,6 +79,8 @@
         <ul class="text-sm text-muted space-y-2 list-disc pl-5">
           <li>Use plain words and short sentences. Use positive contractions, such as "it's" and "you're", but write negatives in full, such as "cannot" and "do not". They are easier to read for people whose first language is not English. No exclamation marks.</li>
           <li>Start labels, links and toast titles with the words people scan for. A link says where it goes on its own, such as "View all unpaid invoices", not "View all" or "Learn more".</li>
+          <li>Write numbers as digits when they state a fact, such as "5 wrong codes", not "Five wrong codes".</li>
+          <li>Write roles in lowercase in sentences, such as "Ram is now an admin". Keep the capital in menus, badges and column values.</li>
           <li>Use verbs that work for every input, such as select, choose and enter, not click or tap.</li>
           <li>Write "for example" or "such as", not "e.g.". Screen readers may read "e.g." as a word, and not everyone knows what it means.</li>
           <li>Use the same word for the same thing everywhere.</li>
